@@ -18,7 +18,7 @@ Needs Node.js 24.15 or later. The themes and shared components live in their own
 Every push to `main` builds and publishes the site (`.github/workflows/deploy.yml`). Set it up once:
 
 1. In the repository, open Settings > Pages and set Source to "GitHub Actions".
-2. While geeth-core/theme is private, the build needs permission to read it. Create a fine-grained
+2. This repository is public, but geeth-core/theme is private, so the build needs permission to read it. Create a fine-grained
    personal access token for that repository only, with read access to its contents, and save it in
    this repository under Settings > Secrets and variables > Actions as `THEME_TOKEN`.
 3. At the domain's DNS provider, point geeth.consulting at GitHub Pages: A records to 185.199.108.153,
