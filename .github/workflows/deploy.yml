@@ -38,3 +38,7 @@ jobs:
           path: dist/geeth-website/browser
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Only the finished address is announced, not the github.io preview.
+      - if: steps.pages.outputs.host == 'geeth.consulting'
+        run: node scripts/notify-search-engines.mjs
+        continue-on-error: true

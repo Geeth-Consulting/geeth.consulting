@@ -30,6 +30,7 @@ Every push to `main` builds and publishes the site (`.github/workflows/deploy.ym
 | Email, phone, address, legal name, founding year, products, industries | `src/app/site.ts` |
 | A staffing, consulting or technology page, or add one | `src/app/services/` |
 | Other pages | `src/app/pages/` |
+| Questions and answers | `src/app/pages/faq/questions.ts` |
 | Menus and footer links | `src/app/layout/menus.ts` |
 | Page titles, descriptions, redirects from old addresses | `src/app/app.routes.ts` |
 | Colors of a theme, or add one | `src/styles/themes/_definitions.scss` and `src/app/theme/themes.ts` |
@@ -42,6 +43,25 @@ Components use tokens such as `var(--accent)` and `var(--surface)`, never fixed 
 A theme is one line: its colors and a recipe, such as `soft`, `glass` or `hard`, that sets corners, borders,
 shadows and type. The light and dark versions are derived from that line. The build stops if a text color
 would be too faint to read on its background.
+
+Headings use Red Hat Display and text uses Red Hat Text (both under the SIL Open Font License, served from this site).
+The brackets behind the banners come from the GEETH logo (the `bracket` mixin).
+
+## Search engines and AI assistants
+
+The build does this for every page: a title, description and canonical address (`app.routes.ts`), structured
+data (`page-meta.ts`), `sitemap.xml`, `robots.txt`, and `llms.txt`, a guide for AI assistants. After each
+deploy to geeth.consulting, `scripts/notify-search-engines.mjs` announces the pages to Bing and the other
+IndexNow search engines. The questions page (`src/app/pages/faq/questions.ts`) gives assistants short facts to quote.
+
+Once the site is live, register it. Both services verify the domain with a DNS record:
+
+1. Google Search Console (https://search.google.com/search-console): add the domain geeth.consulting, then
+   submit https://geeth.consulting/sitemap.xml under Sitemaps.
+2. Bing Webmaster Tools (https://www.bing.com/webmasters): import the site from Google Search Console.
+   Yahoo and DuckDuckGo take most of their results from Bing.
+3. Google Business Profile (https://business.google.com): add the company, with the same name, address and
+   phone number as on this site.
 
 ## Inquiry form
 

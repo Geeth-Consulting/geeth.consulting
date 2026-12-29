@@ -1,10 +1,21 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
+import { routes } from './app.routes';
+import { QUESTIONS } from './pages/faq/questions';
 import { Service } from './services';
-import { SITE } from './site';
+import { PRODUCTS, SITE } from './site';
 
-/** Sets each page's title, description, canonical address, sharing tags and structured data from its route. */
+/** A software product that a page presents, set as data.app on its route. */
+export interface AppInfo {
+  name: string;
+  category: string;
+}
+
+/**
+ * Sets each page's title, description, canonical address, sharing tags and structured data from its route.
+ * Search engines and AI assistants read the structured data (https://schema.org) to learn what a page is about.
+ */
 @Injectable()
 export class PageMeta extends TitleStrategy {
   private readonly title = inject(Title);
@@ -16,23 +27,35 @@ export class PageMeta extends TitleStrategy {
     let route: ActivatedRouteSnapshot = state.root;
     while (route.firstChild) route = route.firstChild;
     const description: string = route.data['description'] ?? '';
-    const service: Service | undefined = route.data['service'];
     const path = state.url.split(/[?#]/)[0].replace(/^\/|\/$/g, '');
-    const url = path ? `${SITE.url}/${path}/` : `${SITE.url}/`;
+    const url = pageUrl(path);
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
     this.meta.updateTag({ property: 'og:site_name', content: SITE.brand });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:image', content: `${SITE.url}/assets/img/share.png` });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ property: 'og:image:alt', content: `${SITE.brand}: ${SITE.slogan}` });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.headElement('link', 'canonical', { rel: 'canonical', href: url });
-    this.headElement('script', 'structured-data', { type: 'application/ld+json' }).textContent = JSON.stringify(
-      service ? this.serviceData(service, url) : this.organization(),
-    ).replace(/</g, '\\u003c');
+
+    const graph: object[] = [
+      ORGANIZATION,
+      WEBSITE,
+      { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en-US', isPartOf: { '@id': WEBSITE['@id'] }, about: { '@id': ORGANIZATION['@id'] } },
+      ...breadcrumbs(path, url),
+      ...subject(path, url, description, route.data),
+    ];
+    this.headElement('script', 'structured-data', { type: 'application/ld+json' }).textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    }).replace(/</g, '\\u003c');
   }
 
   private headElement(tag: string, id: string, attributes: Record<string, string>): HTMLElement {
@@ -45,32 +68,97 @@ export class PageMeta extends TitleStrategy {
     for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
     return element;
   }
+}
 
-  private organization() {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${SITE.url}/#organization`,
-      name: SITE.brand,
-      legalName: SITE.legalName,
-      foundingDate: String(SITE.founded),
-      url: `${SITE.url}/`,
-      logo: `${SITE.url}/assets/img/logo.png`,
-      email: SITE.email,
-      telephone: SITE.phone,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: SITE.street,
-        addressLocality: SITE.city,
-        addressRegion: SITE.region,
-        postalCode: SITE.postalCode,
-        addressCountry: 'US',
+const pageUrl = (path: string) => (path ? `${SITE.url}/${path}/` : `${SITE.url}/`);
+
+const ORGANIZATION = {
+  '@type': ['Organization', 'EmploymentAgency'],
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.brand,
+  alternateName: 'GEETH Consulting',
+  legalName: SITE.legalName,
+  slogan: SITE.slogan,
+  description: 'Professional staffing, recruitment, business and technology consulting, and software products.',
+  foundingDate: String(SITE.founded),
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/assets/img/logo.png`,
+  image: `${SITE.url}/assets/img/share.png`,
+  email: SITE.email,
+  telephone: SITE.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.street,
+    addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    postalCode: SITE.postalCode,
+    addressCountry: 'US',
+  },
+};
+
+const WEBSITE = {
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: `${SITE.url}/`,
+  name: SITE.brand,
+  alternateName: 'GEETH Consulting',
+  inLanguage: 'en-US',
+  publisher: { '@id': ORGANIZATION['@id'] },
+};
+
+/** The way from the home page to this one, through the pages above it that exist. */
+function breadcrumbs(path: string, url: string): object[] {
+  if (!path) return [];
+  const parts = path.split('/');
+  const pages = parts
+    .map((_, index) => routes.find((route) => route.path === parts.slice(0, index + 1).join('/') && route.component))
+    .filter((route) => route !== undefined)
+    .map((route) => ({ name: String(route.title).split(' | ')[0], path: route.path! }));
+  return [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumbs`,
+      itemListElement: [{ name: 'Home', path: '' }, ...pages].map((page, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: page.name,
+        item: pageUrl(page.path),
+      })),
+    },
+  ];
+}
+
+/** What the page presents: a service, software, or questions with their answers. */
+function subject(path: string, url: string, description: string, data: { [key: string]: unknown }): object[] {
+  const provider = { '@id': ORGANIZATION['@id'] };
+  const service = data['service'] as Service | undefined;
+  if (service) {
+    return [{ '@type': 'Service', '@id': `${url}#service`, name: service.heading, serviceType: service.name, description: service.description, url, provider }];
+  }
+  const app = data['app'] as AppInfo | undefined;
+  if (app) {
+    return [{ '@type': 'SoftwareApplication', '@id': `${url}#app`, name: app.name, applicationCategory: app.category, operatingSystem: 'Web', description, url, publisher: provider }];
+  }
+  if (path === 'products') {
+    return PRODUCTS.filter((product) => product.available).map((product) => ({
+      '@type': 'SoftwareApplication',
+      name: product.name,
+      applicationCategory: product.purpose,
+      operatingSystem: 'Web',
+      description: product.description,
+      featureList: product.features,
+      url: product.page ? pageUrl(product.page.slice(1)) : `https://${product.site}/`,
+      publisher: provider,
+    }));
+  }
+  if (path === 'faq') {
+    return [
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#questions`,
+        mainEntity: QUESTIONS.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
       },
-    };
+    ];
   }
-
-  private serviceData(service: Service, url: string) {
-    const { '@context': context, ...provider } = this.organization();
-    return { '@context': context, '@type': 'Service', name: service.heading, description: service.description, url, provider };
-  }
+  return [];
 }

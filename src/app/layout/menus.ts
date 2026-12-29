@@ -60,6 +60,7 @@ export const MENUS: readonly Menu[] = [
       { label: 'Careers', hint: 'Find opportunities', path: '/careers' },
       { label: 'Training and CCRP', hint: 'Skills for consultants', path: '/training' },
       { label: 'Benefits', hint: 'Why consultants choose us', path: '/benefits' },
+      { label: 'Questions and answers', hint: 'Short answers about GEETH', path: '/faq' },
     ],
   },
 ];

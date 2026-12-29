@@ -5,6 +5,7 @@ import { BenefitsPage } from './pages/benefits/benefits';
 import { CareersPage } from './pages/careers/careers';
 import { ContactPage } from './pages/contact/contact';
 import { EqualOpportunityPage } from './pages/equal-opportunity/equal-opportunity';
+import { FaqPage } from './pages/faq/faq';
 import { GeethIoPage } from './pages/geeth-io/geeth-io';
 import { HomePage } from './pages/home/home';
 import { HowWeWorkPage } from './pages/how-we-work/how-we-work';
@@ -66,6 +67,7 @@ export const routes: Routes = [
     title: 'GEETH IO, Application Development Platform | GEETH',
     data: {
       description: 'GEETH IO is an application development platform with one shared code base, websites described in JSON, and a schema-first API framework in TypeScript.',
+      app: { name: 'GEETH IO', category: 'DeveloperApplication' },
     },
   },
   {
@@ -74,6 +76,7 @@ export const routes: Routes = [
     title: 'Maya, the Guided AI App Builder | GEETH',
     data: {
       description: 'Maya is the application builder of GEETH IO: drag-and-drop development with guided AI, one core code base and schema-first APIs.',
+      app: { name: 'Maya', category: 'DeveloperApplication' },
     },
   },
   {
@@ -125,6 +128,14 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'faq',
+    component: FaqPage,
+    title: 'Questions and Answers | GEETH',
+    data: {
+      description: 'Answers about GEETH: staffing and ways to hire, industries, technology consulting, GEETH World, Maya, and how to request staff or apply for a job.',
+    },
+  },
+  {
     path: 'terms',
     component: TermsPage,
     title: 'Terms of Service | GEETH',
@@ -160,7 +171,7 @@ export const routes: Routes = [
     path: 'sitemap',
     component: SitemapPage,
     title: 'Sitemap | GEETH',
-    data: { description: 'Every page of the GEETH website.' },
+    data: { description: 'Every page of the GEETH website: staffing, consulting, technology, industries, products and company information.' },
   },
   ...SERVICES.map((service) => ({
     path: service.path,
