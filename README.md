@@ -18,9 +18,11 @@ Needs Node.js 24.15 or later. The themes and shared components live in their own
 Every push to `main` builds and publishes the site (`.github/workflows/deploy.yml`). Set it up once:
 
 1. In the repository, open Settings > Pages and set Source to "GitHub Actions".
-2. This repository is public, but geeth-core/theme is private, so the build needs permission to read it. Create a fine-grained
-   personal access token for that repository only, with read access to its contents, and save it in
-   this repository under Settings > Secrets and variables > Actions as `THEME_TOKEN`.
+2. This repository is public, but the theme is private, so the build needs a token to read it. Save one of these under
+   Settings > Secrets and variables > Actions, with exactly this name:
+   - `NPM_TOKEN`: an npm token that can read `@geeth.io`. The build then takes the theme from npm, in the version that
+     `package-lock.json` names, so publish a new theme version to npm before the website uses it.
+   - `THEME_TOKEN`: a fine-grained GitHub token for geeth-core/theme only, with read access to its contents.
 3. At the domain's DNS provider, point geeth.consulting at GitHub Pages: A records to 185.199.108.153,
    185.199.109.153, 185.199.110.153 and 185.199.111.153, and a CNAME record from `www` to
    `geeth-consulting.github.io`. Leave the MX (email) records as they are.
