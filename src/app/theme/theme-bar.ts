@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ROLES } from '../pages/careers/roles';
 import { ThemeService } from './theme-service';
-import { THEME_GROUPS } from '@geeth-io/theme';
+import { THEME_GROUPS } from '@geeth/theme';
 
 /** The bar at the top of every page: hiring notice, theme picker and light/dark switch. */
 @Component({
