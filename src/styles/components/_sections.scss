@@ -1,41 +1,35 @@
 @use '../abstracts' as *;
 
-.section { padding: 5rem 0; }
+.section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
 .section.soft { background: var(--soft); }
-.section-head { max-width: 46rem; margin-bottom: 2.5rem; }
-.section-head.center { margin-inline: auto; text-align: center; }
-.section-head p { color: var(--muted); font-size: 1.08rem; }
-.kicker { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--link); margin-bottom: 0.6rem; }
+
+// The heading on the left, its introduction on the right.
+.section-head {
+  display: grid; grid-template-columns: 1.4fr 1fr; column-gap: 3rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  h2 { grid-column: 1; margin: 0; }
+  p { grid-column: 2; margin: 0 0 0.3rem; color: var(--muted); font-size: 1.12rem; }
+  @include below(tablet) { grid-template-columns: minmax(0, 1fr); p { grid-column: 1; margin-top: 1rem; } }
+}
+.kicker { display: block; grid-column: 1 / -1; font-weight: 650; color: var(--link); margin-bottom: 0.7rem; }
 
 .grid { display: grid; gap: 1.25rem; }
 .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.grid.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 
 .card {
   @include surface;
-  padding: 1.6rem; transition: transform 0.15s ease, border-color 0.15s ease;
+  padding: 2rem; transition: transform 0.25s ease, border-color 0.25s ease;
 }
 a.card { color: inherit; display: block; }
-a.card:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--link); }
+a.card:hover { text-decoration: none; transform: translateY(-4px); border-color: var(--link); }
 .card p { color: var(--muted); margin-bottom: 0; }
 .card .more { display: inline-block; margin-top: 1rem; font-weight: 650; color: var(--link); }
-.icon {
-  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 1rem;
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--link);
-}
-.icon svg { width: 24px; height: 24px; }
+.icon { display: block; margin-bottom: 1.75rem; color: var(--link); }
+.icon svg { display: block; width: 38px; height: 38px; stroke-width: 1.4; }
 
-.stats { background: var(--surface); border-bottom: 1px solid var(--line); }
-.stats .container { display: grid; grid-template-columns: repeat(4, 1fr); }
-.stat { padding: 1.8rem 1rem; border-left: 1px solid var(--line); }
-.stat:first-child { border-left: 0; }
-.stat strong { display: block; font-size: 1.45rem; color: var(--heading); }
-.stat span { color: var(--muted); font-size: 0.95rem; }
-@include below(tablet) { .stats .container { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { border-left: 0; } }
-
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
-@include below(tablet) { .split { grid-template-columns: 1fr; gap: 2rem; } }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+@include below(tablet) { .split { grid-template-columns: minmax(0, 1fr); } }
+.opening { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.5; color: var(--heading); }
 
 .checks { list-style: none; padding: 0; margin: 0 0 1em; }
 .checks li { position: relative; padding-left: 2rem; margin-bottom: 0.7rem; }
@@ -46,26 +40,21 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
-.chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.9rem; color: var(--text); }
-.chip-group h3 { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+.chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 1rem; font-size: 0.95rem; color: var(--text); }
+.chip-group h3 { margin-bottom: 0.9rem; }
 
-.panel { @include surface; padding: 2rem; }
+.panel { @include surface; padding: clamp(1.5rem, 3vw, 2.5rem); }
 .panel.dark { background: var(--banner); color: var(--banner-text); }
 .panel.dark h2, .panel.dark h3 { color: var(--on-banner); }
 
-.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 1rem; }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
 .logos figure {
-  margin: 0; height: 84px; border: 1px solid var(--line); border-radius: var(--radius-small);
+  margin: 0; height: 104px; border-radius: var(--radius-small);
   background: white; /* the logos are drawn for white */
-  display: grid; place-items: center; padding: 0.9rem;
+  display: grid; place-items: center; padding: 1.1rem;
 }
-.logos img { max-height: 46px; width: auto; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s, opacity 0.2s; }
+.logos img { max-height: 52px; width: auto; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s, opacity 0.2s; }
 .logos figure:hover img { filter: none; opacity: 1; }
-
-.cta-band { background: var(--banner); color: var(--banner-text); border-bottom: 1px solid var(--banner-line); }
-.cta-band .container { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 3.5rem 0; flex-wrap: wrap; }
-.cta-band h2 { color: var(--on-banner); margin-bottom: 0.3rem; }
-.cta-band p { margin: 0; }
 
 /* The opt-in illustration on the products page */
 .optin { max-width: 420px; }
@@ -73,4 +62,14 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); border-color:
 .optin input[type="checkbox"] { margin-top: 0.3rem; width: 1rem; height: 1rem; flex: none; }
 .optin .field { border: 1px solid var(--line); border-radius: var(--radius-small); padding: 0.65rem 0.85rem; color: var(--muted); }
 .optin .send { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-small); padding: 0.7rem; text-align: center; font-weight: 650; }
-.note { font-size: 0.88rem; color: var(--muted); }
+.note { font-size: 0.92rem; color: var(--muted); }
+
+// Sections rise into place as they scroll in. Only their position moves, so nothing is ever hidden.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head, .card, .tile, .rows li, .ruled > *, .split > * {
+      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes rise { from { translate: 0 48px; } }

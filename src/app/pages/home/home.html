@@ -1,60 +1,62 @@
 <section class="hero">
   <div class="container">
-    <div>
-      <h1><span class="hero-brand">GEETH</span>Professional Staffing &amp; Technology Consulting</h1>
-      <p class="lead">GEETH connects businesses with experienced professionals and delivers technology solutions tailored to their operational needs. From workforce recruitment and staffing to software engineering, enterprise consulting and digital transformation, we help organizations build capable teams and deliver successful projects.</p>
-      <div class="btns">
-        <a class="btn primary" routerLink="/staffing">Hire Talent</a>
-        <a class="btn ghost" routerLink="/consulting">Explore Consulting Services</a>
-        <a class="btn ghost" routerLink="/careers">Find Opportunities</a>
-        <a class="btn ghost" routerLink="/contact">Contact Us</a>
+    <div class="hero-main">
+      <div>
+        <h1><span class="hero-brand">GEETH</span>Professional Staffing &amp; Technology Consulting</h1>
+        <p class="lead">GEETH connects businesses with experienced professionals and delivers technology solutions tailored to their operational needs. From workforce recruitment and staffing to software engineering, enterprise consulting and digital transformation, we help organizations build capable teams and deliver successful projects.</p>
+        <div class="btns">
+          <a class="btn primary" routerLink="/staffing">Hire Talent</a>
+          <a class="btn ghost" routerLink="/consulting">Explore Consulting Services</a>
+          <a class="btn ghost" routerLink="/careers">Find Opportunities</a>
+          <a class="btn ghost" routerLink="/contact">Contact Us</a>
+        </div>
       </div>
+      <app-request-builder />
     </div>
-    <div class="signin-card">
-      <h2 class="panel-title">What do you need?</h2>
-      <ul class="needs">
-        <li><a routerLink="/staffing/contract"><app-icon name="clock" /><span>People for a project<small>Contract staffing</small></span></a></li>
-        <li><a routerLink="/staffing/direct-placement"><app-icon name="briefcase" /><span>A full-time hire<small>Direct placement</small></span></a></li>
-        <li><a routerLink="/technology/software-development"><app-icon name="code" /><span>An application built<small>Software development</small></span></a></li>
-        <li><a routerLink="/consulting/technology"><app-icon name="layers" /><span>Advice on technology<small>IT consulting</small></span></a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="stats" aria-label="At a glance">
-  <div class="container">
-    <div class="stat"><strong>Since {{ site.founded }}</strong><span>Founded in Milwaukee, WI</span></div>
-    <div class="stat"><strong>Fortune 500</strong><span>Clients across many industries</span></div>
-    <div class="stat"><strong>Onsite + offshore</strong><span>Scalable delivery teams</span></div>
-    <div class="stat"><strong>3 ways to hire</strong><span>Contract, contract-to-hire, direct</span></div>
+    <dl class="facts">
+      <div><dt>Since {{ site.founded }}</dt><dd>Founded in Milwaukee, WI</dd></div>
+      <div><dt>Fortune 500</dt><dd>Clients across many industries</dd></div>
+      <div><dt>Onsite + offshore</dt><dd>Scalable delivery teams</dd></div>
+      <div><dt>3 ways to hire</dt><dd>Contract, contract-to-hire, direct</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head center">
+    <div class="section-head">
       <span class="kicker">What we do</span>
       <h2>Staffing, consulting and technology</h2>
       <p>We bring the right professionals to your team, advise on your plans, and build the software behind them.</p>
     </div>
-    <div class="grid four">
-      <a class="card" routerLink="/staffing"><app-icon name="people" /><h3>Staffing</h3><p>Contract, contract-to-hire and permanent professionals, matched by our Staffing Quality Process.</p><span class="more">Staffing services &rarr;</span></a>
-      <a class="card" routerLink="/consulting"><app-icon name="chat" /><h3>Consulting</h3><p>Technology, business, management and human resources consulting.</p><span class="more">Consulting services &rarr;</span></a>
-      <a class="card" routerLink="/technology/software-development"><app-icon name="code" /><h3>Technology</h3><p>Web, mobile and ERP solutions, cloud, data and AI, built and supported end to end.</p><span class="more">Our solutions &rarr;</span></a>
-      <a class="card" routerLink="/products"><app-icon name="shield" /><h3>Products</h3><p>Single sign-on with GEETH World, a studio with GEETH Design, and app building with Maya.</p><span class="more">Explore products &rarr;</span></a>
-    </div>
+    <ul class="rows">
+      <li><a routerLink="/staffing"><strong>Staffing</strong><span>Contract, contract-to-hire and permanent professionals, matched by our Staffing Quality Process.</span></a></li>
+      <li><a routerLink="/consulting"><strong>Consulting</strong><span>Technology, business, management and human resources consulting.</span></a></li>
+      <li><a routerLink="/technology/software-development"><strong>Technology</strong><span>Web, mobile and ERP solutions, cloud, data and AI, built and supported end to end.</span></a></li>
+      <li><a routerLink="/products"><strong>Products</strong><span>Single sign-on with GEETH World, a studio with GEETH Design, and app building with Maya.</span></a></li>
+    </ul>
   </div>
 </section>
 
 <section class="section soft">
   <div class="container">
     <div class="section-head">
+      <span class="kicker">One brand</span>
+      <h2>The GEETH family</h2>
+      <p>GEETH Consulting provides staffing, recruitment and consulting. Our products carry the same name.</p>
+    </div>
+    <app-product-cards />
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
       <span class="kicker">Industries</span>
       <h2>Industries we serve</h2>
       <p>Our roots are in information technology, and we recruit professionals for other industries too.</p>
     </div>
-    <ul class="chips links">
+    <ul class="slashes">
       @for (industry of industries; track industry.id) {
         <li><a routerLink="/industries" [fragment]="industry.id">{{ industry.name }}</a></li>
       }
@@ -63,16 +65,16 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section banner">
   <div class="container split">
     <div>
-      <span class="kicker">Product</span>
-      <h2>GEETH World: one secure sign-in for every app</h2>
+      <span class="kicker">For developers</span>
+      <h2>GEETH World: one secure sign&#8209;in for every app</h2>
       <p>Our identity platform, geeth.world, signs people in once and keeps them signed in across all of your applications, with the protections modern businesses need.</p>
       <ul class="checks"><li>Single sign-on built on OpenID Connect and OAuth 2.1</li><li>Passkeys, security keys and an authenticator app</li><li>Optional ID verification with administrator review</li><li>Admin console with roles and a complete audit log</li></ul>
       <div class="btns"><a class="btn primary" routerLink="/products" fragment="world">See how it works</a></div>
     </div>
-    <pre class="code" aria-label="Example code"><span class="c">// Add "Sign in with geeth.world" to a Node app</span>
+    <pre class="code" tabindex="0" aria-label="Example code"><span class="c">// Add "Sign in with geeth.world" to a Node app</span>
 <span class="k">import</span> &#123; createSso &#125; <span class="k">from</span> <span class="s">'&#64;geeth/sso-node'</span>;
 
 <span class="k">const</span> sso = createSso(&#123;
@@ -87,25 +89,17 @@
   </div>
 </section>
 
-<section class="section soft">
-  <div class="container">
-    <div class="section-head center">
-      <span class="kicker">One brand</span>
-      <h2>The GEETH family</h2>
-      <p>GEETH Consulting provides staffing, recruitment and consulting. Our products carry the same name.</p>
-    </div>
-    <app-product-cards />
-  </div>
-</section>
-
 <section class="section">
   <div class="container">
-    <div class="section-head center">
+    <div class="section-head">
       <span class="kicker">Expertise</span>
       <h2>Subject matter experts in leading technologies</h2>
       <p>Enterprise document management, capture and workflow, ERP, cloud and modern application stacks.</p>
     </div>
-    <div class="narrow" style="text-align:center"><ul class="chips"><li>IBM FileNet</li><li>Alfresco</li><li>SharePoint</li><li>SAP</li><li>Oracle EBS</li><li>PeopleSoft</li><li>Salesforce</li><li>Workday</li><li>ServiceNow</li><li>Java / J2EE</li><li>.NET</li><li>Angular</li><li>React</li><li>Python</li><li>AWS</li><li>Azure</li><li>Google Cloud</li><li>Cisco</li><li>VMware</li><li>Machine learning</li></ul></div>
+  </div>
+  <div class="marquee">
+    <ul>@for (name of technologies; track name) {<li>{{ name }}</li>}</ul>
+    <ul aria-hidden="true">@for (name of technologies; track name) {<li>{{ name }}</li>}</ul>
   </div>
 </section>
 
@@ -116,13 +110,13 @@
       <h2>Principles we work by</h2>
       <p>Along with our mission, we place a core emphasis on a genuine, personal relationship with every client.</p>
     </div>
-    <div class="grid three">
-      <div class="card"><h3>Innovative management</h3><p>An approach built to meet and exceed our clients’ expectations.</p></div>
-      <div class="card"><h3>Client satisfaction</h3><p>A lasting commitment to the people and teams we work with.</p></div>
-      <div class="card"><h3>Ethics and expertise</h3><p>The highest standards of professional ethics and industry knowledge.</p></div>
-      <div class="card"><h3>Flexibility</h3><p>Versatility for a dynamic clientele and changing business needs.</p></div>
-      <div class="card"><h3>Personal response</h3><p>Immediate, personal attention to both client and employee needs.</p></div>
-      <div class="card"><h3>Value</h3><p>High-quality, cost-effective solutions for all of your IT needs.</p></div>
+    <div class="ruled">
+      <div><h3>Innovative management</h3><p>An approach built to meet and exceed our clients’ expectations.</p></div>
+      <div><h3>Client satisfaction</h3><p>A lasting commitment to the people and teams we work with.</p></div>
+      <div><h3>Ethics and expertise</h3><p>The highest standards of professional ethics and industry knowledge.</p></div>
+      <div><h3>Flexibility</h3><p>Versatility for a dynamic clientele and changing business needs.</p></div>
+      <div><h3>Personal response</h3><p>Immediate, personal attention to both client and employee needs.</p></div>
+      <div><h3>Value</h3><p>High-quality, cost-effective solutions for all of your IT needs.</p></div>
     </div>
   </div>
 </section>

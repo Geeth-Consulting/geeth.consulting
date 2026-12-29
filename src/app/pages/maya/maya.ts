@@ -4,10 +4,11 @@ import { CtaBand } from '../../shared/cta-band';
 import { Icon } from '../../shared/icon';
 import { PageHero } from '../../shared/page-hero';
 import { API_FRAMEWORK } from '../../site';
+import { SchemaDemo } from './schema-demo';
 
 @Component({
   selector: 'app-maya-page',
-  imports: [CtaBand, Icon, PageHero, RouterLink],
+  imports: [CtaBand, Icon, PageHero, RouterLink, SchemaDemo],
   templateUrl: './maya.html',
 })
 export class MayaPage {

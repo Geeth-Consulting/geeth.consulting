@@ -9,8 +9,9 @@ import { SITE } from '../site';
   template: `
     <section class="cta-band">
       <div class="container">
-        <div><h2>{{ heading() }}</h2><p>{{ text() }}</p></div>
-        <div class="btns" style="margin:0"><a class="btn primary" routerLink="/contact">Contact GEETH</a><a class="btn ghost" [href]="'mailto:' + email">{{ email }}</a></div>
+        <h2>{{ heading() }}</h2>
+        <p class="lead">{{ text() }}</p>
+        <div class="btns"><a class="btn primary" routerLink="/contact">Contact GEETH</a><a class="btn ghost" [href]="'mailto:' + email">{{ email }}</a></div>
       </div>
     </section>
   `,

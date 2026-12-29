@@ -1,14 +1,60 @@
-.hero-brand { display: block; font-size: 0.5em; letter-spacing: 0.3em; color: var(--banner-accent); margin-bottom: 0.5em; }
-.panel-title { font-size: 1.2rem; font-weight: 650; }
-.needs { list-style: none; margin: 0; padding: 0; }
-.needs a { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem; border-radius: 12px; color: var(--heading); font-weight: 650; }
-.needs a:hover { background: var(--soft); text-decoration: none; }
-.needs .icon { flex: none; margin: 0; }
-.needs small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
-.chips.links li { padding: 0; }
-.chips.links a { display: block; padding: 0.35rem 0.85rem; color: inherit; border-radius: 999px; }
-.chips.links a:hover { background: var(--surface); color: var(--link); }
+@use '../abstracts' as *;
+
+.panel-title { font-size: 1.35rem; font-weight: 700; }
+
+// Links as full-width rows of large type. The row fills with the accent color on hover.
+.rows {
+  @include plain-list;
+  border-top: 1px solid var(--field-line);
+
+  li { border-bottom: 1px solid var(--field-line); }
+  a {
+    position: relative; display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 0.4rem 2rem; align-items: center; padding: 1.7rem 0;
+    color: var(--text); transition: padding 0.3s ease, color 0.2s, background-color 0.2s;
+  }
+  strong { font: var(--heading-weight) clamp(1.6rem, 3.4vw, 2.7rem)/1.1 var(--font-heading); letter-spacing: -0.025em; color: var(--heading); transition: color 0.2s; }
+  a::after { @include bracket; content: ''; height: 1.9rem; scale: -1 1; background: var(--link); }
+  a:is(:hover, :focus-visible) {
+    text-decoration: none; padding-inline: 1.5rem; background-color: var(--accent); color: var(--on-accent);
+    strong { color: inherit; }
+    &::after { background: currentColor; }
+  }
+  @include below(tablet) { a { grid-template-columns: minmax(0, 1fr) auto; } a span { grid-column: 1; grid-row: 2; } a::after { grid-row: 1 / 3; grid-column: 2; } }
+}
+
+// Short statements under a rule each, without boxes.
+.ruled {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 2.5rem 2rem;
+  > * { border-top: 2px solid var(--heading); padding-top: 1.1rem; }
+  h3 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  p { margin: 0; color: var(--muted); }
+}
+
+// Names set as running text, parted by the slash of the GEETH IO logo.
+.slashes {
+  @include plain-list;
+  font: 650 clamp(1.45rem, 3.3vw, 2.6rem)/1.35 var(--font-heading); letter-spacing: -0.025em;
+
+  li { display: inline; }
+  li:not(:last-child)::after { content: ' / '; color: var(--link); font-weight: 400; }
+  a { color: var(--heading); text-decoration: underline transparent 2px; text-underline-offset: 0.18em; transition: text-decoration-color 0.2s; }
+  a:hover { text-decoration-color: var(--link); }
+}
+
+// A line of names that drifts sideways. It stops under the pointer, and for people who prefer less motion.
+.marquee {
+  display: flex; overflow: hidden; font: 650 clamp(1.5rem, 3vw, 2.4rem)/1.3 var(--font-heading); letter-spacing: -0.02em; color: var(--heading);
+
+  ul { @include plain-list; flex: none; display: flex; gap: 3rem; padding-right: 3rem; animation: drift 48s linear infinite; }
+  li { white-space: nowrap; }
+  &:hover ul { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    ul { flex: 1; flex-wrap: wrap; gap: 0.5rem 2rem; padding-inline: 1.25rem; animation: none; }
+    ul[aria-hidden] { display: none; }
+  }
+}
+@keyframes drift { to { transform: translateX(-100%); } }
+
 .features { margin: 0.9rem 0 0; padding-left: 1.15rem; color: var(--muted); }
-.card .site { display: block; margin-top: 1rem; color: var(--muted); font-size: 0.92rem; }
-.status { display: inline-block; background: var(--page); margin-bottom: 0.8rem; padding: 0.15rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 650; color: var(--muted); border: 1px solid var(--line); }
+.status { display: inline-block; background: var(--page); padding: 0.2rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 650; color: var(--muted); border: 1px solid var(--line); }
 .status.available { color: var(--good); border-color: currentColor; }

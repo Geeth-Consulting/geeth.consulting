@@ -1,0 +1,101 @@
+@use '../abstracts' as *;
+
+/* Product logos are drawn for a dark background, so they keep one in every theme. */
+$plate: #020311;
+$plate-text: #cdd0e6;
+
+.brand-plate { background: $plate; border-radius: var(--radius); padding: clamp(1.75rem, 4vw, 3.5rem); display: grid; place-items: center; }
+.brand-plate img { width: 100%; max-width: 420px; height: auto; }
+.brand-plate.square { padding: 1rem; width: 100%; max-width: 360px; justify-self: end; }
+
+.page-hero > .container:has(.brand-plate) {
+  display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3rem; align-items: center;
+  @include below(tablet) { grid-template-columns: minmax(0, 1fr); .square { max-width: 200px; justify-self: start; } }
+}
+
+// The product showcase: tiles of different sizes, each with a drawing of what the product does.
+.showcase {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem;
+  .tile { grid-column: span 3; }
+  .world, .cloud { grid-column: span 2; }
+  .design, .io { grid-column: span 4; }
+  @include below(tablet) { grid-template-columns: minmax(0, 1fr); .tile { grid-column: auto; } }
+}
+
+.tile {
+  @include surface;
+  display: flex; flex-direction: column; overflow: hidden;
+
+  .visual { height: clamp(230px, 24vw, 310px); display: grid; place-items: center; padding: 1.5rem 1.5rem 0; color: var(--heading); overflow: hidden; }
+  .visual svg { width: 100%; height: 100%; display: block; }
+  .body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem 2rem 2rem; }
+  h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -0.025em; margin: 0.9rem 0 0.4rem; }
+  p { margin: 0; max-width: 34rem; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: auto; padding-top: 1.25rem; font-weight: 650; }
+  .site { color: var(--muted); font-weight: 500; }
+
+  &.world { background: var(--banner); h3, .links a { color: var(--on-banner); } p, .features { color: var(--banner-text); } }
+  &.io { background: $plate; h3, .links a { color: white; } p, .features { color: $plate-text; } }
+}
+
+// Lettering inside the drawings.
+.visual text { font: 600 13px var(--font); fill: currentColor; }
+.visual .fine { fill: none; stroke: var(--field-line); stroke-width: 1.5; }
+.visual .flow { fill: none; stroke: var(--link); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 9; }
+@media (prefers-reduced-motion: no-preference) { .visual .flow { animation: flow 1.2s linear infinite; } }
+@keyframes flow { to { stroke-dashoffset: -11; } }
+
+.visual .signin {
+  align-self: end; width: min(100%, 270px); padding: 1.4rem 1.4rem 1.8rem; background: var(--surface); color: var(--heading); border-radius: var(--radius) var(--radius) 0 0;
+  strong { display: block; font: 700 1.2rem/1.2 var(--font-heading); margin-bottom: 1rem; }
+  span { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 0.9rem; margin-top: 0.6rem; border: 1px solid var(--line); border-radius: var(--radius-small); font-size: 0.95rem; color: var(--text); }
+  span:first-of-type { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 650; }
+  svg { width: 20px; height: 20px; }
+}
+.visual.logos-pair {
+  grid-template-columns: 1.7fr 1fr; gap: 2rem; padding: 1.5rem 2rem 0;
+  img { width: 100%; max-height: 100%; object-fit: contain; }
+}
+
+.example { margin: 0; }
+.example figcaption { margin-top: 0.75rem; }
+
+// The schema demonstration on the Maya page.
+.demo {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch;
+  @include below(tablet) { grid-template-columns: minmax(0, 1fr); }
+  > div { display: flex; flex-direction: column; }
+  h3 { margin-bottom: 0.9rem; }
+  .code, .screen { flex: 1; margin: 0; min-height: 330px; }
+  .screen { @include surface; padding: 1.5rem; }
+  .field { margin-bottom: 0.9rem; font-size: 0.92rem; font-weight: 600; color: var(--heading); }
+  .field span { display: block; margin-top: 0.3rem; padding: 0.6rem 0.8rem; border: 1px solid var(--field-line); border-radius: var(--radius-small); font-weight: 400; color: var(--text); }
+}
+.demo-fields {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.75rem; padding: 0; border: 0;
+  legend { padding: 0; margin-bottom: 0.7rem; font-weight: 650; color: var(--heading); }
+  label { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 46px; padding: 0 1.1rem; border: 1px solid var(--field-line); border-radius: 999px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+}
+
+// The request builder in the home hero: a sentence with two choices between brackets.
+.composer {
+  background: var(--surface); color: var(--text); border: var(--border); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: 0 40px 80px -20px color-mix(in srgb, black 45%, transparent);
+
+  h2 { font-size: 1rem; font-family: var(--font); letter-spacing: 0; color: var(--muted); margin-bottom: 1.25rem; }
+  .line { display: block; font: var(--heading-weight) clamp(1.5rem, 2.3vw, 2rem)/1.2 var(--font-heading); letter-spacing: -0.025em; color: var(--heading); }
+  .slot {
+    display: flex; align-items: center; gap: 0.7rem; margin: 0.6rem 0 1.4rem;
+    &::before, &::after { @include bracket; content: ''; flex: none; height: 1.9rem; background: var(--link); }
+    &::after { scale: -1 1; }
+  }
+  select {
+    appearance: none; flex: 0 1 auto; min-width: 0; max-width: 100%; min-height: 52px; field-sizing: content; text-overflow: ellipsis; padding: 0.2rem 0.3rem; font: inherit; letter-spacing: inherit;
+    color: var(--link); background: transparent; border: 0; border-bottom: 2px solid var(--field-line); border-radius: 0; cursor: pointer;
+    &:hover { border-color: var(--link); }
+    option { font: 500 1rem var(--font); color: var(--text); background: var(--surface); }
+  }
+  .btn.primary.primary { width: 100%; background-color: var(--accent); color: var(--on-accent); }
+  :is(a, select):focus-visible { outline-color: var(--link); }
+}

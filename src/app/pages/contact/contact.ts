@@ -13,6 +13,8 @@ import { INDUSTRIES, INQUIRIES, SITE } from '../../site';
 export class ContactPage {
   /** From the address, as in /contact/?service=Business%20Consulting. Preselects the service. */
   readonly service = input<string>();
+  /** The same for the industry, as in ?industry=Insurance. */
+  readonly industry = input<string>();
 
   protected readonly site = SITE;
   protected readonly inquiries = INQUIRIES;

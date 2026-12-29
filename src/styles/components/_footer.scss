@@ -1,14 +1,19 @@
 @use '../abstracts' as *;
 
-.site-footer { background: var(--banner); color: var(--banner-text); font-size: 0.95rem; }
-.site-footer .container { padding: 4rem 0 2rem; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem; }
-@include below(tablet) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-.site-footer h4 { color: var(--on-banner); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+.site-footer { background: var(--banner); color: var(--banner-text); border-top: 1px solid var(--banner-line); overflow: clip; }
+.site-footer .container { padding: 4.5rem 0 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 2.5rem 2rem; }
+@include below(tablet) { .footer-grid { grid-template-columns: 1fr 1fr; > :first-child { grid-column: 1 / -1; } } }
+.site-footer h4 { color: var(--banner-text); font: 600 1rem/1.3 var(--font); letter-spacing: 0; margin-bottom: 1rem; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
-.site-footer li { margin-bottom: 0.55rem; }
+.site-footer li { margin-bottom: 0.6rem; }
 .site-footer a { color: var(--on-banner); }
-.site-footer .wordmark { color: var(--on-banner); font-weight: 750; font-size: 1.2rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem; }
-.site-footer .wordmark img { height: 26px; filter: var(--banner-logo-filter); }
-.footer-bottom { border-top: 1px solid var(--banner-line); margin-top: 3rem; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.88rem; }
+.site-footer .wordmark { color: var(--on-banner); font: 800 1.4rem/1.1 var(--font-heading); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.7rem; }
+.site-footer .wordmark img { height: 30px; width: auto; filter: var(--banner-logo-filter); }
+.footer-bottom { border-top: 1px solid var(--banner-line); margin-top: 3.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.95rem; }
 .footer-bottom nav { display: flex; gap: 1.25rem; }
+// The name across the whole page, cut off by its lower edge.
+.footer-name {
+  height: 0.62em; font: 900 29vw/0.8 var(--font-heading); letter-spacing: -0.04em; text-align: center; white-space: nowrap; user-select: none;
+  color: color-mix(in srgb, var(--on-banner) 12%, var(--banner));
+}

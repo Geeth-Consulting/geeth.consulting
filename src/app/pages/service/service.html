@@ -4,10 +4,10 @@
   <div class="container split" style="align-items:start">
     <div>
       @for (paragraph of page.intro; track $index) {
-        <p>{{ paragraph }}</p>
+        <p [class.opening]="$first">{{ paragraph }}</p>
       }
     </div>
-    <div class="panel">
+    <div class="panel dark">
       <h2 class="panel-title">{{ page.panel.title }}</h2>
       <ul class="checks">
         @for (item of page.panel.items; track item) {
@@ -23,9 +23,9 @@
   <section class="section soft">
     <div class="container">
       <div class="section-head"><span class="kicker">The value we bring</span><h2>Why clients choose us</h2></div>
-      <div class="grid three">
+      <div class="ruled">
         @for (reason of page.reasons; track reason.title) {
-          <div class="card"><h3>{{ reason.title }}</h3><p>{{ reason.text }}</p></div>
+          <div><h3>{{ reason.title }}</h3><p>{{ reason.text }}</p></div>
         }
       </div>
     </div>
@@ -59,11 +59,11 @@
   <section class="section" [class.soft]="!page.skills && !page.technologies">
     <div class="container">
       <div class="section-head"><span class="kicker">{{ page.eyebrow }}</span><h2>{{ page.related.heading }}</h2></div>
-      <div class="grid three">
+      <ul class="rows">
         @for (item of related(); track item.path) {
-          <a class="card" [routerLink]="'/' + item.path"><app-icon [name]="item.icon" /><h3>{{ item.name }}</h3><p>{{ item.tagline }}</p><span class="more">Learn more &rarr;</span></a>
+          <li><a [routerLink]="'/' + item.path"><strong>{{ item.name }}</strong><span>{{ item.tagline }}</span></a></li>
         }
-      </div>
+      </ul>
     </div>
   </section>
 }

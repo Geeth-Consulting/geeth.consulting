@@ -40,3 +40,10 @@ $breakpoints: (
   margin: 0;
   padding: 0;
 }
+
+/// A bracket from the GEETH logo, as a shape to fill with a background color. Set its height;
+/// "scale: -1 1" turns it to the right.
+@mixin bracket {
+  aspect-ratio: 310 / 443;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 443'%3E%3Cpath d='M0 173L310 0V116L126 221L310 326V442L0 269z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

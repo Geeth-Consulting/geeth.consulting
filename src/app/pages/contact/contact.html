@@ -1,3 +1,4 @@
+@let chosenIndustry = industry();
 <app-page-hero
   eyebrow="Contact"
   heading="Contact GEETH"
@@ -18,7 +19,7 @@
           <select name="Industry">
             <option value="">Choose an industry</option>
             @for (industry of industries; track industry.id) {
-              <option>{{ industry.name }}</option>
+              <option [selected]="industry.name === chosenIndustry">{{ industry.name }}</option>
             }
             <option>Other</option>
           </select>

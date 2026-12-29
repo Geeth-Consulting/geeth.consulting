@@ -2,12 +2,13 @@
 
 // The bar above the header: theme picker and light/dark switch.
 .theme-bar {
-  background: var(--soft);
-  border-bottom: 1px solid var(--line);
+  background: var(--banner);
+  color: var(--banner-text);
+  border-bottom: 1px solid var(--banner-line);
   font-size: 0.88rem;
 
   .container { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; min-height: 44px; }
-  .slogan { margin-right: auto; color: var(--muted); }
+  .slogan { margin-right: auto; }
 
   @include below(tablet) {
     .slogan { display: none; }
@@ -23,6 +24,11 @@
 
   &:hover { border-color: var(--link); color: var(--link); }
   svg { width: 16px; height: 16px; flex: none; }
+}
+
+.theme-bar .theme-button {
+  background: transparent; color: var(--on-banner); border-color: transparent;
+  &:hover { border-color: var(--banner-line); }
 }
 
 // Dots with a theme's accent and second color, on its page color.
