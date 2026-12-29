@@ -1,55 +1,8 @@
 @use '../abstracts' as *;
 
-.section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
-.section.soft { background: var(--soft); }
-
-// The heading on the left, its introduction on the right.
-.section-head {
-  display: grid; grid-template-columns: 1.4fr 1fr; column-gap: 3rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem);
-  h2 { grid-column: 1; margin: 0; }
-  p { grid-column: 2; margin: 0 0 0.3rem; color: var(--muted); font-size: 1.12rem; }
-  @include below(tablet) { grid-template-columns: minmax(0, 1fr); p { grid-column: 1; margin-top: 1rem; } }
-}
-.kicker { display: block; grid-column: 1 / -1; font-weight: 650; color: var(--link); margin-bottom: 0.7rem; }
-
-.grid { display: grid; gap: 1.25rem; }
-.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-
-.card {
-  @include surface;
-  padding: 2rem; transition: transform 0.25s ease, border-color 0.25s ease;
-}
-a.card { color: inherit; display: block; }
-a.card:hover { text-decoration: none; transform: translateY(-4px); border-color: var(--link); }
-.card p { color: var(--muted); margin-bottom: 0; }
-.card .more { display: inline-block; margin-top: 1rem; font-weight: 650; color: var(--link); }
-.icon { display: block; margin-bottom: 1.75rem; color: var(--link); }
-.icon svg { display: block; width: 38px; height: 38px; stroke-width: 1.4; }
-
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-@include below(tablet) { .split { grid-template-columns: minmax(0, 1fr); } }
-.opening { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.5; color: var(--heading); }
-
-.checks { list-style: none; padding: 0; margin: 0 0 1em; }
-.checks li { position: relative; padding-left: 2rem; margin-bottom: 0.7rem; }
-.checks li::before {
-  content: ""; position: absolute; left: 0; top: 0.25rem; width: 1.2rem; height: 1.2rem; border-radius: 50%;
-  background: var(--link);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 100 24 12 12 0 000-24zM6.8 11l3.4 3.4 7-7.1 1.8 1.8-8.8 8.9-5.2-5.2z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
-.chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 1rem; font-size: 0.95rem; color: var(--text); }
-.chip-group h3 { margin-bottom: 0.9rem; }
-
-.panel { @include surface; padding: clamp(1.5rem, 3vw, 2.5rem); }
-.panel.dark { background: var(--banner); color: var(--banner-text); }
-.panel.dark h2, .panel.dark h3 { color: var(--on-banner); }
-
 .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
 .logos figure {
-  margin: 0; height: 104px; border-radius: var(--radius-small);
+  margin: 0; height: 104px; border-radius: var(--g-radius-small);
   background: white; /* the logos are drawn for white */
   display: grid; place-items: center; padding: 1.1rem;
 }
@@ -57,27 +10,25 @@ a.card:hover { text-decoration: none; transform: translateY(-4px); border-color:
 .logos figure:hover img { filter: none; opacity: 1; }
 
 // "Actively hiring": a dot that breathes (see _motion.scss) before the words. For dark panels.
-.hiring { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--on-banner); font-weight: 650; }
+.hiring { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--g-on-banner); font-weight: 650; }
 .hiring::before { content: ''; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; }
 .btns .hiring { margin-left: 0.5rem; }
 
 // The open roles of one field: its name on the left, the roles on the right.
 .track { display: grid; grid-template-columns: 1fr 2.4fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); }
 .track + .track { margin-top: clamp(3rem, 6vw, 5rem); }
-.track > div p { color: var(--muted); }
+.track > div p { color: var(--g-muted); }
 @include below(tablet) { .track { grid-template-columns: minmax(0, 1fr); } }
 
 // What a role does, with the part of the working time each duty takes.
 .duties { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); }
-.share { color: var(--muted); }
-.share .bar { display: block; height: 8px; margin-bottom: 0.5rem; border-radius: 999px; background: var(--line); overflow: hidden; }
-.share .bar span { display: block; height: 100%; border-radius: inherit; background: var(--link); }
+.share { color: var(--g-muted); }
+.share .bar { display: block; height: 8px; margin-bottom: 0.5rem; border-radius: 999px; background: var(--g-line); overflow: hidden; }
+.share .bar span { display: block; height: 100%; border-radius: inherit; background: var(--g-link); }
 
 /* The opt-in illustration on the products page */
 .optin { max-width: 420px; }
-.optin label.box { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: var(--text); margin: 0.75rem 0 1rem; }
+.optin label.box { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: var(--g-text); margin: 0.75rem 0 1rem; }
 .optin input[type="checkbox"] { margin-top: 0.3rem; width: 1rem; height: 1rem; flex: none; }
-.optin .field { border: 1px solid var(--line); border-radius: var(--radius-small); padding: 0.65rem 0.85rem; color: var(--muted); }
-.optin .send { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-small); padding: 0.7rem; text-align: center; font-weight: 650; }
-.note { font-size: 0.92rem; color: var(--muted); }
-
+.optin .field { border: 1px solid var(--g-line); border-radius: var(--g-radius-small); padding: 0.65rem 0.85rem; color: var(--g-muted); }
+.optin .send { background: var(--g-accent); color: var(--g-on-accent); border-radius: var(--g-radius-small); padding: 0.7rem; text-align: center; font-weight: 650; }

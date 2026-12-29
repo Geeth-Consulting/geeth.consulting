@@ -44,7 +44,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   @supports (animation-timeline: view()) {
     // How far down the page the reader is, along the lower edge of the header.
     .site-header::after {
-      content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--on-banner); transform-origin: 0 50%;
+      content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--g-on-banner); transform-origin: 0 50%;
       animation: grow-x linear both; animation-timeline: scroll(root);
     }
 

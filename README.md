@@ -5,8 +5,10 @@ application. Every page is built ahead of time as HTML, so it needs no server an
 
 ## Work on it
 
-Needs Node.js 24.15 or later.
+Needs Node.js 24.15 or later. The themes and shared components live in their own repository,
+[geeth-core/theme](https://github.com/geeth-core/theme), which is a submodule in `libs/theme`.
 
+    git submodule update --init    # once, after cloning
     npm install
     npm start        # http://localhost:4200, reloads as you edit
     npm run build    # the finished site, in dist/geeth-website/browser
@@ -16,11 +18,14 @@ Needs Node.js 24.15 or later.
 Every push to `main` builds and publishes the site (`.github/workflows/deploy.yml`). Set it up once:
 
 1. In the repository, open Settings > Pages and set Source to "GitHub Actions".
-2. At the domain's DNS provider, point geeth.consulting at GitHub Pages: A records to 185.199.108.153,
+2. While geeth-core/theme is private, the build needs permission to read it. Create a fine-grained
+   personal access token for that repository only, with read access to its contents, and save it in
+   this repository under Settings > Secrets and variables > Actions as `THEME_TOKEN`.
+3. At the domain's DNS provider, point geeth.consulting at GitHub Pages: A records to 185.199.108.153,
    185.199.109.153, 185.199.110.153 and 185.199.111.153, and a CNAME record from `www` to
    `geeth-consulting.github.io`. Leave the MX (email) records as they are.
-3. In Settings > Pages, enter geeth.consulting as the custom domain, and turn on Enforce HTTPS.
-4. Run the workflow again (Actions > Deploy to GitHub Pages > Run workflow). The site's address is part
+4. In Settings > Pages, enter geeth.consulting as the custom domain, and turn on Enforce HTTPS.
+5. Run the workflow again (Actions > Deploy to GitHub Pages > Run workflow). The site's address is part
    of the build, so this step is needed whenever the domain changes.
 
 ## Where things are
@@ -36,12 +41,17 @@ Every push to `main` builds and publishes the site (`.github/workflows/deploy.ym
 | Animations | `src/styles/components/_motion.scss` |
 | Menus and footer links | `src/app/layout/menus.ts` |
 | Page titles, descriptions, redirects from old addresses | `src/app/app.routes.ts` |
-| Colors of a theme, or add one | `src/styles/themes/_definitions.scss` and `src/app/theme/themes.ts` |
+| Colors of a theme, or add one | `libs/theme/themes.json`, then `npm run build` in `libs/theme` |
 
 ## Styles
 
-`src/styles.scss` loads four folders: `abstracts` (functions and mixins), `themes`, `base` and `components`.
-Components use tokens such as `var(--accent)` and `var(--surface)`, never fixed colors, so each works in every theme.
+The theme library in `libs/theme` brings the themes, page defaults and shared components (buttons, cards, forms,
+banners, lists). `src/styles.scss` loads it without its `g-` class prefix, and `src/styles/components` adds the
+parts that only this website has. Use tokens such as `var(--g-accent)` and `var(--g-surface)`, never fixed colors,
+so that each part works in every theme.
+
+To change the library: edit it in `libs/theme`, run `npm install`, `npm run build` and `npm test` there, commit
+and push it, then commit the new submodule version here.
 
 A theme is one line: its colors and a recipe, such as `soft`, `glass` or `hard`, that sets corners, borders,
 shadows and type. The light and dark versions are derived from that line. The build stops if a text color

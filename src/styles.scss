@@ -1,12 +1,11 @@
-// Everything is built from four folders:
-//   abstracts   functions and mixins; no output
-//   themes      the color and shape tokens of every theme, for light and dark
-//   base        page defaults
-//   components  one file per part of the page, written with the tokens only
-@use 'styles/themes';
-@use 'styles/base';
+// The theme library (libs/theme) brings the themes, the page defaults and the shared components.
+// This website uses its classes without the prefix, and adds its own parts in styles/components.
+@use '@geeth-io/theme/scss/config' with ($prefix: '');
+@use '@geeth-io/theme/scss/themes';
+@use '@geeth-io/theme/scss/base';
+@use '@geeth-io/theme/scss/components' as library;
 @use 'styles/components';
-@use 'styles/themes/effects';
+@use '@geeth-io/theme/scss/themes/effects';
 
 // The typeface files. Sass moves these lines to the top of the finished stylesheet.
 @import url('@fontsource-variable/red-hat-display/index.css');

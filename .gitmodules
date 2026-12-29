@@ -1,0 +1,3 @@
+[submodule "libs/theme"]
+	path = libs/theme
+	url = https://github.com/geeth-core/theme.git

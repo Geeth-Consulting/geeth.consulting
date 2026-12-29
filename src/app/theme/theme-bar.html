@@ -19,7 +19,7 @@
     <h2 id="theme-panel-title">Choose a theme</h2>
     <button class="theme-button" type="button" popovertarget="theme-panel" popovertargetaction="hide">Close</button>
   </div>
-  <input #box type="search" aria-label="Search themes" placeholder="Search themes, such as glass, retro or dashboard" [value]="search()" (input)="search.set(box.value)">
+  <input #box type="search" aria-label="Search themes" placeholder="Search themes, such as forest, night or dashboard" [value]="search()" (input)="search.set(box.value)">
   @for (group of groups(); track group.name) {
     <h3>{{ group.name }}</h3>
     <ul>

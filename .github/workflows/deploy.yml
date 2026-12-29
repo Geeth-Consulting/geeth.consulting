@@ -23,6 +23,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      # The theme library is a submodule in another organization. While it is private, the secret
+      # THEME_TOKEN must hold a token that can read it (see README). A public one needs no secret.
+      - id: theme
+        run: echo "commit=$(git rev-parse HEAD:libs/theme)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: geeth-core/theme
+          ref: ${{ steps.theme.outputs.commit }}
+          path: libs/theme
+          token: ${{ secrets.THEME_TOKEN || github.token }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24

@@ -1,9 +1,0 @@
-@use 'groups' as *;
-@use 'recipes';
-
-// Loaded after the components, so a recipe can adjust them.
-@each $recipe, $selectors in $by-recipe {
-  :root:is(#{$selectors}) {
-    @include recipes.effects($recipe);
-  }
-}
