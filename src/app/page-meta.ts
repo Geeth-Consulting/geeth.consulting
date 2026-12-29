@@ -81,7 +81,7 @@ const ORGANIZATION = {
   alternateName: 'GEETH Consulting',
   legalName: SITE.legalName,
   slogan: SITE.slogan,
-  description: 'Professional staffing, recruitment, business and technology consulting, and software products.',
+  description: 'Business and technology consulting, recruitment, and software products.',
   foundingDate: String(SITE.founded),
   url: `${SITE.url}/`,
   logo: `${SITE.url}/assets/img/logo.png`,

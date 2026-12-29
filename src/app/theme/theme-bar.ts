@@ -4,7 +4,7 @@ import { createThemePicker, restoreTheme } from '@geeth.io/theme';
 import { ROLES } from '../pages/careers/roles';
 
 /**
- * The bar at the top of every page: hiring notice, and the theme library's Appearance panel. The script
+ * The bar at the top of every page: hiring notice, and the Geeth Theme. The script
  * in index.html shows the visitor's look before the first paint; its defaults must match the ones here.
  */
 @Component({
@@ -26,7 +26,7 @@ export class ThemeBar {
   constructor() {
     const destroyed = inject(DestroyRef);
     afterNextRender(() => {
-      restoreTheme({ theme: 'geeth', mode: 'light' });
+      restoreTheme({ theme: 'geeth', mode: 'light' }, { fontFolder: 'assets/fonts/' });
       destroyed.onDestroy(createThemePicker(this.picker().nativeElement, { prefix: '' }));
     });
   }

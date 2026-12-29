@@ -7,6 +7,7 @@
 .samples { padding: 0; }
 .contact-card { display: flex; gap: 1rem; align-items: flex-start; }
 .contact-card .icon { flex: none; margin: 0; }
+.contact-card p { overflow-wrap: anywhere; }
 .contact-card h3 { margin-bottom: 0.25rem; }
 
 .footer-grid > * { min-width: 0; }

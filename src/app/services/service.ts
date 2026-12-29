@@ -1,5 +1,5 @@
 import { Inquiry } from '../site';
-import { IconName } from '../shared/icons';
+import { IconName } from '@geeth.io/theme';
 
 export interface ItemGroup {
   title: string;

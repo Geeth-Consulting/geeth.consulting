@@ -22,6 +22,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*/{LICENSE,files/*-latin-wght-normal.woff2}",
+                "input": "node_modules/@fontsource-variable",
+                "output": "assets/fonts"
               }
             ],
             "styles": [
@@ -36,7 +41,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "700kB",
+                  "maximumWarning": "850kB",
                   "maximumError": "1MB"
                 },
                 {

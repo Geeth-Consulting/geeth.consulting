@@ -46,9 +46,9 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     component: HomePage,
-    title: 'GEETH | Professional Staffing & Technology Consulting',
+    title: 'GEETH | Business & Technology Consulting',
     data: {
-      description: 'GEETH connects businesses with experienced professionals and delivers technology solutions: staffing, recruitment, consulting and software engineering.',
+      description: 'GEETH connects businesses with experienced professionals and delivers technology solutions: business and technology consulting, recruitment and software engineering.',
     },
   },
   {
@@ -90,7 +90,7 @@ export const routes: Routes = [
     component: AboutPage,
     title: 'About Us | GEETH',
     data: {
-      description: 'About GEETH and Geeth LLC, founded in 2024 in Milwaukee, Wisconsin: staffing, business and technology consulting, software development and quality assurance.',
+      description: 'About GEETH and Geeth LLC, founded in 2024 in Milwaukee, Wisconsin: business and technology consulting, software development and quality assurance.',
     },
   },
   {
@@ -136,7 +136,7 @@ export const routes: Routes = [
     component: ContactPage,
     title: 'Contact GEETH',
     data: {
-      description: 'Contact GEETH about staffing, consulting, software development or our products. Milwaukee, Wisconsin, +1 (269) 217-7377.',
+      description: 'Contact GEETH about consulting, software development or our products. Milwaukee, Wisconsin, +1 (269) 217-7377.',
     },
   },
   {
@@ -144,7 +144,7 @@ export const routes: Routes = [
     component: FaqPage,
     title: 'Questions and Answers | GEETH',
     data: {
-      description: 'Answers about GEETH: staffing and ways to hire, industries, technology consulting, GEETH World, Maya, and how to request staff or apply for a job.',
+      description: 'Answers about GEETH: ways to hire, industries, technology consulting, GEETH World, Maya, and how to request staff or apply for a job.',
     },
   },
   {
@@ -183,7 +183,7 @@ export const routes: Routes = [
     path: 'sitemap',
     component: SitemapPage,
     title: 'Sitemap | GEETH',
-    data: { description: 'Every page of the GEETH website: staffing, consulting, technology, industries, products and company information.' },
+    data: { description: 'Every page of the GEETH website: consulting, technology, industries, products and company information.' },
   },
   ...PRODUCT_PAGES.map((content) => {
     const product = PRODUCTS.find((item) => item.id === content.id)!;

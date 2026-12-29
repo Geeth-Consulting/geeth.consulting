@@ -11,7 +11,7 @@ import { Component, input } from '@angular/core';
           <div class="signin">
             <strong>Sign in once</strong>
             <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M11 12l9-9M16 7l3 3" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14L6 11H10L13 14V18L10 21H6L3 18ZM11.5 12.5L20 4M16.5 7.5L19.5 10.5" /></svg>
               Use a passkey
             </span>
             <span>Use a security key</span>

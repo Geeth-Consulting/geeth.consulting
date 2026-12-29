@@ -3,7 +3,7 @@ export const SITE = {
   /** The address search engines should list. */
   url: 'https://geeth.consulting',
   brand: 'GEETH',
-  slogan: 'Professional Staffing, Consulting & Technology Solutions',
+  slogan: 'Business & Technology Consulting',
   legalName: 'Geeth Limited Liability Co.',
   founded: 2024,
   /** Every contact link and the inquiry form use this address. */

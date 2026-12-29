@@ -11,7 +11,7 @@ export interface Question {
 export const QUESTIONS: readonly Question[] = [
   {
     question: 'What does GEETH do?',
-    answer: 'GEETH provides professional staffing, recruitment, and business and technology consulting. It also builds software products, including GEETH World for single sign-on, GEETH Design, and GEETH IO with its application builder, Maya.',
+    answer: 'GEETH provides business and technology consulting, and recruits professionals for its clients. It also builds software products, including GEETH World for single sign-on, GEETH Design, and GEETH IO with its application builder, Maya.',
     link: { label: 'About GEETH', path: '/about' },
   },
   {

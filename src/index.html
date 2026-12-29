@@ -16,6 +16,8 @@
       const device = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', mode = saved('mode') || 'light';
       root.dataset.theme = saved('theme') || 'geeth';
       root.dataset.mode = mode === 'auto' ? device : mode;
+      root.dataset.icons = saved('icons') || 'line';
+      if (saved('faces')) document.head.append(Object.assign(document.createElement('style'), { textContent: saved('faces') }));
       root.style.cssText = JSON.parse(saved('style') || '{}')[root.dataset.mode] || '';
     } catch {}
   </script>
