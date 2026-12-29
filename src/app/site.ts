@@ -34,18 +34,20 @@ export type Inquiry = (typeof INQUIRIES)[number];
 export interface Product {
   id: string;
   name: string;
-  /** Where the product lives. It is linked once the product is available. */
+  /** The product's own address, shown as text. */
   site: string;
   purpose: string;
   description: string;
   features: string[];
   available: boolean;
-  /** The product's own page on this website, if it has one. Cards and menus lead there. */
-  page?: string;
+  /** The product's page on this website. */
+  page: string;
+  /** Set it once the product's own website works for visitors; the pages then link to it. */
+  url?: string;
 }
 
 /** The API framework of GEETH IO, as its name appears on every page. */
-export const API_FRAMEWORK = 'SchmaticGT.js';
+export const API_FRAMEWORK = 'SchematicGT.js';
 
 /** The product family. Set available to true when a product launches. */
 export const PRODUCTS: readonly Product[] = [
@@ -57,15 +59,19 @@ export const PRODUCTS: readonly Product[] = [
     description: 'One secure sign-in for every app a company runs.',
     features: ['Single sign-on', 'Passkeys and security keys', 'Two-step verification', 'ID verification'],
     available: true,
+    page: '/products/geeth-world',
+    url: 'https://geeth.world/',
   },
   {
     id: 'design',
     name: 'GEETH Design',
     site: 'studio.geeth.design',
     purpose: 'Design studio',
-    description: 'One canvas for diagrams, house plans, 3D scenes, websites and print.',
+    description: 'One studio for house plans, 3D, diagrams, websites, games and print, with an AI partner.',
     features: ['Diagrams and design canvases', 'House plans and 3D rendering', 'Web games and static websites', 'Greeting cards and RSVPs', 'Children’s books'],
     available: true,
+    page: '/products/geeth-design',
+    url: 'https://studio.geeth.design/',
   },
   {
     id: 'ai',
@@ -75,15 +81,17 @@ export const PRODUCTS: readonly Product[] = [
     description: 'One chat with the knowledge of your field. A central Context Switcher sends each task to the agent that knows the subject.',
     features: ['One chat for every subject', 'Context Switcher with specialized node agents', 'Retrieval-augmented generation (RAG)', 'Fine-tuned models'],
     available: false,
+    page: '/products/geeth-ai',
   },
   {
     id: 'db',
     name: 'GEETH DB',
     site: 'geethdb.com',
     purpose: 'Lightweight database',
-    description: 'One lightweight database for the different kinds of data an application needs.',
-    features: ['Vector', 'SQL', 'NoSQL', 'Big data'],
+    description: 'One lightweight engine for SQL, documents, vectors and big data jobs.',
+    features: ['SQL and documents (NoSQL)', 'Vector and text search', 'Big data jobs', 'Replicas, clusters and backups'],
     available: false,
+    page: '/products/geeth-db',
   },
   {
     id: 'io',
@@ -103,6 +111,7 @@ export const PRODUCTS: readonly Product[] = [
     description: 'A central DevOps platform, optimized for maintaining applications built with GEETH IO.',
     features: ['Centralized DevOps', 'Maintenance of GEETH IO applications'],
     available: false,
+    page: '/products/geeth-cloud',
   },
 ];
 

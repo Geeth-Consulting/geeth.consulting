@@ -56,6 +56,23 @@ a.card:hover { text-decoration: none; transform: translateY(-4px); border-color:
 .logos img { max-height: 52px; width: auto; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s, opacity 0.2s; }
 .logos figure:hover img { filter: none; opacity: 1; }
 
+// "Actively hiring": a dot that breathes (see _motion.scss) before the words. For dark panels.
+.hiring { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--on-banner); font-weight: 650; }
+.hiring::before { content: ''; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; }
+.btns .hiring { margin-left: 0.5rem; }
+
+// The open roles of one field: its name on the left, the roles on the right.
+.track { display: grid; grid-template-columns: 1fr 2.4fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); }
+.track + .track { margin-top: clamp(3rem, 6vw, 5rem); }
+.track > div p { color: var(--muted); }
+@include below(tablet) { .track { grid-template-columns: minmax(0, 1fr); } }
+
+// What a role does, with the part of the working time each duty takes.
+.duties { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); }
+.share { color: var(--muted); }
+.share .bar { display: block; height: 8px; margin-bottom: 0.5rem; border-radius: 999px; background: var(--line); overflow: hidden; }
+.share .bar span { display: block; height: 100%; border-radius: inherit; background: var(--link); }
+
 /* The opt-in illustration on the products page */
 .optin { max-width: 420px; }
 .optin label.box { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: var(--text); margin: 0.75rem 0 1rem; }
@@ -64,12 +81,3 @@ a.card:hover { text-decoration: none; transform: translateY(-4px); border-color:
 .optin .send { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-small); padding: 0.7rem; text-align: center; font-weight: 650; }
 .note { font-size: 0.92rem; color: var(--muted); }
 
-// Sections rise into place as they scroll in. Only their position moves, so nothing is ever hidden.
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .section-head, .card, .tile, .rows li, .ruled > *, .split > * {
-      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
-    }
-  }
-}
-@keyframes rise { from { translate: 0 48px; } }

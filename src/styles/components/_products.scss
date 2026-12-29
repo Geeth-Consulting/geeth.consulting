@@ -42,8 +42,6 @@ $plate-text: #cdd0e6;
 .visual text { font: 600 13px var(--font); fill: currentColor; }
 .visual .fine { fill: none; stroke: var(--field-line); stroke-width: 1.5; }
 .visual .flow { fill: none; stroke: var(--link); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 9; }
-@media (prefers-reduced-motion: no-preference) { .visual .flow { animation: flow 1.2s linear infinite; } }
-@keyframes flow { to { stroke-dashoffset: -11; } }
 
 .visual .signin {
   align-self: end; width: min(100%, 270px); padding: 1.4rem 1.4rem 1.8rem; background: var(--surface); color: var(--heading); border-radius: var(--radius) var(--radius) 0 0;
@@ -78,24 +76,18 @@ $plate-text: #cdd0e6;
   input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
 }
 
-// The request builder in the home hero: a sentence with two choices between brackets.
+// The drawing on a product's own page.
+.tile.stage { display: block; }
+.tile.stage .visual { height: clamp(260px, 32vw, 420px); padding: clamp(1.25rem, 3vw, 2.5rem); }
+.tile.stage.world .visual { padding-bottom: 0; }
+
+// The short form in the home hero.
 .composer {
-  background: var(--surface); color: var(--text); border: var(--border); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem);
   box-shadow: 0 40px 80px -20px color-mix(in srgb, black 45%, transparent);
 
-  h2 { font-size: 1rem; font-family: var(--font); letter-spacing: 0; color: var(--muted); margin-bottom: 1.25rem; }
-  .line { display: block; font: var(--heading-weight) clamp(1.5rem, 2.3vw, 2rem)/1.2 var(--font-heading); letter-spacing: -0.025em; color: var(--heading); }
-  .slot {
-    display: flex; align-items: center; gap: 0.7rem; margin: 0.6rem 0 1.4rem;
-    &::before, &::after { @include bracket; content: ''; flex: none; height: 1.9rem; background: var(--link); }
-    &::after { scale: -1 1; }
-  }
-  select {
-    appearance: none; flex: 0 1 auto; min-width: 0; max-width: 100%; min-height: 52px; field-sizing: content; text-overflow: ellipsis; padding: 0.2rem 0.3rem; font: inherit; letter-spacing: inherit;
-    color: var(--link); background: transparent; border: 0; border-bottom: 2px solid var(--field-line); border-radius: 0; cursor: pointer;
-    &:hover { border-color: var(--link); }
-    option { font: 500 1rem var(--font); color: var(--text); background: var(--surface); }
-  }
+  h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -0.025em; color: var(--heading); margin-bottom: 0.3rem; }
+  p { color: var(--muted); margin-bottom: 1.5rem; }
   .btn.primary.primary { width: 100%; background-color: var(--accent); color: var(--on-accent); }
-  :is(a, select):focus-visible { outline-color: var(--link); }
+  :is(input, select, button):focus-visible { outline-color: var(--link); }
 }
+.page-hero .status { align-self: center; }

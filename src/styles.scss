@@ -7,3 +7,7 @@
 @use 'styles/base';
 @use 'styles/components';
 @use 'styles/themes/effects';
+
+// The typeface files. Sass moves these lines to the top of the finished stylesheet.
+@import url('@fontsource-variable/red-hat-display/index.css');
+@import url('@fontsource-variable/red-hat-text/index.css');

@@ -93,7 +93,8 @@ $swiss: 'Helvetica Neue', Helvetica, Arial, sans-serif;
         var(--page);
     }
     .section.soft { background: color-mix(in srgb, var(--soft) 55%, transparent); }
-    .card, .panel { background: color-mix(in srgb, var(--surface) 82%, transparent); }
+    // Not on banners: text on a see-through panel over a strong color is hard to read.
+    .section:not(.banner) :is(.card, .panel) { background: color-mix(in srgb, var(--surface) 82%, transparent); }
   } @else if $recipe == gradient {
     .btn.primary, .nav .cta { background-image: linear-gradient(120deg, transparent, color-mix(in srgb, var(--on-accent) 14%, transparent)); }
     .hero, .page-hero { --glow: 60%; }

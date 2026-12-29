@@ -15,6 +15,8 @@ export class ContactPage {
   readonly service = input<string>();
   /** The same for the industry, as in ?industry=Insurance. */
   readonly industry = input<string>();
+  readonly people = input<string>();
+  readonly start = input<string>();
 
   protected readonly site = SITE;
   protected readonly inquiries = INQUIRIES;

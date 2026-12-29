@@ -2,6 +2,7 @@ import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { routes } from './app.routes';
+import { EDUCATION, HIRING, Role } from './pages/careers/roles';
 import { QUESTIONS } from './pages/faq/questions';
 import { Service } from './services';
 import { PRODUCTS, SITE } from './site';
@@ -32,6 +33,7 @@ export class PageMeta extends TitleStrategy {
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ name: 'robots', content: route.data['hidden'] ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
     this.meta.updateTag({ property: 'og:site_name', content: SITE.brand });
@@ -139,6 +141,26 @@ function subject(path: string, url: string, description: string, data: { [key: s
   if (app) {
     return [{ '@type': 'SoftwareApplication', '@id': `${url}#app`, name: app.name, applicationCategory: app.category, operatingSystem: 'Web', description, url, publisher: provider }];
   }
+  const role = data['role'] as Role | undefined;
+  // Without a true place of work and kind of employment, search engines reject a job (see roles.ts).
+  if (role && HIRING.place && HIRING.employment) {
+    const list = (items: readonly string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+    return [
+      {
+        '@type': 'JobPosting',
+        '@id': `${url}#job`,
+        title: role.name,
+        description: `<p>${role.summary}</p>${role.duties.map((duty) => `<p>${duty.title}</p>${list(duty.items)}`).join('')}<p>${role.skills}</p>`,
+        skills: role.skills,
+        qualifications: `${EDUCATION.intro} ${EDUCATION.paths.join(' ')}`,
+        datePosted: HIRING.posted,
+        employmentType: HIRING.employment,
+        hiringOrganization: provider,
+        jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: HIRING.place.city, addressRegion: HIRING.place.region, addressCountry: 'US' } },
+        url,
+      },
+    ];
+  }
   if (path === 'products') {
     return PRODUCTS.filter((product) => product.available).map((product) => ({
       '@type': 'SoftwareApplication',
@@ -147,7 +169,7 @@ function subject(path: string, url: string, description: string, data: { [key: s
       operatingSystem: 'Web',
       description: product.description,
       featureList: product.features,
-      url: product.page ? pageUrl(product.page.slice(1)) : `https://${product.site}/`,
+      url: pageUrl(product.page.slice(1)),
       publisher: provider,
     }));
   }

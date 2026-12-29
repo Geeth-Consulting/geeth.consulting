@@ -31,6 +31,9 @@ Every push to `main` builds and publishes the site (`.github/workflows/deploy.ym
 | A staffing, consulting or technology page, or add one | `src/app/services/` |
 | Other pages | `src/app/pages/` |
 | Questions and answers | `src/app/pages/faq/questions.ts` |
+| A product's page | `src/app/pages/product/product-pages.ts` |
+| Open roles, and the place of work for Google's job search | `src/app/pages/careers/roles.ts` |
+| Animations | `src/styles/components/_motion.scss` |
 | Menus and footer links | `src/app/layout/menus.ts` |
 | Page titles, descriptions, redirects from old addresses | `src/app/app.routes.ts` |
 | Colors of a theme, or add one | `src/styles/themes/_definitions.scss` and `src/app/theme/themes.ts` |

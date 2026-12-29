@@ -2,7 +2,7 @@
   <div class="container">
     <div class="hero-main">
       <div>
-        <h1><span class="hero-brand">GEETH</span>Professional Staffing &amp; Technology Consulting</h1>
+        <h1><span class="hero-brand">GEETH</span><span class="word" style="--i: 0">Professional</span>&ngsp;<span class="word" style="--i: 1">Staffing &amp;</span>&ngsp;<span class="word" style="--i: 2">Technology</span>&ngsp;<span class="word" style="--i: 3">Consulting</span></h1>
         <p class="lead">GEETH connects businesses with experienced professionals and delivers technology solutions tailored to their operational needs. From workforce recruitment and staffing to software engineering, enterprise consulting and digital transformation, we help organizations build capable teams and deliver successful projects.</p>
         <div class="btns">
           <a class="btn primary" routerLink="/staffing">Hire Talent</a>
@@ -65,6 +65,21 @@
   </div>
 </section>
 
+<section class="section soft">
+  <div class="container">
+    <div class="section-head">
+      <h2>We are actively hiring</h2>
+      <p>{{ roles }} open roles with the team behind Geeth.io, from associate to architect.</p>
+    </div>
+    <ul class="rows">
+      @for (track of tracks; track track.id) {
+        <li><a routerLink="/careers" fragment="open-roles"><strong>{{ track.name }}</strong><span>{{ track.description }}</span></a></li>
+      }
+    </ul>
+    <div class="btns"><a class="btn primary" routerLink="/careers">See all open roles</a></div>
+  </div>
+</section>
+
 <section class="section banner">
   <div class="container split">
     <div>
@@ -72,7 +87,7 @@
       <h2>GEETH World: one secure sign&#8209;in for every app</h2>
       <p>Our identity platform, geeth.world, signs people in once and keeps them signed in across all of your applications, with the protections modern businesses need.</p>
       <ul class="checks"><li>Single sign-on built on OpenID Connect and OAuth 2.1</li><li>Passkeys, security keys and an authenticator app</li><li>Optional ID verification with administrator review</li><li>Admin console with roles and a complete audit log</li></ul>
-      <div class="btns"><a class="btn primary" routerLink="/products" fragment="world">See how it works</a></div>
+      <div class="btns"><a class="btn primary" routerLink="/products/geeth-world">See how it works</a></div>
     </div>
     <pre class="code" tabindex="0" aria-label="Example code"><span class="c">// Add "Sign in with geeth.world" to a Node app</span>
 <span class="k">import</span> &#123; createSso &#125; <span class="k">from</span> <span class="s">'&#64;geeth/sso-node'</span>;

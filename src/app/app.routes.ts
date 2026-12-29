@@ -3,6 +3,8 @@ import { AboutPage } from './pages/about/about';
 import { AccessibilityPage } from './pages/accessibility/accessibility';
 import { BenefitsPage } from './pages/benefits/benefits';
 import { CareersPage } from './pages/careers/careers';
+import { RolePage } from './pages/careers/role';
+import { ROLES } from './pages/careers/roles';
 import { ContactPage } from './pages/contact/contact';
 import { EqualOpportunityPage } from './pages/equal-opportunity/equal-opportunity';
 import { FaqPage } from './pages/faq/faq';
@@ -11,13 +13,17 @@ import { HomePage } from './pages/home/home';
 import { HowWeWorkPage } from './pages/how-we-work/how-we-work';
 import { IndustriesPage } from './pages/industries/industries';
 import { MayaPage } from './pages/maya/maya';
+import { NotFoundPage } from './pages/not-found/not-found';
 import { PrivacyPage } from './pages/privacy/privacy';
+import { ProductPage } from './pages/product/product';
+import { PRODUCT_PAGES } from './pages/product/product-pages';
 import { ProductsPage } from './pages/products/products';
 import { ServicePage } from './pages/service/service';
 import { SitemapPage } from './pages/sitemap/sitemap';
 import { TermsPage } from './pages/terms/terms';
 import { TrainingPage } from './pages/training/training';
 import { SERVICES } from './services';
+import { PRODUCTS } from './site';
 
 /** Addresses from earlier versions of the website, and where they lead now. */
 const MOVED: Record<string, string> = {
@@ -100,9 +106,15 @@ export const routes: Routes = [
     component: CareersPage,
     title: 'Careers | GEETH',
     data: {
-      description: 'Find opportunities with GEETH: contract, contract-to-hire and permanent positions. Send us your resume.',
+      description: `GEETH is actively hiring: ${ROLES.length} open roles in application testing, implementation and platform engineering. See the work and apply by email.`,
     },
   },
+  ...ROLES.map((role) => ({
+    path: `careers/${role.slug}`,
+    component: RolePage,
+    title: `${role.name} | GEETH Careers`,
+    data: { role, description: `Open role at GEETH. ${role.summary.split('. ')[0].replace(/\.$/, '')}.` },
+  })),
   {
     path: 'training',
     component: TrainingPage,
@@ -173,6 +185,15 @@ export const routes: Routes = [
     title: 'Sitemap | GEETH',
     data: { description: 'Every page of the GEETH website: staffing, consulting, technology, industries, products and company information.' },
   },
+  ...PRODUCT_PAGES.map((content) => {
+    const product = PRODUCTS.find((item) => item.id === content.id)!;
+    return {
+      path: product.page.slice(1),
+      component: ProductPage,
+      title: content.title,
+      data: { description: content.description, content, app: product.available ? { name: product.name, category: 'BusinessApplication' } : undefined },
+    };
+  }),
   ...SERVICES.map((service) => ({
     path: service.path,
     component: ServicePage,
@@ -180,5 +201,11 @@ export const routes: Routes = [
     data: { description: service.description, service },
   })),
   ...Object.entries(MOVED).map(([path, target]) => ({ path, pathMatch: 'full' as const, redirectTo: `/${target}` })),
-  { path: '**', redirectTo: '' },
+  // The build turns the first one into 404.html.
+  ...['404', '**'].map((path) => ({
+    path,
+    component: NotFoundPage,
+    title: 'Page Not Found | GEETH',
+    data: { description: 'There is no page at this address on the GEETH website.', hidden: true },
+  })),
 ];

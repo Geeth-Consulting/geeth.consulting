@@ -4,7 +4,7 @@
 // geeth.consulting, or "/geeth.consulting" for https://geeth-consulting.github.io/geeth.consulting/.
 // The GitHub workflow sets it from the repository's Pages settings.
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const SITE_URL = 'https://geeth.consulting';
@@ -20,8 +20,12 @@ execSync(`npx ng build --base-href ${baseHref}`, { cwd: root, stdio: 'inherit' }
 // Angular's fallback shell. Every page is prerendered, so it is not needed.
 rmSync(join(built, 'index.csr.html'), { force: true });
 
+// GitHub Pages shows 404.html for an address that does not exist.
+copyFileSync(join(built, '404/index.html'), join(built, '404.html'));
+rmSync(join(built, '404'), { recursive: true });
+
 const { routes } = JSON.parse(readFileSync(join(dist, 'prerendered-routes.json'), 'utf8'));
-const paths = Object.keys(routes).map((route) => `${route}/`.replace(baseHref, '').replace(/^\/|\/$/g, ''));
+const paths = Object.keys(routes).map((route) => `${route}/`.replace(baseHref, '').replace(/^\/|\/$/g, '')).filter((path) => path !== '404');
 const pages = [];
 for (const path of paths) {
   const file = join(built, path, 'index.html');

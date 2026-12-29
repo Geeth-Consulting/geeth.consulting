@@ -26,17 +26,8 @@
   .hero, .page-hero, .cta-band { --size: 20rem; &::before, &::after { top: 9rem; opacity: 0.6; } }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero, .page-hero {
-    &::before { animation: open-left 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-    &::after { animation: open-right 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  }
-}
-@keyframes open-left { from { translate: 9rem 0; } }
-@keyframes open-right { from { translate: -9rem 0; } }
-
 .hero > .container { padding: clamp(3.5rem, 7vw, 6.5rem) 0 2.5rem; }
-.hero-main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.hero-main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; > * { min-width: 0; } }
 .hero h1 { font-size: clamp(2.7rem, 6.2vw, 5.4rem); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 0.45em; }
 .hero-brand { display: block; font-size: 1.4rem; line-height: 1.3; letter-spacing: 0; color: var(--banner-accent); margin-bottom: 1rem; }
 @include below(tablet) { .hero-main { grid-template-columns: minmax(0, 1fr); } }
@@ -58,14 +49,14 @@
 
 .section.banner { background: var(--banner); color: var(--banner-text); }
 .section.banner :is(h2, h3) { color: var(--on-banner); }
+.section.banner p a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .section.banner .kicker { color: var(--banner-accent); }
 :is(.section.banner, .panel.dark) .checks li::before { background: var(--on-banner); }
 
 .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.7rem 1.5rem; border-radius: var(--radius-small);
-  font-weight: 650; font-size: 1rem; border: 1px solid transparent; cursor: pointer; overflow-wrap: anywhere;
-  transition: background-color 0.2s, border-color 0.2s, filter 0.2s;
+  font-family: inherit; font-weight: 650; font-size: 1rem; border: 1px solid transparent; cursor: pointer; overflow-wrap: anywhere;
 }
 .btn:hover { text-decoration: none; }
 .btn.primary { background-color: var(--accent); color: var(--on-accent); }

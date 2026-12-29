@@ -1,13 +1,41 @@
 <app-page-hero
   eyebrow="Careers"
   heading="Find opportunities"
-  lead="We are always looking for talented professionals, for our clients and for our own team."
-/>
-<section class="section">
+  lead="We are actively hiring. Join the team behind Geeth.io, or work with our clients."
+>
+  <div class="btns" hero-actions>
+    <a class="btn primary" routerLink="/careers" fragment="open-roles">See {{ count }} open roles</a>
+    <a class="btn ghost" [href]="apply">Email your resume</a>
+    <span class="hiring">Actively hiring</span>
+  </div>
+</app-page-hero>
+
+<section class="section" id="open-roles">
+  <div class="container">
+    <div class="section-head">
+      <h2>Open roles</h2>
+      <p>Every role works with Geeth.io, our application development platform. Open one to see the work, the skills and how to apply.</p>
+    </div>
+    @for (track of tracks; track track.id) {
+      <div class="track">
+        <div>
+          <h3>{{ track.name }}</h3>
+          <p>{{ track.description }}</p>
+        </div>
+        <ul class="rows">
+          @for (role of track.roles; track role.slug) {
+            <li><a [routerLink]="'/careers/' + role.slug"><strong>{{ role.name }}</strong><span>{{ role.summary }}</span></a></li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>
+<section class="section soft">
   <div class="container split" style="align-items:start">
     <div>
       <span class="kicker">How to apply</span>
-      <h2>Send us your resume</h2>
+      <h2>No role that fits? Send us your resume</h2>
       <p>Email your resume to <app-email-link /> with a few lines about the work you want: your main skills, where you can work, when you can start, and whether you prefer contract or permanent work.</p>
       <p>We read what you send and contact you when a position fits. Applying costs nothing: we never charge candidates for a job.</p>
       <div class="btns"><a class="btn primary" [href]="apply">Email your resume</a><a class="btn outline" routerLink="/benefits">See our benefits</a></div>

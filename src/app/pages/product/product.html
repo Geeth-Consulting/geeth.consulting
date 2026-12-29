@@ -1,0 +1,84 @@
+@let page = content();
+@let item = product();
+<app-page-hero [eyebrow]="item.name" [heading]="page.heading" [lead]="page.lead">
+  <div class="btns" hero-actions>
+    @if (item.url) {
+      <a class="btn primary" [href]="item.url">Open {{ item.site }}</a>
+      <a class="btn ghost" routerLink="/contact" [queryParams]="{ service: 'Product Demonstration' }">Request a demonstration</a>
+    } @else {
+      <a class="btn primary" routerLink="/contact" [queryParams]="{ service: 'Product Demonstration' }">Ask about {{ item.name }}</a>
+      <span class="status">Coming soon</span>
+    }
+  </div>
+</app-page-hero>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>{{ page.intro.heading }}</h2>
+      @for (paragraph of page.intro.paragraphs; track $index) {
+        <p [class.opening]="$first">{{ paragraph }}</p>
+      }
+    </div>
+    <div class="tile stage {{ item.id }}"><app-product-visual [product]="item.id" /></div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <div class="section-head"><h2>{{ page.features.heading }}</h2></div>
+    <div class="ruled">
+      @for (feature of page.features.items; track feature.title) {
+        <div><h3>{{ feature.title }}</h3><p>{{ feature.text }}</p></div>
+      }
+    </div>
+  </div>
+</section>
+
+@if (page.code; as code) {
+  <section class="section banner">
+    <div class="container split">
+      <div><h2>{{ code.heading }}</h2><p>{{ code.text }}</p></div>
+      <pre class="code" tabindex="0" [attr.aria-label]="code.label">{{ code.lines }}</pre>
+    </div>
+  </section>
+}
+
+@if (page.steps; as steps) {
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{{ steps.heading }}</h2></div>
+      <div class="grid three steps">
+        @for (step of steps.items; track step.title) {
+          <div class="card"><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@if (page.checks; as checks) {
+  <section class="section banner">
+    <div class="container split">
+      <div><h2>{{ checks.heading }}</h2><p>{{ checks.text }}</p></div>
+      <ul class="checks">
+        @for (check of checks.items; track check) {
+          <li>{{ check }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<section class="section" [class.soft]="page.steps || page.code">
+  <div class="container">
+    <div class="section-head"><h2>More from the GEETH family</h2></div>
+    <ul class="rows">
+      @for (other of others(); track other.id) {
+        <li><a [routerLink]="other.page"><strong>{{ other.name }}</strong><span>{{ other.description }}</span></a></li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-band [heading]="'Talk to us about ' + item.name" text="Tell us what you want to do with it, and we will show you what fits." />

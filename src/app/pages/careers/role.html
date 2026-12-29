@@ -1,0 +1,75 @@
+@let job = role();
+<app-page-hero [eyebrow]="track().name + ': ' + track().field" [heading]="job.name" [lead]="job.summary">
+  <div class="btns" hero-actions>
+    <a class="btn primary" [href]="apply()">Apply by email</a>
+    <a class="btn ghost" routerLink="/careers">All open roles</a>
+    <span class="hiring">Actively hiring</span>
+  </div>
+</app-page-hero>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>What you will do</h2></div>
+    <div class="duties">
+      @for (duty of job.duties; track duty.title) {
+        <div>
+          <h3>{{ duty.title }}</h3>
+          @if (duty.share) {
+            <p class="share"><span class="bar" aria-hidden="true"><span [style.width.%]="duty.share"></span></span>{{ duty.share }}% of the work</p>
+          }
+          <ul class="checks">
+            @for (item of duty.items; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container split" style="align-items:start">
+    <div>
+      <h2>What you bring</h2>
+      <h3>Technical skills</h3>
+      <p>{{ job.skills }}</p>
+      <h3>What you will deliver</h3>
+      <p>{{ job.deliverables }}</p>
+    </div>
+    <div class="panel">
+      <h2 class="panel-title">Education or experience</h2>
+      <p>{{ education.intro }}</p>
+      <ul class="checks">
+        @for (path of education.paths; track path) {
+          <li>{{ path }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section banner">
+  <div class="container split">
+    <div>
+      <h2>Apply for this role</h2>
+      <p>The button opens an email with the role filled in. Attach your resume and send it. If nothing opens, write to <app-email-link /> and name the role.</p>
+      <div class="btns"><a class="btn primary" [href]="apply()">Apply by email</a><a class="btn ghost" routerLink="/benefits">See our benefits</a></div>
+    </div>
+    <div>
+      <p>Applying costs nothing: we never charge candidates for a job.</p>
+      <p>We welcome applicants from every background. Read our <a routerLink="/equal-opportunity">equal employment opportunity statement</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Other roles in {{ track().name.toLowerCase() }}</h2></div>
+    <ul class="rows">
+      @for (other of others(); track other.slug) {
+        <li><a [routerLink]="'/careers/' + other.slug"><strong>{{ other.name }}</strong><span>{{ other.summary }}</span></a></li>
+      }
+    </ul>
+  </div>
+</section>

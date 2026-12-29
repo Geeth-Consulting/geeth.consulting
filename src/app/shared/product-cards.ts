@@ -24,13 +24,12 @@ import { ProductVisual } from './product-visual';
               </ul>
             }
             <div class="links">
-              @if (product.page) {
-                <a [routerLink]="product.page">Explore {{ product.name }}</a>
+              <a [routerLink]="product.page">Explore {{ product.name }}</a>
+              @if (product.id === 'io') {
                 <a routerLink="/products/maya">Meet Maya</a>
-              } @else if (product.available) {
-                <a [href]="'https://' + product.site + '/'">Open {{ product.site }}</a>
-              } @else {
-                <span class="site">{{ product.site }}</span>
+              }
+              @if (product.url) {
+                <a [href]="product.url">Open {{ product.site }}</a>
               }
             </div>
           </div>

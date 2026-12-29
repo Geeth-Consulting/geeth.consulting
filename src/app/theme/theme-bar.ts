@@ -1,14 +1,18 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ROLES } from '../pages/careers/roles';
 import { ThemeService } from './theme-service';
 import { THEME_GROUPS } from './themes';
 
-/** The bar at the top of every page: theme picker and light/dark switch. */
+/** The bar at the top of every page: hiring notice, theme picker and light/dark switch. */
 @Component({
   selector: 'app-theme-bar',
+  imports: [RouterLink],
   templateUrl: './theme-bar.html',
 })
 export class ThemeBar {
   protected readonly themes = inject(ThemeService);
+  protected readonly roles = ROLES.length;
   protected readonly search = signal('');
   protected readonly dark = computed(() => this.themes.mode() === 'dark');
 

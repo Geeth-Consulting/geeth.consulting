@@ -47,7 +47,7 @@ export const QUESTIONS: readonly Question[] = [
   {
     question: 'What is GEETH World?',
     answer: 'GEETH World, at geeth.world, is a single sign-on (SSO) platform. People sign in once for all of a company’s applications, with passkeys, security keys, two-step verification and optional ID verification.',
-    link: { label: 'GEETH products', path: '/products' },
+    link: { label: 'See GEETH World', path: '/products/geeth-world' },
   },
   {
     question: 'How do I request staff or a consultant?',
@@ -56,7 +56,7 @@ export const QUESTIONS: readonly Question[] = [
   },
   {
     question: 'How do I apply for a job, and does it cost anything?',
-    answer: `Email your resume to ${SITE.email} with your main skills, where you can work and when you can start. Applying is free: GEETH never charges candidates for a job.`,
-    link: { label: 'Find opportunities', path: '/careers' },
+    answer: `GEETH is actively hiring. The careers page lists the open roles, and each has a button that starts your application by email. You can also email your resume to ${SITE.email} with your main skills, where you can work and when you can start. Applying is free: GEETH never charges candidates for a job.`,
+    link: { label: 'See the open roles', path: '/careers' },
   },
 ];

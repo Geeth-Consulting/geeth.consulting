@@ -1,3 +1,4 @@
+import { ROLES } from '../pages/careers/roles';
 import { serviceAt } from '../services';
 import { PRODUCTS } from '../site';
 
@@ -46,10 +47,10 @@ export const MENUS: readonly Menu[] = [
   },
   {
     label: 'Products',
-    links: PRODUCTS.flatMap((p) => {
-      const link: MenuLink = { label: p.name, hint: p.available ? p.purpose : `${p.purpose} (coming soon)`, path: p.page ?? '/products', fragment: p.page ? undefined : p.id };
+    links: [{ label: 'All products', hint: 'The GEETH family', path: '/products' }, ...PRODUCTS.flatMap((p) => {
+      const link: MenuLink = { label: p.name, hint: p.available ? p.purpose : `${p.purpose} (coming soon)`, path: p.page };
       return p.id === 'io' ? [link, { label: 'Maya', hint: 'Guided AI app builder', path: '/products/maya' }] : [link];
-    }),
+    })],
   },
   {
     label: 'Company',
@@ -57,7 +58,7 @@ export const MENUS: readonly Menu[] = [
       { label: 'About us', hint: 'Who we are and what we value', path: '/about' },
       { label: 'Leadership', hint: 'Who is behind GEETH', path: '/about', fragment: 'leadership' },
       { label: 'Our process', hint: 'How we work with you', path: '/how-we-work' },
-      { label: 'Careers', hint: 'Find opportunities', path: '/careers' },
+      { label: 'Careers', hint: `Actively hiring: ${ROLES.length} open roles`, path: '/careers' },
       { label: 'Training and CCRP', hint: 'Skills for consultants', path: '/training' },
       { label: 'Benefits', hint: 'Why consultants choose us', path: '/benefits' },
       { label: 'Questions and answers', hint: 'Short answers about GEETH', path: '/faq' },

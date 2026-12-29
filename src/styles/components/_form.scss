@@ -5,10 +5,23 @@
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
 .fields .wide { grid-column: 1 / -1; }
 @include below(phone) { .fields { grid-template-columns: 1fr; } }
-.form label { display: block; font-size: 0.92rem; font-weight: 600; color: var(--heading); min-width: 0; }
+.form label { display: block; font-size: 1rem; font-weight: 650; color: var(--heading); min-width: 0; }
 .form input, .form select, .form textarea {
-  display: block; width: 100%; margin-top: 0.35rem; padding: 0.65rem 0.8rem; font: inherit; font-weight: 400;
-  color: var(--text); background: var(--surface); border: 1px solid var(--field-line); border-radius: var(--radius-small);
+  display: block; width: 100%; min-height: 52px; margin-top: 0.45rem; padding: 0.7rem 0.95rem; font: inherit; font-weight: 450;
+  color: var(--text); background-color: var(--page); border: 1px solid var(--field-line); border-radius: var(--radius-small);
 }
 .form textarea { resize: vertical; }
 .form .note { margin-top: 1rem; }
+.form :is(input, select, textarea) {
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:hover { border-color: var(--link); }
+  &:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 30%, transparent); }
+  &::placeholder { color: var(--muted); opacity: 1; }
+}
+// The arrow of a list of choices is drawn from two triangles, so it takes the theme's color.
+.form select {
+  appearance: none; padding-right: 2.8rem; text-overflow: ellipsis; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--link) 50%), linear-gradient(135deg, var(--link) 50%, transparent 50%);
+  background-position: right 1.45rem center, right 1.05rem center; background-size: 0.42rem 0.42rem; background-repeat: no-repeat;
+  option { color: var(--text); background: var(--surface); }
+}

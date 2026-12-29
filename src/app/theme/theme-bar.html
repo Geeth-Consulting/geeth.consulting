@@ -1,9 +1,9 @@
-<section class="theme-bar" aria-label="Appearance">
+<section class="theme-bar" aria-label="Open roles and appearance">
   <div class="container">
-    <span class="slogan">Staffing, Consulting &amp; Technology</span>
-    <button class="theme-button" type="button" popovertarget="theme-panel">
+    <a class="hiring" routerLink="/careers"><span>Actively hiring<span class="long">: see {{ roles }} open roles</span></span></a>
+    <button class="theme-button" type="button" popovertarget="theme-panel" [attr.aria-label]="'Theme: ' + themes.theme().name">
       <span class="swatch" aria-hidden="true" [attr.data-theme]="themes.theme().id" [attr.data-mode]="themes.mode()"></span>
-      <span>Theme: {{ themes.theme().name }}</span>
+      <span><span class="long">Theme: </span>{{ themes.theme().name }}</span>
     </button>
     <button class="theme-button" type="button" role="switch" [attr.aria-checked]="dark()" aria-label="Dark mode" (click)="themes.toggleMode()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

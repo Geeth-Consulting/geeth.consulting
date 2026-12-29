@@ -8,11 +8,11 @@
   font-size: 0.88rem;
 
   .container { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; min-height: 44px; }
-  .slogan { margin-right: auto; }
+  .hiring { margin-right: auto; }
 
   @include below(tablet) {
-    .slogan { display: none; }
-    .container { justify-content: space-between; }
+    .long { display: none; }
+    .hiring { white-space: nowrap; }
   }
 }
 

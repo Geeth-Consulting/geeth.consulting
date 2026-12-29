@@ -1,47 +1,57 @@
-import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { INDUSTRIES, Inquiry } from '../../site';
 
 /** What a visitor may need, in their words, and the inquiry it starts. */
 const NEEDS: readonly { label: string; service: Inquiry }[] = [
-  { label: 'people for our team', service: 'Staffing and Recruitment' },
-  { label: 'an application built', service: 'Software Development' },
-  { label: 'advice on technology', service: 'Technology Consulting' },
-  { label: 'advice on our business', service: 'Business Consulting' },
-  { label: 'a product demonstration', service: 'Product Demonstration' },
+  { label: 'People for our team', service: 'Staffing and Recruitment' },
+  { label: 'An application built', service: 'Software Development' },
+  { label: 'Advice on technology', service: 'Technology Consulting' },
+  { label: 'Advice on our business', service: 'Business Consulting' },
+  { label: 'A product demonstration', service: 'Product Demonstration' },
 ];
 
-/** A sentence the visitor completes. The button opens the inquiry form with both choices filled in. */
+/**
+ * A short form that opens the inquiry form with its answers filled in. It asks for nothing personal,
+ * because the answers travel in the address: /contact/?service=...&industry=...
+ */
 @Component({
   selector: 'app-request-builder',
-  imports: [RouterLink],
   template: `
-    <div class="composer">
-      <h2>Tell us what you need</h2>
-      <span class="line">We need</span>
-      <span class="slot">
-        <select #need class="line" aria-label="What you need" (change)="choice.set(+need.value)">
-          @for (item of needs; track item.label) {
-            <option [value]="$index">{{ item.label }}</option>
-          }
-        </select>
-      </span>
-      <span class="line">for a company in</span>
-      <span class="slot">
-        <select #field class="line" aria-label="Your industry" (change)="industry.set(field.value)">
-          @for (item of industries; track item.id) {
-            <option [value]="item.name">{{ item.name }}</option>
-          }
-        </select>
-      </span>
-      <a class="btn primary" routerLink="/contact" [queryParams]="query()">Start your request</a>
-    </div>
+    <form class="panel form composer" action="contact/" method="get" (submit)="start($event)">
+      <h2>Start a request</h2>
+      <p>Four quick answers. You add your contact details next.</p>
+      <div class="fields">
+        <label class="wide">What do you need?
+          <select name="service">
+            @for (item of needs; track item.label) {
+              <option [value]="item.service">{{ item.label }}</option>
+            }
+          </select>
+        </label>
+        <label class="wide">Your industry
+          <select name="industry">
+            <option value="">Choose an industry</option>
+            @for (item of industries; track item.id) {
+              <option>{{ item.name }}</option>
+            }
+          </select>
+        </label>
+        <label>How many people?<input name="people" type="number" min="1" inputmode="numeric" placeholder="For example, 3"></label>
+        <label>Start date<input name="start" type="date"></label>
+      </div>
+      <button class="btn primary" type="submit">Continue</button>
+    </form>
   `,
 })
 export class RequestBuilder {
+  private readonly router = inject(Router);
   protected readonly needs = NEEDS;
   protected readonly industries = INDUSTRIES;
-  protected readonly choice = signal(0);
-  protected readonly industry = signal(INDUSTRIES[0].name);
-  protected readonly query = computed(() => ({ service: NEEDS[this.choice()].service, industry: this.industry() }));
+
+  protected start(event: Event): void {
+    event.preventDefault();
+    const answers = [...new FormData(event.target as HTMLFormElement)].filter(([, value]) => value);
+    this.router.navigate(['/contact'], { queryParams: Object.fromEntries(answers) });
+  }
 }

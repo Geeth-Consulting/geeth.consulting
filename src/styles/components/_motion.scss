@@ -1,0 +1,89 @@
+@use '../abstracts' as *;
+
+// All of the site's motion, in one file. Everything here is decoration on top of a finished page:
+// people who ask their device for less motion get none of it, and browsers without scroll-driven
+// animations show the content in place. Only position, opacity and line drawing move, which is cheap on phones.
+
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+@media (prefers-reduced-motion: no-preference) {
+  // --- Opening: the brackets part, the headline rises word by word, then the rest follows ---
+  .hero, .page-hero {
+    &::before { animation: open-left 1.2s $ease both; }
+    &::after { animation: open-right 1.2s $ease both; }
+  }
+  .hero h1 .word { display: inline-block; animation: lift 0.8s $ease both; animation-delay: calc(var(--i) * 90ms + 80ms); }
+  .hero-brand, .eyebrow { animation: lift 0.7s $ease both; }
+  .page-hero h1 { animation: lift 0.8s $ease 0.08s both; }
+  .page-hero .lead, .page-hero .btns, .page-hero .brand-plate { animation: lift 0.8s $ease 0.2s both; }
+  .hero-main .lead { animation: lift 0.8s $ease 0.45s both; }
+  .hero-main .btns { animation: lift 0.8s $ease 0.55s both; }
+  .hero .composer { animation: lift 0.9s $ease 0.35s both; }
+  .facts > div { animation: lift 0.7s $ease both; @for $i from 1 through 4 { &:nth-child(#{$i}) { animation-delay: #{0.55 + $i * 0.08}s; } } }
+
+  // --- Small responses to the pointer ---
+  .btn { transition: background-color 0.2s, border-color 0.2s, filter 0.2s, transform 0.2s $ease; &:hover { transform: translateY(-2px); } &:active { transform: scale(0.97); } }
+  .tile { transition: transform 0.35s $ease; &:hover { transform: translateY(-6px); } }
+  .rows a::after { transition: translate 0.3s $ease, background-color 0.2s; }
+  .rows a:is(:hover, :focus-visible)::after { translate: 6px 0; }
+  .card .icon { transition: transform 0.35s $ease; }
+  .card:hover .icon { transform: scale(1.12) rotate(-4deg); }
+  .drop-menu { animation: drop-in 0.22s $ease; }
+  .drop-menu a { transition: background-color 0.2s, color 0.2s; }
+  .composer:focus-within { transition: box-shadow 0.3s; }
+
+  // --- The drawings live: lines flow, chosen parts breathe ---
+  .visual .flow { animation: flow 1.2s linear infinite; }
+  .visual .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3s ease-in-out infinite; }
+  .visual .runner { offset-path: path('M160 100C130 50 105 38 82 38a62 62 0 0 0 0 124c23 0 48-12 78-62s55-62 78-62a62 62 0 0 1 0 124c-23 0-48-12-78-62z'); animation: run 6s linear infinite; }
+  .logos-pair img:last-child, .brand-plate.square img { animation: float 6s ease-in-out infinite; }
+
+  .hiring::before { animation: breathe 2s ease-out infinite; }
+
+  // --- Scrolling ---
+  @supports (animation-timeline: view()) {
+    // How far down the page the reader is, along the lower edge of the header.
+    .site-header::after {
+      content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--on-banner); transform-origin: 0 50%;
+      animation: grow-x linear both; animation-timeline: scroll(root);
+    }
+
+    // Content rises and appears as it enters, and is fully there before it reaches the middle of the screen.
+    .section-head, .duties > div, .track > div, .card, .tile:not(.stage), .rows li, .ruled > *, .split > *, .slashes, .logos figure, .questions > div, .demo > div {
+      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%;
+    }
+    // Neighbours follow one another.
+    :is(.grid, .ruled, .showcase, .demo) > :nth-child(3n + 2) { animation-range: entry 8% entry 90%; }
+    :is(.grid, .ruled, .demo) > :nth-child(3n) { animation-range: entry 16% entry 100%; }
+    .steps .card::before { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+
+    .share .bar span { transform-origin: 0 50%; animation: grow-x linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+
+    // The closing band's brackets open as it arrives, and the name at the end of the page rises.
+    .cta-band { view-timeline: --band; }
+    .cta-band::before { animation: open-left linear both; animation-timeline: --band; animation-range: entry 10% contain 20%; }
+    .cta-band::after { animation: open-right linear both; animation-timeline: --band; animation-range: entry 10% contain 20%; }
+    .footer-name { animation: rise-far linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+
+    // Lines draw themselves while their drawing scrolls in. The paths carry pathLength="1".
+    .visual { view-timeline: --drawing; }
+    .visual .draw { stroke-dasharray: 1; animation: draw linear both; animation-timeline: --drawing; animation-range: entry 20% cover 45%; }
+    .visual .appear { animation: appear linear both; animation-timeline: --drawing; animation-range: entry 80% cover 48%; }
+    .visual .signin { animation: rise-far linear both; animation-timeline: --drawing; animation-range: entry 10% cover 40%; }
+  }
+}
+
+@keyframes open-left { from { translate: 9rem 0; } }
+@keyframes open-right { from { translate: -9rem 0; } }
+@keyframes lift { from { opacity: 0; translate: 0 28px; } }
+@keyframes rise { from { opacity: 0; translate: 0 56px; } 60% { opacity: 1; } }
+@keyframes rise-far { from { translate: 0 45%; } }
+@keyframes drop-in { from { opacity: 0; translate: 0 -10px; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes flow { to { stroke-dashoffset: -11; } }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+@keyframes breathe { from { box-shadow: 0 0 0 0 currentColor; } 70%, to { box-shadow: 0 0 0 0.6rem transparent; } }
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes run { from { offset-distance: 0%; } to { offset-distance: 100%; } }

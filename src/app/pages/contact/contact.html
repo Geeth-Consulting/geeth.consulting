@@ -32,8 +32,8 @@
             }
           </select>
         </label>
-        <label>Estimated number of resources<input name="Estimated number of resources" type="number" min="1" inputmode="numeric"></label>
-        <label>Preferred start date<input name="Preferred start date" type="date"></label>
+        <label>Estimated number of resources<input name="Estimated number of resources" type="number" min="1" inputmode="numeric" [value]="people() ?? ''"></label>
+        <label>Preferred start date<input name="Preferred start date" type="date" [value]="start() ?? ''"></label>
         <label class="wide">Project requirements<textarea name="Project requirements" rows="3" maxlength="600"></textarea></label>
         <label class="wide">Message *<textarea name="Message" rows="4" maxlength="600" required></textarea></label>
       </div>
