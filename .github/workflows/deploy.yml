@@ -16,14 +16,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     env:
       THEME_TOKEN: ${{ secrets.THEME_TOKEN }}
       NPM_TOKEN: ${{ secrets.NPM_TOKEN || secrets.NODE_AUTH_TOKEN }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      host: ${{ steps.pages.outputs.host }}
     steps:
       - uses: actions/checkout@v7
       # The theme library is private. It comes from GitHub with the secret THEME_TOKEN, or else from npm with
@@ -57,9 +56,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/geeth-website/browser
+
+  # A job of its own: right after the upload, in the same job, GitHub did not find the uploaded site yet.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
       # Only the finished address is announced, not the github.io preview.
-      - if: steps.pages.outputs.host == 'geeth.consulting'
+      - if: needs.build.outputs.host == 'geeth.consulting'
+        uses: actions/checkout@v7
+      - if: needs.build.outputs.host == 'geeth.consulting'
         run: node scripts/notify-search-engines.mjs
         continue-on-error: true
