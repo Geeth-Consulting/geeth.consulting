@@ -1,0 +1,56 @@
+<app-page-hero
+  eyebrow="Maya by GEETH IO"
+  heading="Maya, the guided AI app builder"
+  lead="Build complete applications by drag and drop, with AI to guide you along the way."
+>
+  <div class="brand-plate square"><img src="assets/img/products/maya.svg" alt="Maya logo" width="400" height="400"></div>
+</app-page-hero>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">What Maya does</span>
+      <h2>From an idea to a working application</h2>
+      <p>Maya covers the screens people see and the data behind them, in one place.</p>
+    </div>
+    <div class="grid three">
+      <div class="card"><app-icon name="tiles" /><h3>Drag and drop</h3><p>Place components on the page and arrange them until the screen looks right.</p></div>
+      <div class="card"><app-icon name="chat" /><h3>Guided AI development</h3><p>AI helps you as you build, within the structure of your application.</p></div>
+      <div class="card"><app-icon name="layers" /><h3>One core code base</h3><p>Every application made with Maya runs on the same core code.</p></div>
+      <div class="card"><app-icon name="list" /><h3>Held in JSON</h3><p>The structure and content of your website are stored as JSON, separate from the code.</p></div>
+      <div class="card"><app-icon name="servers" /><h3>Schema-first APIs</h3><p>{{ framework }}, our API framework, starts from a TypeScript schema that works like a database entity.</p></div>
+      <div class="card"><app-icon name="globe" /><h3>Front to back</h3><p>Design, build and deploy full applications, including the API and the data.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">How it works</span>
+      <h2>Schema first, then screens</h2>
+    </div>
+    <div class="grid three steps">
+      <div class="card"><h3>Describe your data</h3><p>Decide what your application keeps track of, such as customers, orders or bookings.</p></div>
+      <div class="card"><h3>Build your screens</h3><p>Drag components into place and add your content, with AI to guide you.</p></div>
+      <div class="card"><h3>Deploy</h3><p>Publish the application. It runs on the shared GEETH IO core.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="kicker">The platform</span>
+      <h2>Powered by GEETH IO</h2>
+      <p>Maya is the builder of GEETH IO, our application development platform. See how the shared core, the JSON definitions and {{ framework }} fit together.</p>
+      <div class="btns">
+        <a class="btn primary" routerLink="/products/geeth-io">Explore GEETH IO</a>
+        <a class="btn outline" routerLink="/contact" [queryParams]="{ service: 'Product Demonstration' }">Request a demonstration</a>
+      </div>
+    </div>
+    <div class="brand-plate"><img src="assets/img/products/geeth-io.png" alt="Geeth.io logo" width="800" height="315"></div>
+  </div>
+</section>
+
+<app-cta-band heading="Build your next application with Maya" text="Tell us what you want to build and ask for a demonstration." />

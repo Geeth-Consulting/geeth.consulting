@@ -5,9 +5,11 @@ import { BenefitsPage } from './pages/benefits/benefits';
 import { CareersPage } from './pages/careers/careers';
 import { ContactPage } from './pages/contact/contact';
 import { EqualOpportunityPage } from './pages/equal-opportunity/equal-opportunity';
+import { GeethIoPage } from './pages/geeth-io/geeth-io';
 import { HomePage } from './pages/home/home';
 import { HowWeWorkPage } from './pages/how-we-work/how-we-work';
 import { IndustriesPage } from './pages/industries/industries';
+import { MayaPage } from './pages/maya/maya';
 import { PrivacyPage } from './pages/privacy/privacy';
 import { ProductsPage } from './pages/products/products';
 import { ServicePage } from './pages/service/service';
@@ -56,6 +58,22 @@ export const routes: Routes = [
     title: 'Products | GEETH',
     data: {
       description: 'GEETH products: GEETH World single sign-on, GEETH Design, GEETH AI, GEETH DB, GEETH IO and GEETH Cloud.',
+    },
+  },
+  {
+    path: 'products/geeth-io',
+    component: GeethIoPage,
+    title: 'GEETH IO, Application Development Platform | GEETH',
+    data: {
+      description: 'GEETH IO is an application development platform with one shared code base, websites described in JSON, and a schema-first API framework in TypeScript.',
+    },
+  },
+  {
+    path: 'products/maya',
+    component: MayaPage,
+    title: 'Maya, the Guided AI App Builder | GEETH',
+    data: {
+      description: 'Maya is the application builder of GEETH IO: drag-and-drop development with guided AI, one core code base and schema-first APIs.',
     },
   },
   {

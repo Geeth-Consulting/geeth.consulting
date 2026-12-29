@@ -8,7 +8,7 @@
     <div class="section-head">
       <span class="kicker">The GEETH family</span>
       <h2>Our products</h2>
-      <p>GEETH World and GEETH Design are available today. The others are in development and are marked as coming soon.</p>
+      <p>GEETH World, GEETH Design and GEETH IO are available today. The others are in development and are marked as coming soon.</p>
     </div>
     <app-product-cards detailed />
     <div class="btns"><a class="btn primary" routerLink="/contact" [queryParams]="{ service: 'Product Demonstration' }">Request a demonstration</a></div>
@@ -16,6 +16,20 @@
 </section>
 
 <section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Application development</span>
+      <h2>GEETH IO and Maya</h2>
+      <p>GEETH IO is the platform. Maya is the builder you work in.</p>
+    </div>
+    <div class="grid two">
+      <a class="card" routerLink="/products/geeth-io"><img class="app-logo" src="assets/img/products/geeth-io-icon.svg" alt="" width="64" height="64"><h3>GEETH IO</h3><p>One shared code base for every application, websites described in JSON, and a schema-first API framework.</p><span class="more">Explore GEETH IO &rarr;</span></a>
+      <a class="card" routerLink="/products/maya"><img class="app-logo" src="assets/img/products/maya.svg" alt="" width="64" height="64"><h3>Maya</h3><p>Drag-and-drop application building, with AI to guide you along the way.</p><span class="more">See Maya &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
   <div class="container">
     <div class="section-head">
       <span class="kicker">GEETH World</span>
@@ -33,7 +47,7 @@
   </div>
 </section>
 
-<section class="section soft">
+<section class="section">
   <div class="container">
     <div class="section-head center">
       <span class="kicker">How it works</span>
@@ -47,7 +61,7 @@
   </div>
 </section>
 
-<section class="section" id="security">
+<section class="section soft" id="security">
   <div class="container split">
     <div>
       <span class="kicker">Security</span>
@@ -62,7 +76,7 @@
   </div>
 </section>
 
-<section class="section soft" id="sms">
+<section class="section" id="sms">
   <div class="container split">
     <div>
       <span class="kicker">Text messages</span>

@@ -40,7 +40,12 @@ export interface Product {
   description: string;
   features: string[];
   available: boolean;
+  /** The product's own page on this website, if it has one. Cards and menus lead there. */
+  page?: string;
 }
+
+/** The API framework of GEETH IO, as its name appears on every page. */
+export const API_FRAMEWORK = 'SchmaticGT.js';
 
 /** The product family. Set available to true when a product launches. */
 export const PRODUCTS: readonly Product[] = [
@@ -84,10 +89,11 @@ export const PRODUCTS: readonly Product[] = [
     id: 'io',
     name: 'GEETH IO',
     site: 'geeth.io',
-    purpose: 'Low-code and no-code',
-    description: 'Application development with little or no code.',
-    features: ['Low-code development', 'No-code development'],
-    available: false,
+    purpose: 'Application development',
+    description: 'Low-code and no-code application development on one shared code base.',
+    features: ['Maya, the guided AI app builder', 'Drag-and-drop development', 'Structure and content held in JSON', `${API_FRAMEWORK}, a schema-first API framework`],
+    available: true,
+    page: '/products/geeth-io',
   },
   {
     id: 'cloud',

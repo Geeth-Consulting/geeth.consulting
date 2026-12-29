@@ -1,0 +1,82 @@
+<app-page-hero
+  eyebrow="GEETH IO"
+  heading="Build applications on one shared code base"
+  lead="GEETH IO is our application development platform. Its builder, Maya, lets you put an application together by drag and drop, with AI to guide you."
+>
+  <div class="brand-plate"><img src="assets/img/products/geeth-io.png" alt="Geeth.io logo" width="800" height="315"></div>
+</app-page-hero>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">The platform</span>
+      <h2>Three parts that work together</h2>
+      <p>You design in Maya. JSON records what you designed. {{ framework }} provides the API behind it.</p>
+    </div>
+    <div class="grid three">
+      <a class="card" routerLink="/products/maya"><app-icon name="tiles" /><h3>Maya</h3><p>The application builder: drag and drop, with guided AI development.</p><span class="more">See Maya &rarr;</span></a>
+      <div class="card"><app-icon name="list" /><h3>JSON definitions</h3><p>The structure and the content of each website are held in JSON.</p></div>
+      <div class="card"><app-icon name="servers" /><h3>{{ framework }}</h3><p>Our API framework. You describe your data in TypeScript, and the API follows from it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="container split">
+    <div>
+      <span class="kicker">One core</span>
+      <h2>Every application shares the same core code</h2>
+      <p>This is the biggest advantage of GEETH IO. Applications are not separate piles of code. They all run on one core code base, and JSON describes what makes each one different.</p>
+      <ul class="checks">
+        <li>The core is improved in one place</li>
+        <li>Structure and content are data, kept apart from the code</li>
+        <li>Applications are built the same way, so they are easier to maintain</li>
+      </ul>
+    </div>
+    <figure class="example">
+      <pre class="code" tabindex="0" aria-label="Example of a page described in JSON">&#123;
+  <span class="k">"page"</span>: <span class="s">"Home"</span>,
+  <span class="k">"sections"</span>: [
+    &#123;
+      <span class="k">"type"</span>: <span class="s">"banner"</span>,
+      <span class="k">"heading"</span>: <span class="s">"Fresh bread, every day"</span>,
+      <span class="k">"button"</span>: <span class="s">"Order now"</span>
+    &#125;,
+    &#123;
+      <span class="k">"type"</span>: <span class="s">"list"</span>,
+      <span class="k">"items"</span>: <span class="s">"products"</span>
+    &#125;
+  ]
+&#125;</pre>
+      <figcaption class="note">A simplified illustration of a page described in JSON.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="api-framework">
+  <div class="container split">
+    <div>
+      <span class="kicker">API framework</span>
+      <h2>{{ framework }}: start with the schema</h2>
+      <p>{{ framework }} is the API framework we built for GEETH IO. It takes a schema-first approach: you describe your data before anything else, in a TypeScript schema that looks and works much like a database entity.</p>
+      <ul class="checks">
+        <li>Schemas written in TypeScript</li>
+        <li>Fields and types defined as you would for a database table</li>
+        <li>Models and controllers, a structure developers already know</li>
+      </ul>
+    </div>
+    <figure class="example">
+      <pre class="code" tabindex="0" aria-label="Example of data described in TypeScript"><span class="c">// Describe the data first</span>
+<span class="k">interface</span> Product &#123;
+  id: <span class="s">number</span>;
+  name: <span class="s">string</span>;
+  price: <span class="s">number</span>;
+  inStock: <span class="s">boolean</span>;
+  createdAt: <span class="s">Date</span>;
+&#125;</pre>
+      <figcaption class="note">A simplified illustration in plain TypeScript, not the exact {{ framework }} syntax.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<app-cta-band heading="See GEETH IO at work" text="Tell us what you want to build and ask for a demonstration." />

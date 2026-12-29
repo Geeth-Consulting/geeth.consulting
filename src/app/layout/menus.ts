@@ -46,7 +46,10 @@ export const MENUS: readonly Menu[] = [
   },
   {
     label: 'Products',
-    links: PRODUCTS.map((p) => ({ label: p.name, hint: p.available ? p.purpose : `${p.purpose} (coming soon)`, path: '/products', fragment: p.id })),
+    links: PRODUCTS.flatMap((p) => {
+      const link: MenuLink = { label: p.name, hint: p.available ? p.purpose : `${p.purpose} (coming soon)`, path: p.page ?? '/products', fragment: p.page ? undefined : p.id };
+      return p.id === 'io' ? [link, { label: 'Maya', hint: 'Guided AI app builder', path: '/products/maya' }] : [link];
+    }),
   },
   {
     label: 'Company',

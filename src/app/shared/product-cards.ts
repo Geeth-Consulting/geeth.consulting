@@ -1,9 +1,11 @@
 import { booleanAttribute, Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PRODUCTS } from '../site';
 
 /** The product family. With "detailed", each card also lists what the product does. */
 @Component({
   selector: 'app-product-cards',
+  imports: [RouterLink],
   template: `
     <div class="grid three">
       @for (product of products; track product.id) {
@@ -18,7 +20,9 @@ import { PRODUCTS } from '../site';
               }
             </ul>
           }
-          @if (product.available) {
+          @if (product.page) {
+            <a class="more" [routerLink]="product.page">Explore {{ product.name }} &rarr;</a>
+          } @else if (product.available) {
             <a class="more" [href]="'https://' + product.site + '/'">{{ product.site }} &rarr;</a>
           } @else {
             <span class="site">{{ product.site }}</span>

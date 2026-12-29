@@ -1,14 +1,18 @@
 import { Component, input } from '@angular/core';
 
-/** The dark banner with the page's heading, on every page except the home page. */
+/** The dark banner with the page's heading, on every page except the home page.
+    A logo plate placed inside the element appears beside the heading. */
 @Component({
   selector: 'app-page-hero',
   template: `
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">{{ eyebrow() }}</span>
-        <h1>{{ heading() }}</h1>
-        <p class="lead">{{ lead() }}</p>
+        <div>
+          <span class="eyebrow">{{ eyebrow() }}</span>
+          <h1>{{ heading() }}</h1>
+          <p class="lead">{{ lead() }}</p>
+        </div>
+        <ng-content />
       </div>
     </section>
   `,
