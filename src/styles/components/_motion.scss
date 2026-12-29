@@ -49,7 +49,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     // Content rises and appears as it enters, and is fully there before it reaches the middle of the screen.
-    .section-head, .duties > div, .track > div, .card, .tile:not(.stage), .rows li, .ruled > *, .split > *, .slashes, .logos figure, .questions > div, .demo > div {
+    .section-head, .duties > div, .track > div, .card, .tile:not(.stage), .rows li, .ruled > *, .split > *, .slashes, .questions > div, .demo > div {
       animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%;
     }
     // Neighbours follow one another.

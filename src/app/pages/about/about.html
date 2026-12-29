@@ -64,16 +64,6 @@
       <p>See <a routerLink="/industries">the industries we recruit for</a>.</p>
     </div>
     <ul class="chips"><li>Banking</li><li>Financial services</li><li>Insurance</li><li>Telecommunications</li><li>Healthcare</li><li>Media and entertainment</li><li>Energy</li><li>Airlines and travel</li><li>Retail and payments</li><li>Government and public sector</li></ul>
-    <div class="section-head" style="margin-top:3rem">
-      <span class="kicker">Clients</span>
-      <h2>Organizations we have worked with</h2>
-      <p>Tier 1 and Tier 2 clients, including many Fortune 500 companies.</p>
-    </div>
-    <div class="logos">
-      @for (client of clients; track client.file) {
-        <figure><img [src]="'assets/img/clients/' + client.file" [alt]="client.name" loading="lazy"></figure>
-      }
-    </div>
   </div>
 </section>
 
