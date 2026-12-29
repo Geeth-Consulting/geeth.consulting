@@ -16,7 +16,7 @@
     "@angular/platform-server": "^22.0.0",
     "@angular/router": "^22.0.0",
     "@angular/ssr": "^22.0.5",
-    "@geeth/theme": "file:libs/theme",
+    "@geeth.io/theme": "file:libs/theme",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
