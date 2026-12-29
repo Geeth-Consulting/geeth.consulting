@@ -69,11 +69,18 @@
       <h2>Where our people work</h2>
       <p>Some of the organizations our consultants work with.</p>
     </div>
-    <ul class="slashes">
-      @for (name of clients; track name) {
-        <li>{{ name }}</li>
+    <ul class="logos">
+      @for (client of clients; track client.name) {
+        <li>
+          @if (client.logo; as logo) {
+            <img [src]="'assets/img/clients/' + logo.file" [alt]="client.name" [width]="logo.width" [height]="logo.height" loading="lazy">
+          } @else {
+            {{ client.name }}
+          }
+        </li>
       }
     </ul>
+    <p class="note" style="margin-top:1rem">Names and logos belong to their owners.</p>
   </div>
 </section>
 
