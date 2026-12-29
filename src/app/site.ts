@@ -7,7 +7,7 @@ export const SITE = {
   legalName: 'Geeth Limited Liability Co.',
   founded: 2024,
   /** Every contact link and the inquiry form use this address. */
-  email: 'geeth@geethsoft.com',
+  email: 'admin@geeth.consulting',
   phone: '+1 (269) 217-7377',
   phoneLink: 'tel:+12692177377',
   street: '3810 S Cherokee Way',
@@ -34,18 +34,70 @@ export type Inquiry = (typeof INQUIRIES)[number];
 export interface Product {
   id: string;
   name: string;
+  /** Where the product lives. It is linked once the product is available. */
+  site: string;
   purpose: string;
   description: string;
+  features: string[];
   available: boolean;
 }
 
 /** The product family. Set available to true when a product launches. */
 export const PRODUCTS: readonly Product[] = [
-  { id: 'world', name: 'GEETH World', purpose: 'Identity and authentication', description: 'One secure sign-in for every app: single sign-on, passkeys, two-step verification and ID verification, at geeth.world.', available: true },
-  { id: 'ai', name: 'GEETH AI', purpose: 'Artificial intelligence', description: 'Artificial intelligence products for business.', available: false },
-  { id: 'io', name: 'GEETH IO', purpose: 'Low-code and no-code', description: 'Application development with little or no code.', available: false },
-  { id: 'db', name: 'GEETH DB', purpose: 'Database management', description: 'A product for managing databases.', available: false },
-  { id: 'cli', name: 'GEETH CLI', purpose: 'Software generation', description: 'A command-line tool that generates software.', available: false },
+  {
+    id: 'world',
+    name: 'GEETH World',
+    site: 'geeth.world',
+    purpose: 'Single sign-on (SSO)',
+    description: 'One secure sign-in for every app a company runs.',
+    features: ['Single sign-on', 'Passkeys and security keys', 'Two-step verification', 'ID verification'],
+    available: true,
+  },
+  {
+    id: 'design',
+    name: 'GEETH Design',
+    site: 'studio.geeth.design',
+    purpose: 'Design studio',
+    description: 'One canvas for diagrams, house plans, 3D scenes, websites and print.',
+    features: ['Diagrams and design canvases', 'House plans and 3D rendering', 'Web games and static websites', 'Greeting cards and RSVPs', 'Children’s books'],
+    available: true,
+  },
+  {
+    id: 'ai',
+    name: 'GEETH AI',
+    site: 'geeth.ai',
+    purpose: 'Answers and task automation',
+    description: 'One chat with the knowledge of your field. A central Context Switcher sends each task to the agent that knows the subject.',
+    features: ['One chat for every subject', 'Context Switcher with specialized node agents', 'Retrieval-augmented generation (RAG)', 'Fine-tuned models'],
+    available: false,
+  },
+  {
+    id: 'db',
+    name: 'GEETH DB',
+    site: 'geethdb.com',
+    purpose: 'Lightweight database',
+    description: 'One lightweight database for the different kinds of data an application needs.',
+    features: ['Vector', 'SQL', 'NoSQL', 'Big data'],
+    available: false,
+  },
+  {
+    id: 'io',
+    name: 'GEETH IO',
+    site: 'geeth.io',
+    purpose: 'Low-code and no-code',
+    description: 'Application development with little or no code.',
+    features: ['Low-code development', 'No-code development'],
+    available: false,
+  },
+  {
+    id: 'cloud',
+    name: 'GEETH Cloud',
+    site: 'geeth.cloud',
+    purpose: 'DevOps platform',
+    description: 'A central DevOps platform, optimized for maintaining applications built with GEETH IO.',
+    features: ['Centralized DevOps', 'Maintenance of GEETH IO applications'],
+    available: false,
+  },
 ];
 
 export interface Industry {

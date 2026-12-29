@@ -28,7 +28,12 @@
     </div>
     <div class="panel">
       <h3>How the brand is organized</h3>
-      <ul class="checks"><li>GEETH Consulting: staffing, recruitment and consulting</li><li>GEETH World: identity and authentication</li><li>GEETH AI: artificial intelligence (coming soon)</li><li>GEETH IO: low-code and no-code development (coming soon)</li></ul>
+      <ul class="checks">
+        <li>GEETH Consulting: staffing, recruitment and consulting</li>
+        @for (product of products; track product.id) {
+          <li>{{ product.name }}: {{ product.purpose }}{{ product.available ? '' : ' (coming soon)' }}</li>
+        }
+      </ul>
     </div>
   </div>
 </section>

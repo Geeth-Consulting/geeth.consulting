@@ -53,9 +53,9 @@ export const routes: Routes = [
   {
     path: 'products',
     component: ProductsPage,
-    title: 'Products and GEETH World | GEETH',
+    title: 'Products | GEETH',
     data: {
-      description: 'GEETH products, including GEETH World (geeth.world): single sign-on, passkeys, two-step verification, text message security codes and ID verification.',
+      description: 'GEETH products: GEETH World single sign-on, GEETH Design, GEETH AI, GEETH DB, GEETH IO and GEETH Cloud.',
     },
   },
   {

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import { PRODUCTS } from '../site';
 
+/** The product family. With "detailed", each card also lists what the product does. */
 @Component({
   selector: 'app-product-cards',
   template: `
@@ -10,11 +11,24 @@ import { PRODUCTS } from '../site';
           <span class="status" [class.available]="product.available">{{ product.available ? 'Available' : 'Coming soon' }}</span>
           <h3>{{ product.name }}</h3>
           <p>{{ product.description }}</p>
+          @if (detailed()) {
+            <ul class="features">
+              @for (feature of product.features; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+          }
+          @if (product.available) {
+            <a class="more" [href]="'https://' + product.site + '/'">{{ product.site }} &rarr;</a>
+          } @else {
+            <span class="site">{{ product.site }}</span>
+          }
         </div>
       }
     </div>
   `,
 })
 export class ProductCards {
+  readonly detailed = input(false, { transform: booleanAttribute });
   protected readonly products = PRODUCTS;
 }

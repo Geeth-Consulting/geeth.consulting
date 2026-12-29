@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CtaBand } from '../../shared/cta-band';
 import { Icon } from '../../shared/icon';
 import { PageHero } from '../../shared/page-hero';
-import { SITE } from '../../site';
+import { PRODUCTS, SITE } from '../../site';
 import { CLIENTS } from './clients';
 
 @Component({
@@ -13,5 +13,6 @@ import { CLIENTS } from './clients';
 })
 export class AboutPage {
   protected readonly site = SITE;
+  protected readonly products = PRODUCTS;
   protected readonly clients = CLIENTS;
 }
