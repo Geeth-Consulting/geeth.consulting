@@ -27,18 +27,42 @@
       <p>To reach our leadership, <a routerLink="/contact">contact us</a>.</p>
     </div>
     <div class="panel">
-      <h3>How the brand is organized</h3>
-      <ul class="checks">
-        <li>GEETH Consulting: business and technology consulting</li>
-        @for (product of products; track product.id) {
-          <li>{{ product.name }}: {{ product.purpose }}{{ product.available ? '' : ' (coming soon)' }}</li>
-        }
-      </ul>
+      <h3>Company facts</h3>
+      <table class="table facts-table">
+        <tbody>
+          <tr><th scope="row">Legal name</th><td>{{ site.legalName }}</td></tr>
+          <tr><th scope="row">Founded</th><td>{{ site.founded }}</td></tr>
+          <tr><th scope="row">Office</th><td>{{ site.street }}, {{ site.city }}, {{ site.region }} {{ site.postalCode }}, USA</td></tr>
+          <tr><th scope="row">Phone</th><td><a [href]="site.phoneLink">{{ site.phone }}</a></td></tr>
+          <tr><th scope="row">Email</th><td><a [href]="'mailto:' + site.email">{{ site.email }}</a></td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<section class="section soft" id="solutions">
+<section class="section soft" id="family">
+  <div class="container">
+    <div class="section-head">
+      <h2>One company, a family of websites</h2>
+      <p>Our products have websites of their own. All of them belong to {{ site.legalName }}.</p>
+    </div>
+    <ul class="rows">
+      <li><a routerLink="/"><strong>GEETH Consulting</strong><span>Business and technology consulting, on geeth.consulting. You are here.</span></a></li>
+      @for (product of products; track product.id) {
+        <li>
+          @if (product.website ?? product.url; as address) {
+            <a [href]="address"><strong>{{ product.name }}</strong><span>{{ product.description }}{{ product.available ? '' : ' Coming soon.' }}</span></a>
+          } @else {
+            <a [routerLink]="product.page"><strong>{{ product.name }}</strong><span>{{ product.description }}{{ product.available ? '' : ' Coming soon.' }}</span></a>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="solutions">
   <div class="container">
     <div class="section-head">
       <span class="kicker">Enterprise solutions</span>
@@ -56,7 +80,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section soft">
   <div class="container">
     <div class="section-head">
       <span class="kicker">Industries</span>

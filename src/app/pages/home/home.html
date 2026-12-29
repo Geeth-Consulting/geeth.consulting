@@ -1,51 +1,29 @@
-<section class="hero">
-  <div class="container">
-    <div class="hero-main">
-      <div>
-        <h1><span class="hero-brand">GEETH</span><span class="word" style="--i: 0">Business &amp;</span>&ngsp;<span class="word" style="--i: 1">Technology</span>&ngsp;<span class="word" style="--i: 2">Consulting</span></h1>
-        <p class="lead">GEETH connects businesses with experienced professionals and delivers technology solutions tailored to their operational needs. From recruitment to software engineering, enterprise consulting and digital transformation, we help organizations build capable teams and deliver successful projects.</p>
-        <div class="btns">
-          <a class="btn primary" routerLink="/staffing">Hire Talent</a>
-          <a class="btn ghost" routerLink="/consulting">Explore Consulting Services</a>
-          <a class="btn ghost" routerLink="/careers">Find Opportunities</a>
-          <a class="btn ghost" routerLink="/contact">Contact Us</a>
-        </div>
-      </div>
-      <app-request-builder />
-    </div>
-    <dl class="facts">
-      <div><dt>Since {{ site.founded }}</dt><dd>Founded in Milwaukee, WI</dd></div>
-      <div><dt>Fortune 500</dt><dd>Clients across many industries</dd></div>
-      <div><dt>Onsite + offshore</dt><dd>Scalable delivery teams</dd></div>
-      <div><dt>3 ways to hire</dt><dd>Contract, contract-to-hire, direct</dd></div>
-    </dl>
-  </div>
-</section>
+<app-flight />
 
 <section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">What we do</span>
-      <h2>Our consulting services</h2>
-      <p>We bring the right professionals to your team, advise on your plans, and build the software behind them.</p>
+  <div class="container split">
+    <div>
+      <h2>Tell us what you need</h2>
+      <p class="opening">Choose what fits, and we get back to you with people, a plan or a demonstration.</p>
+      <dl class="company-facts">
+        <div><dt>Since {{ site.founded }}</dt><dd>Founded in Milwaukee, WI</dd></div>
+        <div><dt>Fortune 500</dt><dd>Clients across many industries</dd></div>
+        <div><dt>Onsite + offshore</dt><dd>Scalable delivery teams</dd></div>
+        <div><dt>3 ways to hire</dt><dd>Contract, contract-to-hire, direct</dd></div>
+      </dl>
     </div>
-    <ul class="rows">
-      <li><a routerLink="/staffing"><strong>Staffing</strong><span>Contract, contract-to-hire and permanent professionals, matched by our Staffing Quality Process.</span></a></li>
-      <li><a routerLink="/consulting"><strong>Consulting</strong><span>Technology, business, management and human resources consulting.</span></a></li>
-      <li><a routerLink="/technology/software-development"><strong>Technology</strong><span>Web, mobile and ERP solutions, cloud, data and AI, built and supported end to end.</span></a></li>
-      <li><a routerLink="/products"><strong>Products</strong><span>Single sign-on with GEETH World, a studio with GEETH Design, and app building with Maya.</span></a></li>
-    </ul>
+    <app-request-builder />
   </div>
 </section>
 
 <section class="section soft">
   <div class="container">
     <div class="section-head">
-      <span class="kicker">One brand</span>
-      <h2>The GEETH family</h2>
-      <p>GEETH Consulting is our consulting business. Our products carry the same name.</p>
+      <h2>From the blog</h2>
+      <p>What we learn while building our own products and hiring for others.</p>
     </div>
-    <app-product-cards />
+    <app-post-list count="3" />
+    <div class="btns"><a class="btn outline" routerLink="/blog">See all articles</a></div>
   </div>
 </section>
 
@@ -77,30 +55,6 @@
       }
     </ul>
     <div class="btns"><a class="btn primary" routerLink="/careers">See all open roles</a></div>
-  </div>
-</section>
-
-<section class="section banner">
-  <div class="container split">
-    <div>
-      <span class="kicker">For developers</span>
-      <h2>GEETH World: one secure sign&#8209;in for every app</h2>
-      <p>Our identity platform, geeth.world, signs people in once and keeps them signed in across all of your applications, with the protections modern businesses need.</p>
-      <ul class="checks"><li>Single sign-on built on OpenID Connect and OAuth 2.1</li><li>Passkeys, security keys and an authenticator app</li><li>Optional ID verification with administrator review</li><li>Admin console with roles and a complete audit log</li></ul>
-      <div class="btns"><a class="btn primary" routerLink="/products/geeth-world">See how it works</a></div>
-    </div>
-    <pre class="code" tabindex="0" aria-label="Example code"><span class="c">// Add "Sign in with geeth.world" to a Node app</span>
-<span class="k">import</span> &#123; createSso &#125; <span class="k">from</span> <span class="s">'&#64;geeth/sso-node'</span>;
-
-<span class="k">const</span> sso = createSso(&#123;
-  issuer: <span class="s">'https://api.geeth.world'</span>,
-  clientId: <span class="s">'your-app'</span>,
-  clientSecret: process.env.SSO_CLIENT_SECRET,
-  redirectUri: <span class="s">'https://your.app/auth/callback'</span>,
-&#125;);
-
-<span class="c">// Serves /auth/login, /auth/callback and /auth/logout</span>
-<span class="k">if</span> (<span class="k">await</span> sso.handle(req, res)) <span class="k">return</span>;</pre>
   </div>
 </section>
 

@@ -1,0 +1,62 @@
+<ng-template #inline let-parts>
+  @for (part of parts; track $index) {@switch (part.kind) {@case ('bold') {<strong>{{ part.text }}</strong>}@case ('code') {<code>{{ part.text }}</code>}@case ('page') {<a [routerLink]="part.to">{{ part.text }}</a>}@case ('link') {<a [href]="part.to">{{ part.text }}</a>}@default {{{ part.text }}}}}
+</ng-template>
+
+<article>
+  <app-page-hero [eyebrow]="post.topic" [heading]="post.title" [lead]="post.description">
+    <p class="byline" hero-actions>Published by GEETH, <time [attr.datetime]="post.published">{{ date }}</time>, {{ post.minutes }} minute read</p>
+  </app-page-hero>
+
+  <div class="section">
+    <div class="container article">
+      <nav class="contents" aria-label="In this article">
+        <p class="panel-title">In this article</p>
+        <ul>
+          @for (heading of headings; track heading.id) {
+            <li><a [routerLink]="[]" [fragment]="heading.id">{{ heading.text }}</a></li>
+          }
+        </ul>
+      </nav>
+      <div class="article-text">
+        @for (block of blocks; track $index) {
+          @switch (block.kind) {
+            @case ('heading') { <h2 [id]="block.id">{{ block.text }}</h2> }
+            @case ('paragraph') { <p [class.opening]="$first"><ng-container [ngTemplateOutlet]="inline" [ngTemplateOutletContext]="{ $implicit: block.parts }" /></p> }
+            @case ('code') { <pre class="code" tabindex="0" aria-label="Example code">{{ block.text }}</pre> }
+            @case ('list') {
+              <ul>
+                @for (item of block.items; track $index) {<li><ng-container [ngTemplateOutlet]="inline" [ngTemplateOutletContext]="{ $implicit: item }" /></li>}
+              </ul>
+            }
+            @case ('table') {
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
+                <table class="table">
+                  <thead><tr>@for (cell of block.head; track $index) {<th scope="col"><ng-container [ngTemplateOutlet]="inline" [ngTemplateOutletContext]="{ $implicit: cell }" /></th>}</tr></thead>
+                  <tbody>
+                    @for (row of block.rows; track $index) {
+                      <tr>@for (cell of row; track $index) {<td><ng-container [ngTemplateOutlet]="inline" [ngTemplateOutletContext]="{ $implicit: cell }" /></td>}</tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          }
+        }
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="section soft">
+  <div class="container">
+    <div class="section-head"><h2>Read next</h2></div>
+    <ul class="rows">
+      @for (other of more(); track other.slug) {
+        <li><a [routerLink]="'/blog/' + other.slug"><strong>{{ other.title }}</strong><span>{{ other.description }}</span></a></li>
+      }
+    </ul>
+    <div class="btns"><a class="btn outline" routerLink="/blog">See all articles</a></div>
+  </div>
+</section>
+
+<app-cta-band heading="Working on something similar?" text="Tell us about it, and we will tell you what we would do." />

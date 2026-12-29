@@ -4,9 +4,15 @@
   <div class="btns" hero-actions>
     @if (item.url) {
       <a class="btn primary" [href]="item.url">Open {{ item.site }}</a>
+      @if (item.website) {
+        <a class="btn ghost" [href]="item.website">Visit the {{ item.name }} website</a>
+      }
       <a class="btn ghost" routerLink="/contact" [queryParams]="{ service: 'Product Demonstration' }">Request a demonstration</a>
     } @else {
       <a class="btn primary" routerLink="/contact" [queryParams]="{ service: 'Product Demonstration' }">Ask about {{ item.name }}</a>
+      @if (item.website) {
+        <a class="btn ghost" [href]="item.website">Visit the {{ item.name }} website</a>
+      }
       <span class="status">Coming soon</span>
     }
   </div>

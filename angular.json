@@ -34,7 +34,13 @@
             ],
             "server": "src/main.server.ts",
             "outputMode": "static",
-            "inlineStyleLanguage": "scss"
+            "inlineStyleLanguage": "scss",
+            "loader": {
+              ".md": "text"
+            },
+            "define": {
+              "SITE_URL": "'https://geeth.consulting'"
+            }
           },
           "configurations": {
             "production": {

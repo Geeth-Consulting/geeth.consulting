@@ -22,7 +22,7 @@ jobs:
       THEME_TOKEN: ${{ secrets.THEME_TOKEN }}
       NPM_TOKEN: ${{ secrets.NPM_TOKEN || secrets.NODE_AUTH_TOKEN }}
     outputs:
-      host: ${{ steps.pages.outputs.host }}
+      base_url: ${{ steps.pages.outputs.base_url }}
     steps:
       - uses: actions/checkout@v7
       # The theme library is private. It comes from GitHub with the secret THEME_TOKEN, or else from npm with
@@ -53,6 +53,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/geeth-website/browser
@@ -67,9 +68,8 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
-      # Only the finished address is announced, not the github.io preview.
-      - if: needs.build.outputs.host == 'geeth.consulting'
-        uses: actions/checkout@v7
-      - if: needs.build.outputs.host == 'geeth.consulting'
-        run: node scripts/notify-search-engines.mjs
+      - uses: actions/checkout@v7
+      - run: node scripts/notify-search-engines.mjs
+        env:
+          SITE_URL: ${{ needs.build.outputs.base_url }}
         continue-on-error: true

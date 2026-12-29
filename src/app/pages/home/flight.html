@@ -1,0 +1,30 @@
+<section class="flight">
+  <div class="flight-back"><div class="flight-stage">
+    <canvas #canvas aria-hidden="true"></canvas>
+    <nav class="flight-index" aria-label="Chapters of this page">
+      @for (chapter of chapters; track chapter.id) {
+        <a [routerLink]="[]" [fragment]="chapter.id" [attr.aria-current]="current() === $index ? 'true' : null"><span>{{ chapter.name }}</span></a>
+      }
+    </nav>
+  </div></div>
+  @for (chapter of chapters; track chapter.id) {
+    <article class="chapter {{ chapter.side }}" [class.opening-chapter]="$first" [id]="chapter.id" tabindex="-1">
+      <div class="container">
+        <div class="chapter-text">
+          @if ($first) {
+            <h1><span class="hero-brand">GEETH</span><span class="word" style="--i: 0">Business &amp;</span>&ngsp;<span class="word" style="--i: 1">Technology</span>&ngsp;<span class="word" style="--i: 2">Consulting</span></h1>
+          } @else {
+            <p class="chapter-name">{{ chapter.name }}@if (chapter.soon) {<span class="status">Coming soon</span>}</p>
+            <h2>{{ chapter.heading }}</h2>
+          }
+          <p class="lead">{{ chapter.text }}</p>
+          <div class="btns">
+            @for (link of chapter.links; track link.path) {
+              <a class="btn" [class.primary]="$first" [class.ghost]="!$first" [routerLink]="link.path">{{ link.label }}</a>
+            }
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</section>

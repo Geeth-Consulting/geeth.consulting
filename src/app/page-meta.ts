@@ -2,6 +2,7 @@ import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { routes } from './app.routes';
+import { BLOG, Post, POSTS } from './pages/blog/posts';
 import { EDUCATION, HIRING, Role } from './pages/careers/roles';
 import { QUESTIONS } from './pages/faq/questions';
 import { Service, SERVICES } from './services';
@@ -34,23 +35,28 @@ export class PageMeta extends TitleStrategy {
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ name: 'robots', content: route.data['hidden'] ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' });
-    this.meta.updateTag({ property: 'og:type', content: 'website' });
+    const post = route.data['post'] as Post | undefined;
+    const scene = route.data['scene'] as string | undefined;
+    const image = scene ? `${SITE.url}/assets/img/scenes/${scene}.jpg` : `${SITE.url}/assets/img/share.png`;
+    this.meta.updateTag({ property: 'og:type', content: post ? 'article' : 'website' });
+    if (post) this.meta.updateTag({ property: 'article:published_time', content: post.published });
+    else this.meta.removeTag("property='article:published_time'");
     this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
     this.meta.updateTag({ property: 'og:site_name', content: SITE.brand });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ property: 'og:image', content: `${SITE.url}/assets/img/share.png` });
+    this.meta.updateTag({ property: 'og:image', content: image });
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
     this.meta.updateTag({ property: 'og:image:height', content: '630' });
-    this.meta.updateTag({ property: 'og:image:alt', content: `${SITE.brand}: ${SITE.slogan}` });
+    this.meta.updateTag({ property: 'og:image:alt', content: scene ? title : `${SITE.brand}: ${SITE.slogan}` });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.headElement('link', 'canonical', { rel: 'canonical', href: url });
 
     const graph: object[] = [
       ORGANIZATION,
       WEBSITE,
-      { '@type': PAGE_TYPES[path] ?? 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en-US', isPartOf: { '@id': WEBSITE['@id'] }, about: { '@id': ORGANIZATION['@id'] } },
+      { '@type': PAGE_TYPES[path] ?? 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en-US', isPartOf: { '@id': WEBSITE['@id'] }, about: { '@id': ORGANIZATION['@id'] }, primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 } },
       ...breadcrumbs(path, url),
       ...subject(path, url, description, route.data),
     ];
@@ -73,7 +79,7 @@ export class PageMeta extends TitleStrategy {
 }
 
 /** Pages that search engines know by a more exact name than WebPage. */
-const PAGE_TYPES: Record<string, string> = { about: 'AboutPage', contact: 'ContactPage', careers: 'CollectionPage', products: 'CollectionPage', industries: 'CollectionPage' };
+const PAGE_TYPES: Record<string, string> = { about: 'AboutPage', contact: 'ContactPage', careers: 'CollectionPage', products: 'CollectionPage', blog: 'CollectionPage', industries: 'CollectionPage' };
 
 const COUNTRY = { '@type': 'Country', name: 'United States' };
 
@@ -103,6 +109,8 @@ const ORGANIZATION = {
   },
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, areaServed: 'US', availableLanguage: 'English' },
   areaServed: COUNTRY,
+  // The products carry the company's name, and have websites of their own.
+  brand: PRODUCTS.map((product) => ({ '@type': 'Brand', name: product.name, description: product.description, url: product.website ?? product.url ?? pageUrl(product.page.slice(1)) })),
   knowsAbout: SERVICES.map((service) => service.name),
 };
 
@@ -121,9 +129,9 @@ function breadcrumbs(path: string, url: string): object[] {
   if (!path) return [];
   const parts = path.split('/');
   const pages = parts
-    .map((_, index) => routes.find((route) => route.path === parts.slice(0, index + 1).join('/') && route.component))
+    .map((_, index) => routes.find((route) => route.path === parts.slice(0, index + 1).join('/') && (route.component || route.loadComponent)))
     .filter((route) => route !== undefined)
-    .map((route) => ({ name: (route.data?.['service'] as Service | undefined)?.name ?? String(route.title).split(' | ')[0], path: route.path! }));
+    .map((route) => ({ name: (route.data?.['service'] as Service | undefined)?.name ?? (route.data?.['post'] as Post | undefined)?.title ?? String(route.title).split(' | ')[0], path: route.path! }));
   return [
     {
       '@type': 'BreadcrumbList',
@@ -138,12 +146,28 @@ function breadcrumbs(path: string, url: string): object[] {
   ];
 }
 
+/** An article, with who wrote it and when. */
+function article(post: Post): object {
+  const url = pageUrl(`blog/${post.slug}`);
+  const publisher = { '@id': ORGANIZATION['@id'] };
+  return {
+    '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.title, description: post.description, url, mainEntityOfPage: url, articleSection: post.topic,
+    datePublished: post.published, dateModified: post.updated ?? post.published, inLanguage: 'en-US', timeRequired: `PT${post.minutes}M`,
+    image: `${SITE.url}/assets/img/scenes/${post.scene}.jpg`, author: publisher, publisher,
+  };
+}
+
 /** What the page presents: a service, software, or questions with their answers. */
 function subject(path: string, url: string, description: string, data: { [key: string]: unknown }): object[] {
   const provider = { '@id': ORGANIZATION['@id'] };
   const service = data['service'] as Service | undefined;
   if (service) {
     return [{ '@type': 'Service', '@id': `${url}#service`, name: service.heading, serviceType: service.name, description: service.description, url, provider, areaServed: COUNTRY }];
+  }
+  const post = data['post'] as Post | undefined;
+  if (post) return [article(post)];
+  if (path === 'blog') {
+    return [{ '@type': 'Blog', '@id': `${url}#blog`, name: BLOG.title, description: BLOG.description, url, publisher: provider, blogPost: POSTS.map(article) }];
   }
   const app = data['app'] as AppInfo | undefined;
   if (app) {

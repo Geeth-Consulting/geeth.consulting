@@ -61,6 +61,7 @@ export const MENUS: readonly Menu[] = [
       { label: 'Careers', hint: `Actively hiring: ${ROLES.length} open roles`, path: '/careers' },
       { label: 'Training and CCRP', hint: 'Skills for consultants', path: '/training' },
       { label: 'Benefits', hint: 'Why consultants choose us', path: '/benefits' },
+      { label: 'Blog', hint: 'What we learn while building', path: '/blog' },
       { label: 'Questions and answers', hint: 'Short answers about GEETH', path: '/faq' },
     ],
   },

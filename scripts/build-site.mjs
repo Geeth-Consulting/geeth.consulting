@@ -7,7 +7,9 @@ import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const SITE_URL = 'https://geeth.consulting';
+// SITE_URL is the address that search engines should list. It is geeth.consulting, unless the workflow says that
+// the site is still published at its github.io address: then that one, so that it can be found right away.
+const SITE_URL = (process.env.SITE_URL || 'https://geeth.consulting').replace(/\/$/, '').replace(/^http:/, 'https:');
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist/geeth-website');
 const built = join(dist, 'browser');
@@ -15,7 +17,8 @@ const baseHref = `/${(process.env.BASE_PATH ?? '').replace(/^\/|\/$/g, '')}/`.re
 
 rmSync(dist, { recursive: true, force: true });
 // Git Bash on Windows would rewrite a path argument that starts with a slash, so no shell variables here.
-execSync(`npx ng build --base-href ${baseHref}`, { cwd: root, stdio: 'inherit' });
+if (!/^https:\/\/[\w./-]+$/.test(SITE_URL)) throw new Error(`Not an address: ${SITE_URL}`);
+execSync(`npx ng build --base-href ${baseHref} --define "SITE_URL='${SITE_URL}'"`, { cwd: root, stdio: 'inherit' });
 
 // Angular's fallback shell. Every page is prerendered, so it is not needed.
 rmSync(join(built, 'index.csr.html'), { force: true });
@@ -40,7 +43,16 @@ for (const name of readdirSync(join(root, 'public'), { recursive: true })) {
 }
 
 // Search engines get every page that is not a redirect.
-const urls = pages.sort().map((path) => `  <url><loc>${SITE_URL}/${path && `${path}/`}</loc></url>`);
+/** The articles, with the facts that their pages give to search engines. */
+const articles = pages
+  .filter((path) => path.startsWith('blog/'))
+  .map((path) => {
+    const html = readFileSync(join(built, path, 'index.html'), 'utf8');
+    const facts = JSON.parse(html.match(/id="structured-data"[^>]*>(.*?)<\/script>/s)[1])['@graph'].find((item) => item['@type'] === 'BlogPosting');
+    return { path, ...facts, text: readFileSync(join(root, 'content', `${path}.md`), 'utf8').replace(/\r/g, '').replace(/\]\(\//g, `](${SITE_URL}/`) };
+  });
+const changed = (path) => articles.find((article) => article.path === path)?.dateModified;
+const urls = pages.sort().map((path) => `  <url><loc>${SITE_URL}/${path && `${path}/`}</loc>${changed(path) ? `<lastmod>${changed(path)}</lastmod>` : ''}</url>`);
 writeFileSync(
   join(built, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
@@ -73,6 +85,7 @@ const SECTIONS = [
   ['Staffing', /^(staffing|outsourcing|services|industries|careers)/],
   ['Consulting and technology', /^(consulting|technology)/],
   ['Products', /^products/],
+  ['Articles', /^blog/],
   ['Company', /^(about|how-we-work|training|benefits|contact|faq)/],
   ['Optional', /./],
 ];
@@ -84,4 +97,18 @@ const guide = SECTIONS.map(([name, pattern]) => {
   return `## ${name}\n\n${own.map((page) => page.line).join('\n')}\n`;
 });
 writeFileSync(join(built, 'llms.txt'), `# GEETH\n\n> ${home.line.split('): ')[1]}\n\n${guide.join('\n')}`);
+
+// The same guide with the full text of the articles, for assistants that take everything at once.
+writeFileSync(
+  join(built, 'llms-full.txt'),
+  `${readFileSync(join(built, 'llms.txt'), 'utf8')}\n${articles.map((article) => `---\n\n# ${article.headline}\n\nBy GEETH, ${article.datePublished}. ${article.url}\n\n${article.text}`).join('\n')}`,
+);
+
+// The feed, for feed readers and search engines.
+const xml = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const items = articles.map((article) => `    <item><title>${xml(article.headline)}</title><link>${article.url}</link><guid>${article.url}</guid><category>${xml(article.articleSection)}</category><pubDate>${new Date(article.datePublished).toUTCString()}</pubDate><description>${xml(article.description)}</description></item>`);
+writeFileSync(
+  join(built, 'blog/feed.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>The GEETH Blog</title>\n    <link>${SITE_URL}/blog/</link>\n    <atom:link href="${SITE_URL}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n    <description>Articles from the people building GEETH.</description>\n    <language>en-us</language>\n${items.join('\n')}\n  </channel>\n</rss>\n`,
+);
 console.log(`Built ${pages.length} pages and ${paths.length - pages.length} redirects for ${baseHref}`);

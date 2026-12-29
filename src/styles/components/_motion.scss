@@ -8,18 +8,20 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 @media (prefers-reduced-motion: no-preference) {
   // --- Opening: the brackets part, the headline rises word by word, then the rest follows ---
-  .hero, .page-hero {
+  .page-hero {
     &::before { animation: open-left 1.2s $ease both; }
     &::after { animation: open-right 1.2s $ease both; }
   }
-  .hero h1 .word { display: inline-block; animation: lift 0.8s $ease both; animation-delay: calc(var(--i) * 90ms + 80ms); }
+  .chapter h1 .word { display: inline-block; animation: lift 0.8s $ease both; animation-delay: calc(var(--i) * 90ms + 80ms); }
   .hero-brand, .eyebrow { animation: lift 0.7s $ease both; }
   .page-hero h1 { animation: lift 0.8s $ease 0.08s both; }
   .page-hero .lead, .page-hero .btns, .page-hero .brand-plate { animation: lift 0.8s $ease 0.2s both; }
-  .hero-main .lead { animation: lift 0.8s $ease 0.45s both; }
-  .hero-main .btns { animation: lift 0.8s $ease 0.55s both; }
-  .hero .composer { animation: lift 0.9s $ease 0.35s both; }
-  .facts > div { animation: lift 0.7s $ease both; @for $i from 1 through 4 { &:nth-child(#{$i}) { animation-delay: #{0.55 + $i * 0.08}s; } } }
+  .opening-chapter .lead { animation: lift 0.8s $ease 0.45s both; }
+  .opening-chapter .btns { animation: lift 0.8s $ease 0.55s both; }
+  :is(.flight, app-scene) canvas { transition: opacity 0.6s; }
+  .flight-index a::after, .flight-index span { transition: width 0.35s $ease, opacity 0.35s; }
+  .posts img { transition: transform 0.5s $ease; }
+  .posts a:hover img { transform: scale(1.02); }
 
   // --- Small responses to the pointer ---
   .btn { transition: background-color 0.2s, border-color 0.2s, filter 0.2s, transform 0.2s $ease; &:hover { transform: translateY(-2px); } &:active { transform: scale(0.97); } }
@@ -49,9 +51,15 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     // Content rises and appears as it enters, and is fully there before it reaches the middle of the screen.
-    .section-head, .duties > div, .track > div, .card, .tile:not(.stage), .rows li, .ruled > *, .split > *, .slashes, .questions > div, .demo > div {
+    .posts li, .section-head, .duties > div, .track > div, .card, .tile:not(.stage), .rows li, .ruled > *, .split > *, .slashes, .questions > div, .demo > div {
       animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%;
     }
+    // The text of a chapter leaves before the next one comes.
+    @media (min-height: 561px) {
+      .chapter { view-timeline: --chapter; }
+      .chapter:not(.opening-chapter) .chapter-text { animation: chapter linear both; animation-timeline: --chapter; animation-range: entry 55% exit 45%; }
+    }
+
     // Neighbours follow one another.
     :is(.grid, .ruled, .showcase, .demo) > :nth-child(3n + 2) { animation-range: entry 8% entry 90%; }
     :is(.grid, .ruled, .demo) > :nth-child(3n) { animation-range: entry 16% entry 100%; }
@@ -75,6 +83,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 @keyframes open-left { from { translate: 9rem 0; } }
 @keyframes open-right { from { translate: -9rem 0; } }
+@keyframes chapter { from { opacity: 0; translate: 0 4rem; } 22%, 80% { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -4rem; } }
 @keyframes lift { from { opacity: 0; translate: 0 28px; } }
 @keyframes rise { from { opacity: 0; translate: 0 56px; } 60% { opacity: 1; } }
 @keyframes rise-far { from { translate: 0 45%; } }

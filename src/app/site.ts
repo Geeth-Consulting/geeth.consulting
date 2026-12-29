@@ -1,7 +1,7 @@
 /** Facts about the company and the site that more than one page uses. Change them here only. */
 export const SITE = {
   /** The address search engines should list. */
-  url: 'https://geeth.consulting',
+  url: SITE_URL,
   brand: 'GEETH',
   slogan: 'Business & Technology Consulting',
   legalName: 'Geeth Limited Liability Co.',
@@ -36,6 +36,8 @@ export interface Product {
   name: string;
   /** The product's own address, shown as text. */
   site: string;
+  /** The website that presents the product, when it is another one than the product itself. */
+  website?: string;
   purpose: string;
   description: string;
   features: string[];
@@ -67,8 +69,9 @@ export const PRODUCTS: readonly Product[] = [
     name: 'GEETH Design',
     site: 'studio.geeth.design',
     purpose: 'Design studio',
-    description: 'One studio for house plans, 3D, diagrams, websites, games and print, with an AI partner.',
-    features: ['Diagrams and design canvases', 'House plans and 3D rendering', 'Web games and static websites', 'Greeting cards and RSVPs', 'Children’s books'],
+    description: 'One studio in the browser for print, documents, websites, team boards and house plans in 3D, with an AI partner.',
+    features: ['Posters, cards, documents and presentations', 'Websites, landing pages and RSVP pages', 'Team boards, edited live together', 'House plans to scale, in 3D, VR and AR'],
+    website: 'https://geeth-design.github.io/geeth.design/',
     available: true,
     page: '/products/geeth-design',
     url: 'https://studio.geeth.design/',
@@ -87,6 +90,7 @@ export const PRODUCTS: readonly Product[] = [
     id: 'db',
     name: 'GEETH DB',
     site: 'geethdb.com',
+    website: 'https://geethdb.github.io/geethdb.com/',
     purpose: 'Lightweight database',
     description: 'One lightweight engine for SQL, documents, vectors and big data jobs.',
     features: ['SQL and documents (NoSQL)', 'Vector and text search', 'Big data jobs', 'Replicas, clusters and backups'],

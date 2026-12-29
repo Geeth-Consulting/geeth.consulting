@@ -37,6 +37,22 @@ export const PRODUCT_PAGES: readonly ProductPageContent[] = [
         { title: 'For developers', text: 'SDKs for Node.js and Angular, copy-ready examples, and support for any standard OpenID Connect library.' },
       ],
     },
+    code: {
+      heading: 'Sign-in for your app in a few lines',
+      text: 'The SDK adds the sign-in, callback and sign-out addresses to a Node.js app. There is one for Angular too, and any OpenID Connect library works.',
+      label: 'Example code: sign in with geeth.world in Node.js',
+      lines: `import { createSso } from '@geeth/sso-node';
+
+const sso = createSso({
+  issuer: 'https://api.geeth.world',
+  clientId: 'your-app',
+  clientSecret: process.env.SSO_CLIENT_SECRET,
+  redirectUri: 'https://your.app/auth/callback',
+});
+
+// Serves /auth/login, /auth/callback and /auth/logout
+if (await sso.handle(req, res)) return;`,
+    },
     steps: {
       heading: 'Live in three steps',
       items: [
@@ -53,10 +69,10 @@ export const PRODUCT_PAGES: readonly ProductPageContent[] = [
   },
   {
     id: 'design',
-    title: 'GEETH Design, Floor Plans, 3D and Design Studio | GEETH',
-    description: 'GEETH Design is one studio for diagrams, floor plans, 3D houses, web games, static websites, greeting cards, RSVPs and children’s books, with an AI partner.',
+    title: 'GEETH Design, Online Design Studio with 3D and CAD | GEETH',
+    description: 'GEETH Design is a studio in the browser for posters, documents, websites, team boards and floor plans you can walk through in 3D, with an AI partner.',
     heading: 'Draw it, see it in 3D, share it',
-    lead: 'GEETH Design is one studio for house plans, diagrams, websites, games and print, with an AI partner beside you.',
+    lead: 'GEETH Design is one studio in the browser for print, documents, websites, team boards and house plans, with an AI partner beside you. It is free to start.',
     intro: {
       heading: 'From a floor plan to a house you can see',
       paragraphs: ['Draw floor plans up to permit sets, and see every level as a real 3D house.', 'Work on it together: people review the design live, or through a link you share.'],
@@ -65,11 +81,13 @@ export const PRODUCT_PAGES: readonly ProductPageContent[] = [
       heading: 'One canvas, many kinds of work',
       items: [
         { title: 'House plans', text: 'Walls, rooms, doors and dimensions, from the first sketch to a permit set.' },
-        { title: '3D rendering', text: 'Every level of the plan as a 3D house.' },
-        { title: 'Diagrams', text: 'Flowcharts and drawings that explain how things work.' },
-        { title: 'Websites and web games', text: 'Design static websites and build games that run in a browser.' },
-        { title: 'Cards and invitations', text: 'Greeting cards, and invitations with an RSVP.' },
-        { title: 'Children’s books', text: 'Illustrated pages, laid out as a book.' },
+        { title: '3D, VR and AR', text: 'The plan as a 3D building: turn it, cut it open, or walk through it at its real size in a headset.' },
+        { title: 'Print and pictures', text: 'Posters, business cards, menus and logos, with some 70 typefaces and pictures made from words.' },
+        { title: 'Documents and presentations', text: 'Many pages, presented full screen or sent as PDF, PowerPoint or Word.' },
+        { title: 'Websites and apps', text: 'Landing pages, RSVP pages and live apps with motion, published with one click.' },
+        { title: 'Team boards', text: 'Big boards for planning, retrospectives and roadmaps, worked on together live.' },
+        { title: 'Early: games and a kids zone', text: 'Game boards and level maps, and coloring and sticker fun for the youngest.' },
+        { title: 'Coming next', text: 'Flowchart connectors, greeting cards and children’s books, PDF editing, GIFs and video.' },
       ],
     },
   },

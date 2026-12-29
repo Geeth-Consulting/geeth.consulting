@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+// The list of articles. On wide screens the newest one is as wide as the page.
+.posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; }
+.posts a { display: grid; align-content: start; gap: 0.6rem; height: 100%; color: inherit; text-decoration: none; }
+.posts img { width: 100%; height: auto; border-radius: var(--g-radius); margin-bottom: 0.5rem; }
+.posts h3 { margin: 0; font-size: 1.4rem; line-height: 1.2; text-wrap: balance; }
+.posts p { margin: 0; color: var(--g-muted); }
+.posts a:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
+.post-topic { color: var(--g-link); font: 650 0.95rem/1.3 var(--g-font-accent); }
+.post-date { color: var(--g-muted); font-size: 0.92rem; }
+@media (min-width: 901px) {
+  app-blog-page .posts li:first-child {
+    grid-column: 1 / -1;
+    a { grid-template-columns: 1.35fr 1fr; column-gap: 3rem; grid-template-rows: 1fr auto auto auto 1fr; }
+    img { grid-row: 1 / -1; margin: 0; }
+    .post-topic { align-self: end; }
+    .post-date { align-self: start; }
+    h3 { font-size: clamp(1.9rem, 3vw, 2.75rem); }
+  }
+}
+
+// One article: its contents beside a column that is comfortable to read.
+.byline { margin: 1.75rem 0 0; color: var(--g-banner-text); }
+.article { display: grid; grid-template-columns: 15rem minmax(0, 44rem); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.article .contents { position: sticky; top: 100px; ul { list-style: none; margin: 0; padding: 0; } a { display: block; padding: 0.4rem 0; color: var(--g-text); line-height: 1.35; } }
+.article .panel-title { font-size: 1.1rem; margin: 0 0 0.5rem; color: var(--g-heading); }
+.article-text {
+  font-size: 1.1rem; line-height: 1.7;
+  h2 { margin: 2.5em 0 0.6em; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.15; scroll-margin-top: 100px; }
+  a { text-decoration: underline; text-underline-offset: 0.15em; }
+  li { margin-bottom: 0.6em; }
+  :is(.code, .table-scroll) { margin: 1.75rem 0; font-size: 0.95rem; }
+  :not(pre) > code { padding: 0.1em 0.35em; border-radius: 0.3em; background: var(--g-soft); color: var(--g-heading); overflow-wrap: anywhere; }
+}
+@include below(tablet) { .article { grid-template-columns: minmax(0, 1fr); .contents { position: static; } } }

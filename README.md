@@ -62,11 +62,31 @@ would be too faint to read on its background.
 Headings use Red Hat Display and text uses Red Hat Text (both under the SIL Open Font License, served from this site).
 The brackets behind the banners come from the GEETH logo (the `bracket` mixin).
 
+## 3D scenes
+
+The home page and the page banners show objects made of 5,000 blocks, drawn by our own small WebGL engine in
+`src/app/scene`. It loads after the page, and pages work without it.
+
+- `shapes.ts`: one function for each object. `engine.ts` draws them, `player.ts` decides when.
+- `src/app/pages/home/chapters.ts`: the texts of the home page, and the object of each.
+- `scenes.ts`, and `scene` in `app.routes.ts`: the object in the banner of each page.
+- Colors come from the theme, see `src/styles/components/_scene.scss`.
+
+## Blog
+
+To add an article:
+
+1. Write `content/blog/<address>.md`. It can use ## headings, lists, tables, code, **bold** and links.
+2. Add it at the top of `src/app/pages/blog/posts.ts`, and import its text in `texts.ts`.
+
+The build does the rest: the page, its search data, the site map, the feed (`blog/feed.xml`) and the guides for AI assistants.
+
 ## Search engines and AI assistants
 
 The build does this for every page: a title, description and canonical address (`app.routes.ts`), structured
-data (`page-meta.ts`), `sitemap.xml`, `robots.txt`, and `llms.txt`, a guide for AI assistants. After each
-deploy to geeth.consulting, `scripts/notify-search-engines.mjs` announces the pages to Bing and the other
+data (`page-meta.ts`), `sitemap.xml`, `robots.txt`, and `llms.txt`, a guide for AI assistants (`llms-full.txt`
+adds the full articles). All of them use the address that the site is published at: the github.io address until
+geeth.consulting is set as the custom domain, and geeth.consulting after the next deploy. After each deploy, `scripts/notify-search-engines.mjs` announces the pages to Bing and the other
 IndexNow search engines. The questions page (`src/app/pages/faq/questions.ts`) gives assistants short facts to quote.
 
 Once the site is live, register it. Both services verify the domain with a DNS record:
