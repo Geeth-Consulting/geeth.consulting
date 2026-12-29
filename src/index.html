@@ -10,11 +10,13 @@
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="manifest" href="site.webmanifest">
   <script>
-    // Restores the visitor's theme before the first paint (see app/theme/theme-service.ts).
+    // The visitor's look before the first paint. Its defaults match those in app/theme/theme-bar.ts.
     try {
-      const root = document.documentElement;
-      root.dataset.theme = localStorage.getItem('theme') || 'geeth';
-      root.dataset.mode = localStorage.getItem('mode') || 'light';
+      const saved = (name) => localStorage.getItem('geeth-' + name), root = document.documentElement;
+      const device = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', mode = saved('mode') || 'light';
+      root.dataset.theme = saved('theme') || 'geeth';
+      root.dataset.mode = mode === 'auto' ? device : mode;
+      root.style.cssText = JSON.parse(saved('style') || '{}')[root.dataset.mode] || '';
     } catch {}
   </script>
 </head>

@@ -73,7 +73,14 @@
               "buildTarget": "geeth-website:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "prebundle": {
+              "exclude": [
+                "@geeth.io/theme"
+              ]
+            }
+          }
         }
       }
     }

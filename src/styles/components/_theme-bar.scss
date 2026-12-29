@@ -16,7 +16,5 @@
   }
 }
 
-.theme-bar .theme-button {
-  background: transparent; color: var(--g-on-banner); border-color: transparent;
-  &:hover { border-color: var(--g-banner-line); }
-}
+.theme-bar .theme-switch { margin-block: 5px; color: var(--g-on-banner); background: transparent; border-color: var(--g-banner-line); }
+.theme-bar .theme-dot { background: linear-gradient(135deg, var(--g-banner-button) 50%, var(--g-second) 50%); }
