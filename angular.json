@@ -24,8 +24,8 @@
                 "input": "public"
               },
               {
-                "glob": "*/{LICENSE,files/*-latin-wght-normal.woff2}",
-                "input": "node_modules/@fontsource-variable",
+                "glob": "**/*",
+                "input": "libs/theme/fonts",
                 "output": "assets/fonts"
               }
             ],

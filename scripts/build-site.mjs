@@ -20,6 +20,9 @@ execSync(`npx ng build --base-href ${baseHref}`, { cwd: root, stdio: 'inherit' }
 // Angular's fallback shell. Every page is prerendered, so it is not needed.
 rmSync(join(built, 'index.csr.html'), { force: true });
 
+// The open-source packages in the scripts ask that their licenses come with them.
+copyFileSync(join(dist, '3rdpartylicenses.txt'), join(built, 'licenses.txt'));
+
 // GitHub Pages shows 404.html for an address that does not exist.
 copyFileSync(join(built, '404/index.html'), join(built, '404.html'));
 rmSync(join(built, '404'), { recursive: true });
