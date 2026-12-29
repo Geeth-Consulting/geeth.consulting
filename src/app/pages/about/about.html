@@ -64,6 +64,16 @@
       <p>See <a routerLink="/industries">the industries we recruit for</a>.</p>
     </div>
     <ul class="chips"><li>Banking</li><li>Financial services</li><li>Insurance</li><li>Telecommunications</li><li>Healthcare</li><li>Media and entertainment</li><li>Energy</li><li>Airlines and travel</li><li>Retail and payments</li><li>Government and public sector</li></ul>
+    <div class="section-head" style="margin-top:4rem">
+      <span class="kicker">Clients</span>
+      <h2>Where our people work</h2>
+      <p>Some of the organizations our consultants work with.</p>
+    </div>
+    <ul class="slashes">
+      @for (name of clients; track name) {
+        <li>{{ name }}</li>
+      }
+    </ul>
   </div>
 </section>
 

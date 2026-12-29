@@ -1,0 +1,20 @@
+/** Organizations where GEETH consultants work, as text on the About page. Names only: logos need the owner's permission. */
+export const CLIENTS: readonly string[] = [
+  'BCG',
+  'Citizens Bank',
+  'CitiusTech',
+  'Cognizant',
+  'Enobleon',
+  'Epsilon',
+  'Fidelity',
+  'HCL',
+  'Insight Global',
+  'Mayo Clinic',
+  'McKesson',
+  'Prudential',
+  'T-Mobile',
+  'TCS',
+  'Tech Mahindra',
+  'Verizon',
+  'Walmart',
+];

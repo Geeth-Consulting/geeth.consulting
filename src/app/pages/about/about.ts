@@ -4,6 +4,7 @@ import { CtaBand } from '../../shared/cta-band';
 import { Icon } from '../../shared/icon';
 import { PageHero } from '../../shared/page-hero';
 import { PRODUCTS, SITE } from '../../site';
+import { CLIENTS } from './clients';
 
 @Component({
   selector: 'app-about-page',
@@ -13,4 +14,5 @@ import { PRODUCTS, SITE } from '../../site';
 export class AboutPage {
   protected readonly site = SITE;
   protected readonly products = PRODUCTS;
+  protected readonly clients = CLIENTS;
 }
