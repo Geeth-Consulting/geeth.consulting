@@ -1,0 +1,14 @@
+@use '../abstracts' as *;
+
+.site-footer { background: var(--banner); color: var(--banner-text); font-size: 0.95rem; }
+.site-footer .container { padding: 4rem 0 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem; }
+@include below(tablet) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+.site-footer h4 { color: var(--on-banner); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0.55rem; }
+.site-footer a { color: var(--on-banner); }
+.site-footer .wordmark { color: var(--on-banner); font-weight: 750; font-size: 1.2rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem; }
+.site-footer .wordmark img { height: 26px; filter: var(--banner-logo-filter); }
+.footer-bottom { border-top: 1px solid var(--banner-line); margin-top: 3rem; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.88rem; }
+.footer-bottom nav { display: flex; gap: 1.25rem; }

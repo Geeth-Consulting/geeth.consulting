@@ -1,0 +1,7 @@
+<a class="skip" href="#main" (click)="skipToContent($event, main)">Skip to content</a>
+<app-theme-bar />
+<app-header />
+<main id="main" tabindex="-1" #main>
+  <router-outlet />
+</main>
+<app-footer />

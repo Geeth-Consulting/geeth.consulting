@@ -1,0 +1,14 @@
+@use '../abstracts' as *;
+
+.contact-split { grid-template-columns: 1.5fr 1fr; align-items: start; }
+@include below(tablet) { .contact-split { grid-template-columns: 1fr; } }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+.fields .wide { grid-column: 1 / -1; }
+@include below(phone) { .fields { grid-template-columns: 1fr; } }
+.form label { display: block; font-size: 0.92rem; font-weight: 600; color: var(--heading); min-width: 0; }
+.form input, .form select, .form textarea {
+  display: block; width: 100%; margin-top: 0.35rem; padding: 0.65rem 0.8rem; font: inherit; font-weight: 400;
+  color: var(--text); background: var(--surface); border: 1px solid var(--field-line); border-radius: var(--radius-small);
+}
+.form textarea { resize: vertical; }
+.form .note { margin-top: 1rem; }

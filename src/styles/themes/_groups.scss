@@ -1,0 +1,10 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'definitions' as *;
+
+/// Recipe name -> the selectors of the themes that use it.
+$by-recipe: ();
+@each $id, $definition in $themes {
+  $recipe: list.nth($definition, 6);
+  $by-recipe: map.set($by-recipe, $recipe, list.append(map.get($by-recipe, $recipe) or (), '[data-theme="#{$id}"]', comma));
+}

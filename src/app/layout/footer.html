@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="wordmark"><img src="assets/img/logo.png" alt="" width="69" height="26">GEETH</div>
+        <p>{{ site.slogan }}</p>
+        <p>{{ site.street }}, {{ site.city }}, {{ site.region }} {{ site.postalCode }}, USA<br><a [href]="site.phoneLink">{{ site.phone }}</a><br><a [href]="'mailto:' + site.email">{{ site.email }}</a></p>
+      </div>
+      @for (menu of menus; track menu.label) {
+        <div>
+          <h4>{{ menu.label }}</h4>
+          <ul>
+            @for (link of menu.links; track link.label) {
+              <li><a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a></li>
+            }
+            @if (menu.label === 'Company') {
+              <li><a routerLink="/contact">Contact us</a></li>
+            }
+          </ul>
+        </div>
+      }
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          @for (link of legal; track link.label) {
+            <li><a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>GEETH is a brand of {{ site.legalName }}, a Wisconsin limited liability company.<br>&copy; {{ year }} {{ site.legalName }} All rights reserved.</span>
+      <nav aria-label="Legal"><a routerLink="/terms">Terms</a><a routerLink="/privacy">Privacy</a><a routerLink="/contact">Contact</a></nav>
+    </div>
+  </div>
+</footer>

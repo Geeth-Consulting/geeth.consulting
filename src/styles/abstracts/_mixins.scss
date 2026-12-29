@@ -1,0 +1,42 @@
+@use 'sass:map';
+
+$breakpoints: (
+  phone: 640px,
+  tablet: 900px,
+  desktop: 1100px,
+);
+
+/// Styles for screens up to a named width: @include below(tablet) { ... }
+@mixin below($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// A surface that follows the theme: background, border, corners and shadow.
+@mixin surface($radius: var(--radius)) {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: $radius;
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--surface-filter);
+}
+
+/// A smaller element inside a surface, such as a field or a chip.
+@mixin outlined($radius: var(--radius-small)) {
+  border: 1px solid var(--line);
+  border-radius: $radius;
+}
+
+/// Small uppercase label above a heading.
+@mixin label {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@mixin plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

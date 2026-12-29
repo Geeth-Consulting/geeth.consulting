@@ -1,0 +1,9 @@
+// Everything is built from four folders:
+//   abstracts   functions and mixins; no output
+//   themes      the color and shape tokens of every theme, for light and dark
+//   base        page defaults
+//   components  one file per part of the page, written with the tokens only
+@use 'styles/themes';
+@use 'styles/base';
+@use 'styles/components';
+@use 'styles/themes/effects';

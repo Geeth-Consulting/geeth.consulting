@@ -1,0 +1,29 @@
+.code {
+  background: #0d1026; color: #d6dcf5; /* the example keeps its own dark colors in every theme */ border-radius: var(--radius); padding: 1.4rem 1.5rem; overflow-x: auto;
+  font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; box-shadow: 0 12px 28px var(--shade);
+}
+.code .c { color: #7f8bb8; }
+.code .k { color: #9fb6ff; }
+.code .s { color: #7fe0c8; }
+.steps { counter-reset: step; }
+.steps .card { position: relative; padding-top: 2.6rem; }
+.steps .card::before {
+  counter-increment: step; content: counter(step); position: absolute; top: 1.3rem; left: 1.6rem;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; transform: translateY(-40%);
+}
+.samples li { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius-small); padding: 0.8rem 1rem; margin-bottom: 0.6rem; font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; list-style: none; }
+.samples { padding: 0; }
+.contact-card { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-card .icon { flex: none; margin: 0; }
+.contact-card h3 { margin-bottom: 0.25rem; }
+
+/* Grid and flex children may shrink below their content's width (a long code line would
+   otherwise widen the whole page on phones); long words wrap instead of overflowing. */
+.grid > *, .split > *, .hero .container > *, .footer-grid > * { min-width: 0; }
+h1, h2, h3, p, li { overflow-wrap: break-word; }
+
+/* Angular's component elements add no boxes of their own, so the layout (and the sticky
+   header) works as if their content sat directly in the page. */
+app-root, app-theme-bar, app-header, app-footer, app-page-hero, app-cta-band, main > * { display: contents; }
+main:focus { outline: none; }

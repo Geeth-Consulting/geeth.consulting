@@ -1,0 +1,54 @@
+<app-page-hero
+  eyebrow="Contact"
+  heading="Contact GEETH"
+  lead="Tell us about the people you need, your project or our products. We would love to hear from you."
+/>
+<section class="section">
+  <div class="container split contact-split">
+    <form class="panel form" [action]="'mailto:' + site.email" method="post" enctype="text/plain" (submit)="prepareEmail($event)">
+      <h2 class="panel-title">Send an inquiry</h2>
+      <p class="note">Fields marked with * are required.</p>
+      <div class="fields">
+        <label>First name *<input name="First name" autocomplete="given-name" required></label>
+        <label>Last name *<input name="Last name" autocomplete="family-name" required></label>
+        <label>Business email *<input name="Business email" type="email" autocomplete="email" required></label>
+        <label>Phone number<input name="Phone number" type="tel" autocomplete="tel"></label>
+        <label>Company name<input name="Company name" autocomplete="organization"></label>
+        <label>Industry
+          <select name="Industry">
+            <option value="">Choose an industry</option>
+            @for (industry of industries; track industry.id) {
+              <option>{{ industry.name }}</option>
+            }
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Service required *
+          <select name="Service required" required>
+            <option value="">Choose a service</option>
+            @for (inquiry of inquiries; track inquiry) {
+              <option [selected]="inquiry === service()">{{ inquiry }}</option>
+            }
+          </select>
+        </label>
+        <label>Estimated number of resources<input name="Estimated number of resources" type="number" min="1" inputmode="numeric"></label>
+        <label>Preferred start date<input name="Preferred start date" type="date"></label>
+        <label class="wide">Project requirements<textarea name="Project requirements" rows="3" maxlength="600"></textarea></label>
+        <label class="wide">Message *<textarea name="Message" rows="4" maxlength="600" required></textarea></label>
+      </div>
+      <button class="btn primary" type="submit">Prepare email</button>
+      <p class="note">This opens a finished message in your email app, addressed to {{ site.email }}. Press Send there to reach us. See our <a routerLink="/privacy">Privacy Policy</a>.</p>
+      <div role="status">
+        @if (mailto(); as link) {
+          <p class="callout">Your message is ready in your email app. If it did not open, <a [href]="link">open the message again</a> or write to <app-email-link />.</p>
+        }
+      </div>
+    </form>
+    <div class="grid">
+      <div class="card contact-card"><app-icon name="pin" /><div><h3>Office</h3><p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postalCode }}<br>United States</p><a class="more" href="https://www.google.com/maps/search/?api=1&query=3810+S+Cherokee+Way%2C+Milwaukee%2C+WI+53221%2C+USA" target="_blank" rel="noopener">Open in Maps &rarr;</a></div></div>
+      <div class="card contact-card"><app-icon name="phone" /><div><h3>Phone</h3><p><a [href]="site.phoneLink">{{ site.phone }}</a></p><p>Monday to Friday, Central Time</p></div></div>
+      <div class="card contact-card"><app-icon name="mail" /><div><h3>Email</h3><p><app-email-link /></p><p>Staffing, consulting, products and support</p></div></div>
+      <div class="panel"><h3>Looking for a job?</h3><p>See how to join us, or read about our benefits for consultants.</p><div class="btns"><a class="btn outline" routerLink="/careers">Careers</a><a class="btn outline" routerLink="/benefits">Benefits</a></div></div>
+    </div>
+  </div>
+</section>

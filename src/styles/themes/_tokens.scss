@@ -1,0 +1,68 @@
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:map';
+@use '../abstracts' as *;
+
+/// Writes the color tokens of a theme for one mode, as custom properties.
+/// Every text color is checked against each background it appears on.
+@mixin color-tokens($definition, $mode) {
+  $accent: list.nth($definition, 1);
+  $second: list.nth($definition, 2);
+  $banner: list.nth($definition, 3);
+  $dark: $mode == dark;
+  $options: if(sass(list.length($definition) > 6): list.nth($definition, 7); else: ());
+  $page: list.nth($definition, if(sass($dark): 5; else: 4));
+
+  // Neumorphic surfaces are pressed out of the page, so they share its color.
+  $lift: if(sass(list.nth($definition, 6) == neumorphic): 0%; else: if(sass($dark): 7%; else: 70%));
+  $surface: color.mix(white, $page, $lift);
+  $soft: color.mix($accent, $page, if(sass($dark): 9%; else: 5%));
+  $backgrounds: ($page, $surface, $soft);
+  $toward: if(sass($dark): white; else: #0b0d14);
+
+  // Buttons must stand out from the page.
+  @if $dark {
+    $accent: map.get($options, dark-accent) or $accent;
+  }
+  $accent: fill(readable($accent, $backgrounds, 3));
+
+  // A light banner turns dark in dark mode.
+  @if $dark and not is-dark($banner) {
+    $banner: color.mix($accent, $page, 14%);
+  }
+  $on-banner: map.get($options, on-banner) or on($banner);
+  $heading: if(sass($dark or is-dark($banner)): color.mix($toward, $banner, 82%); else: $toward);
+  @if not $dark {
+    $heading: map.get($options, heading) or $heading;
+  }
+  // A button in the banner's own color would disappear, so it takes the text color instead.
+  $banner-button: if(sass(contrast($accent, $banner) >= 3): $accent; else: $on-banner);
+
+  color-scheme: $mode;
+  --page: #{$page};
+  --surface: #{$surface};
+  --soft: #{$soft};
+  --heading: #{readable($heading, $backgrounds, 7)};
+  --text: #{readable(color.mix($toward, $page, 86%), $backgrounds, 7)};
+  --muted: #{readable(color.mix($toward, $page, 62%), $backgrounds)};
+  --line: #{color.mix($toward, $page, 14%)};
+  --field-line: #{readable(color.mix($toward, $page, 40%), $backgrounds, 3)};
+
+  --accent: #{$accent};
+  --on-accent: #{on($accent)};
+  --link: #{readable($accent, $backgrounds)};
+  --second: #{$second};
+  --on-second: #{on($second)};
+  --good: #{readable(#0b7a5c, $backgrounds)};
+
+  --banner: #{$banner};
+  --on-banner: #{$on-banner};
+  --banner-text: #{readable(color.mix($on-banner, $banner, 80%), ($banner,))};
+  --banner-accent: #{readable(if(sass($banner-button == $accent): $accent; else: $on-banner), ($banner,))};
+  --banner-button: #{$banner-button};
+  --on-banner-button: #{if(sass($banner-button == $accent): on($accent); else: $banner)};
+  --banner-line: #{color.change($on-banner, $alpha: 0.3)};
+  --logo-filter: #{if(sass($dark): brightness(0) invert(1); else: none)};
+  --banner-logo-filter: #{if(sass(is-dark($banner)): brightness(0) invert(1); else: none)};
+  --shade: #{if(sass($dark): rgba(0, 0, 0, 0.45); else: rgba(18, 21, 48, 0.09))};
+}

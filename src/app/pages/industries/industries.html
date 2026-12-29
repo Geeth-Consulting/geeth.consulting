@@ -1,0 +1,18 @@
+<app-page-hero
+  eyebrow="Industries"
+  heading="Industries we serve"
+  lead="Staffing and recruitment for technology teams and for the industries they support."
+/>
+<section class="section">
+  <div class="container">
+    <div class="callout">GEETH recruits and places professionals who work in these industries. We do not ourselves provide medical, engineering, architectural, construction, banking, insurance or other services that require a professional license.</div>
+    <div class="grid three" style="margin-top:2rem">
+      @for (industry of industries; track industry.id) {
+        <div class="card" [id]="industry.id"><h2 class="panel-title">{{ industry.name }}</h2><p>{{ industry.roles }}</p></div>
+      }
+    </div>
+    <div class="btns"><a class="btn primary" routerLink="/contact" [queryParams]="{ service: 'Staffing and Recruitment' }">Request Staffing Services</a></div>
+  </div>
+</section>
+
+<app-cta-band />

@@ -1,0 +1,71 @@
+@let page = service();
+<app-page-hero [eyebrow]="page.eyebrow" [heading]="page.heading" [lead]="page.lead" />
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div>
+      @for (paragraph of page.intro; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+    <div class="panel">
+      <h2 class="panel-title">{{ page.panel.title }}</h2>
+      <ul class="checks">
+        @for (item of page.panel.items; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+      <a class="btn primary" routerLink="/contact" [queryParams]="{ service: page.inquiry }">{{ page.panel.button }}</a>
+    </div>
+  </div>
+</section>
+
+@if (page.reasons) {
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><span class="kicker">The value we bring</span><h2>Why clients choose us</h2></div>
+      <div class="grid three">
+        @for (reason of page.reasons; track reason.title) {
+          <div class="card"><h3>{{ reason.title }}</h3><p>{{ reason.text }}</p></div>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@if (page.skills || page.technologies) {
+  <section class="section" [class.soft]="!page.reasons">
+    <div class="container">
+      @if (page.skills) {
+        <div class="section-head"><span class="kicker">Skills</span><h2>Select skills</h2></div>
+        <div class="grid two">
+          @for (group of page.skills; track group.title) {
+            <div class="chip-group"><h3>{{ group.title }}</h3><ul class="chips">@for (item of group.items; track item) {<li>{{ item }}</li>}</ul></div>
+          }
+        </div>
+      }
+      @if (page.technologies) {
+        <div class="section-head" [style.margin-top]="page.skills ? '2rem' : null"><span class="kicker">Technologies</span><h2>Select technologies</h2></div>
+        <div class="grid two">
+          @for (group of page.technologies; track group.title) {
+            <div class="chip-group"><h3>{{ group.title }}</h3><ul class="chips">@for (item of group.items; track item) {<li>{{ item }}</li>}</ul></div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+
+@if (page.related) {
+  <section class="section" [class.soft]="!page.skills && !page.technologies">
+    <div class="container">
+      <div class="section-head"><span class="kicker">{{ page.eyebrow }}</span><h2>{{ page.related.heading }}</h2></div>
+      <div class="grid three">
+        @for (item of related(); track item.path) {
+          <a class="card" [routerLink]="'/' + item.path"><app-icon [name]="item.icon" /><h3>{{ item.name }}</h3><p>{{ item.tagline }}</p><span class="more">Learn more &rarr;</span></a>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<app-cta-band />

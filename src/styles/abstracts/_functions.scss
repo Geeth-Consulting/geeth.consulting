@@ -1,0 +1,64 @@
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:math';
+
+/// WCAG relative luminance, 0 (black) to 1 (white).
+@function luminance($color) {
+  $total: 0;
+  @each $channel, $weight in ('red': 0.2126, 'green': 0.7152, 'blue': 0.0722) {
+    $value: math.div(color.channel($color, $channel, $space: rgb), 255);
+    $value: if(sass($value <= 0.04045): math.div($value, 12.92); else: math.pow(math.div($value + 0.055, 1.055), 2.4));
+    $total: $total + $value * $weight;
+  }
+  @return $total;
+}
+
+/// WCAG contrast ratio between two opaque colors, 1 to 21.
+@function contrast($a, $b) {
+  $la: luminance($a) + 0.05;
+  $lb: luminance($b) + 0.05;
+  @return math.div(math.max($la, $lb), math.min($la, $lb));
+}
+
+@function is-dark($color) {
+  @return luminance($color) < 0.18;
+}
+
+/// The lowest contrast of a color against a list of backgrounds.
+@function worst-contrast($color, $backgrounds) {
+  $worst: 21;
+  @each $background in $backgrounds {
+    $worst: math.min($worst, contrast($color, $background));
+  }
+  @return $worst;
+}
+
+/// The color itself if it is readable on every background; otherwise the nearest
+/// darker or lighter shade that is. Fails the build if there is none.
+@function readable($color, $backgrounds, $ratio: 4.6) {
+  $toward: if(sass(is-dark(list.nth($backgrounds, 1))): white; else: black);
+  @for $step from 0 through 25 {
+    $candidate: color.mix($toward, $color, $step * 4%);
+    @if worst-contrast($candidate, $backgrounds) >= $ratio {
+      @return $candidate;
+    }
+  }
+  @error 'No readable shade of #{$color} on #{$backgrounds}';
+}
+
+/// A button color that takes readable text. Mid-tones that suit neither white nor black
+/// text are darkened slightly until white works.
+@function fill($color) {
+  @for $step from 0 through 20 {
+    $candidate: color.mix(black, $color, $step * 2%);
+    @if contrast(on($candidate), $candidate) >= 4.5 {
+      @return $candidate;
+    }
+  }
+  @error 'No readable button color near #{$color}';
+}
+
+/// Black or white, whichever reads better on the color.
+@function on($color) {
+  @return if(sass(contrast(#ffffff, $color) >= 4.5): #ffffff; else: #0b0d14);
+}

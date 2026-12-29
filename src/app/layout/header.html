@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container">
+    <a class="brand" routerLink="/" aria-label="GEETH Home">
+      <img src="assets/img/logo.png" alt="" width="79" height="30">
+      <span>GEETH<small>Staffing &amp; Consulting</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" [attr.aria-expanded]="menuOpen()" aria-label="Menu" (click)="menuOpen.set(!menuOpen())">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" [class.open]="menuOpen()" id="site-nav" aria-label="Main">
+      @for (menu of menus; track menu.label) {
+        <div class="drop" [class.open]="openDrop() === menu.label">
+          <button type="button" [attr.aria-expanded]="openDrop() === menu.label" (click)="toggleDrop(menu.label)">{{ menu.label }}</button>
+          <div class="drop-menu">
+            @for (link of menu.links; track link.label) {
+              <a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}@if (link.hint) {<span>{{ link.hint }}</span>}</a>
+            }
+          </div>
+        </div>
+      }
+      <a class="cta" routerLink="/contact" routerLinkActive ariaCurrentWhenActive="page">Contact us</a>
+    </nav>
+  </div>
+</header>

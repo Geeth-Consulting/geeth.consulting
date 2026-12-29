@@ -1,0 +1,101 @@
+// Every theme on one line: the colors it starts from, and the recipe that shapes it.
+//
+//   id: (accent, second accent, banner, light page, dark page, recipe, options)
+//
+// The options are not required: on-banner (text on the banner), heading (light mode) and dark-accent.
+//
+// Text, borders and button colors are derived from these (see _tokens.scss), so they stay readable.
+// To add a theme: add a line here and an entry with the same id in src/app/theme/themes.ts.
+// The palettes follow https://www.uistyleguide.com/ (definitions adapted from UI UX Pro Max, MIT).
+
+$themes: (
+  // The default: Deep Crimson Burgundy and Warm Ivory Cream.
+  'geeth': (#790b13, #790b13, #790b13, #fff0dc, #1f0a0c, soft, (on-banner: #fff0dc, heading: #790b13, dark-accent: #fff0dc)),
+
+  // Modern SaaS
+  'minimalism-swiss-style': (#000000, #b38b6d, #ffffff, #ffffff, #0c0c0c, swiss),
+  'neumorphism': (#4a7fa8, #b0788d, #e8e8e8, #e8e8e8, #2b2e33, neumorphic),
+  'glassmorphism': (#0080ff, #ff1493, #4a1fb8, #e9ecff, #150f38, glass),
+  'vibrant-block-based': (#bf00ff, #39ff14, #0d0d0d, #ffffff, #0d0d0d, block),
+  'dark-mode-oled': (#39ff14, #0080ff, #000000, #ffffff, #000000, neon),
+  'claymorphism': (#7c6bc4, #e58a80, #e6e6fa, #f3effc, #28243a, clay),
+  'aurora-ui': (#0080ff, #ff1493, #5a10b0, #f4f7ff, #120a2e, gradient),
+  'flat-design': (#2196f3, #ff5722, #1565c0, #ffffff, #14202b, flat),
+  'soft-ui-evolution': (#2563eb, #22c55e, #f0f4f8, #f0f4f8, #1c2430, neumorphic),
+  'bento-box-grid': (#007aff, #34c759, #f5f5f5, #f5f5f5, #111113, tile),
+  'dimensional-layering': (#6366f1, #3b82f6, #312e81, #f5f5f5, #15162a, layered),
+  'swiss-modernism-2': (#dc2626, #000000, #ffffff, #ffffff, #101010, swiss),
+  'bento-grids': (#007aff, #34c759, #1d1d1f, #f5f5f7, #0b0b0d, tile),
+  'editorial-grid-magazine': (#dc2626, #6b7280, #ffffff, #ffffff, #121212, paper),
+
+  // Retro & Nostalgia
+  'retro-futurism': (#ff006e, #00ffff, #1a1a2e, #f3f1fb, #1a1a2e, neon),
+  'skeuomorphism': (#8b4513, #cd853f, #5a2d0c, #f3e6d3, #2a1a0f, skeuomorphic),
+  'y2k-aesthetic': (#ff1493, #00ffff, #9400d3, #fdf0fa, #250a33, glossy),
+  'vaporwave': (#b967ff, #01cdfe, #3d1a6e, #fbf0ff, #1d0f33, gradient),
+  'pixel-art': (#0000ff, #ff0000, #0f0f23, #f4f4ff, #0f0f23, pixel),
+  'vintage-analog-retro-film': (#4a7b7c, #d4a574, #3a2a1c, #f5e6c8, #2a2119, paper),
+
+  // Gaming & Entertainment
+  '3d-hyperrealism': (#ea580c, #ffd700, #001f3f, #f2f5f9, #0a1628, layered),
+  'cyberpunk-ui': (#ff00ff, #00ffff, #0d0d0d, #f4f4f4, #0d0d0d, neon),
+  '3d-product-preview': (#1d4ed8, #10b981, #e8e8e8, #ffffff, #14171c, tile),
+  'chromatic-aberration-rgb-split': (#ff0000, #00ffff, #000000, #ffffff, #000000, split),
+
+  // Accessibility & Ethical
+  'accessible-ethical': (#1e40af, #166534, #000000, #ffffff, #000000, clear),
+  'inclusive-design': (#1e3a8a, #166534, #1e3a8a, #ffffff, #0b1226, clear),
+  'e-ink-paper': (#1a1a1a, #4a4a4a, #fdfbf7, #fdfbf7, #1a1a1a, paper),
+
+  // Experimental & Artistic
+  'brutalism': (#0000ff, #ffff00, #ffff00, #ffffff, #000000, hard),
+  'liquid-glass': (#667eea, #f093fb, #4b2f80, #eef0ff, #17122e, glass),
+  'neubrutalism': (#ff5252, #2196f3, #ffeb3b, #fffbea, #1b1b1b, hard),
+  'memphis-design': (#ff71ce, #86ccca, #ffce5c, #fff8ec, #22223a, hard),
+  'exaggerated-minimalism': (#ff0000, #000000, #ffffff, #ffffff, #000000, oversized),
+  'gen-z-chaos-maximalism': (#ff00ff, #00ff00, #ffff00, #f6f4ff, #12101f, hard),
+  'anti-polish-raw-aesthetic': (#8b4513, #c4a77d, #d4c4a8, #fafaf8, #1a1a1a, sketch),
+  'gradient-mesh-aurora-evolved': (#0066ff, #ff00ff, #3a0ca3, #f3f8ff, #0c0c2b, gradient),
+
+  // Nature & Organic
+  'organic-biophilic': (#228b22, #daa520, #1f4d1f, #f5f5dc, #142014, organic),
+  'biomimetic-organic-2': (#00ff41, #00ffff, #001e3c, #eefaf5, #001e3c, organic),
+  'nature-distilled': (#b5651d, #6b7b3c, #5c3a1e, #f5f0e1, #231a12, organic),
+
+  // Motion & Interactive
+  'motion-driven': (#667eea, #ec4899, #4c2a7d, #f7f7ff, #161430, gradient),
+  'micro-interactions': (#6366f1, #22c55e, #312e81, #ffffff, #15152b, soft),
+  'kinetic-typography': (#ff6b6b, #4ecdc4, #1a1a1a, #ffffff, #1a1a1a, oversized),
+  'parallax-storytelling': (#e94560, #f39c12, #1a1a2e, #f7f7fb, #16213e, layered),
+  'tactile-digital-deformable-ui': (#ff6b6b, #4ecdc4, #ffe66d, #fffaf0, #2b2230, clay),
+  'interactive-cursor-design': (#ec4899, #111827, #000000, #ffffff, #0a0a0a, flat),
+
+  // Futuristic & Tech
+  'zero-interface': (#3b82f6, #9333ea, #f0f0f0, #fafafa, #131316, bare),
+  'ai-native-ui': (#6366f1, #10b981, #f5f5f5, #ffffff, #131320, soft),
+  'hud-scifi-fui': (#0080ff, #00ffff, #0a0f1c, #eef6fb, #0a0f1c, neon),
+  'spatial-ui-visionos': (#007aff, #ff9f0a, #2c3e60, #e8edf5, #182030, glass),
+  'voice-first-multimodal': (#6366f1, #9333ea, #312e81, #fafafa, #14122b, tile),
+
+  // Landing Page Styles
+  'hero-centric-design': (#ff6b35, #333333, #1a1a1a, #ffffff, #1a1a1a, oversized),
+  'conversion-optimized': (#2563eb, #10b981, #1e3a8a, #ffffff, #0f172a, soft),
+  'feature-rich-showcase': (#4f46e5, #10b981, #1f2937, #ffffff, #111827, soft),
+  'minimal-direct': (#3b82f6, #6b7280, #ffffff, #ffffff, #0a0a0a, bare),
+  'social-proof-focused': (#2563eb, #fcd34d, #1f2937, #f9fafb, #111827, tile),
+  'interactive-product-demo': (#6366f1, #22c55e, #1e1e1e, #ffffff, #1e1e1e, layered),
+  'trust-authority': (#1e3a5f, #c9a227, #1e3a5f, #ffffff, #0f1c2e, formal),
+  'storytelling-driven': (#059669, #34d399, #064e3b, #ffffff, #0f172a, organic),
+
+  // BI & Analytics
+  'data-dense-dashboard': (#3b82f6, #10b981, #1f2937, #ffffff, #111827, dense),
+  'heatmap-dashboard': (#21918c, #fde725, #440154, #ffffff, #1e293b, dense),
+  'executive-dashboard': (#2563eb, #10b981, #1f2937, #ffffff, #111827, formal),
+  'realtime-monitoring': (#22c55e, #3b82f6, #0f172a, #f8fafc, #0f172a, dense),
+  'drill-down-analytics': (#6366f1, #c7d2fe, #1f2937, #ffffff, #13142b, dense),
+  'comparative-analysis-dashboard': (#2563eb, #ef4444, #1e293b, #ffffff, #0f172a, dense),
+  'predictive-analytics': (#8b5cf6, #ec4899, #1e1b4b, #ffffff, #1e1b4b, gradient),
+  'user-behavior-analytics': (#ec4899, #3b82f6, #0f172a, #ffffff, #0f172a, dense),
+  'financial-dashboard': (#059669, #2563eb, #1f2937, #ffffff, #111827, dense),
+  'sales-intelligence-dashboard': (#2563eb, #f59e0b, #1e293b, #ffffff, #0f172a, dense),
+);

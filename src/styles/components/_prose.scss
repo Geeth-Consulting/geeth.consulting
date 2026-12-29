@@ -1,0 +1,12 @@
+@use '../abstracts' as *;
+
+.prose { padding: 3.5rem 0 5rem; }
+.prose h2 { font-size: 1.45rem; margin-top: 2.4rem; }
+.prose h3 { margin-top: 1.6rem; }
+.prose ul { padding-left: 1.3rem; }
+.prose li { margin-bottom: 0.4rem; }
+.prose .updated { color: var(--muted); font-size: 0.95rem; }
+.toc { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem; }
+.toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+@include below(phone) { .toc ol { columns: 1; } }
+.callout { border-left: 4px solid var(--link); background: var(--soft); padding: 1rem 1.25rem; border-radius: 0 var(--radius-small) var(--radius-small) 0; margin: 1.25rem 0; }

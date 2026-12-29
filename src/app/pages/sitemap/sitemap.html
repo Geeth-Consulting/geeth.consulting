@@ -1,0 +1,15 @@
+<app-page-hero eyebrow="Website" heading="Sitemap" lead="Every page of this website." />
+<section class="section">
+  <div class="container grid three">
+    @for (group of groups; track group.label) {
+      <div>
+        <h2 class="panel-title">{{ group.label }}</h2>
+        <ul>
+          @for (link of group.links; track link.label) {
+            <li><a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>
