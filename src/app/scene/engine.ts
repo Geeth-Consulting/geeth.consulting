@@ -188,6 +188,9 @@ function lookAt(eye: number[]): Matrix {
 const SUN = [2.9, 4.6, 5];
 const GROUND = -1.27;
 
+/** Lets the page do something else in between. */
+export const pause = (time = 0) => new Promise<void>((resolve) => setTimeout(resolve, time));
+
 export class Engine {
   private readonly gl: WebGL2RenderingContext;
   private readonly programs: Record<'blocks' | 'shadow' | 'floor', WebGLProgram>;
@@ -338,6 +341,21 @@ export class Engine {
     return buffer;
   }
 
+  /** Waits until the graphics card's programs are compiled, so that the page never has to. */
+  async ready(): Promise<void> {
+    const { gl } = this;
+    const later = gl.getExtension('KHR_parallel_shader_compile');
+    // Any question about a program stops the page until the graphics card has caught up. This mark can be looked at without that.
+    const mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    while (mark && !gl.isContextLost() && gl.getSyncParameter(mark, gl.SYNC_STATUS) !== gl.SIGNALED) await pause(20);
+    for (const program of Object.values(this.programs)) {
+      while (later && !gl.isContextLost() && !gl.getProgramParameter(program, later.COMPLETION_STATUS_KHR)) await pause(20);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'No program');
+      await pause();
+    }
+  }
+
   dispose(): void {
     this.gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
@@ -381,11 +399,9 @@ export class Engine {
       const shader = gl.createShader(type)!;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? 'Shader');
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'Program');
     return program;
   }
 }

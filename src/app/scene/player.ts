@@ -83,11 +83,21 @@ export function play(canvas: HTMLCanvasElement, shapes: readonly ShapeName[], fr
     next();
   });
   const begin = async () => {
+    if (stop.signal.aborted) return;
     try {
-      const { Engine } = await import('./engine');
+      const { Engine, pause } = await import('./engine');
       if (stop.signal.aborted) return;
-      engine = new Engine(canvas);
-      engine.readColors();
+      const started = new Engine(canvas);
+      stop.signal.addEventListener('abort', () => started.dispose());
+      await pause();
+      await started.ready();
+      if (stop.signal.aborted) return;
+      started.readColors();
+      for (const shape of shapes.slice(0, 2)) {
+        await pause();
+        started.shape(shape);
+      }
+      engine = started;
     } catch {
       return;
     }
@@ -115,15 +125,19 @@ export function play(canvas: HTMLCanvasElement, shapes: readonly ShapeName[], fr
     { passive: true, signal: stop.signal },
   );
   canvas.addEventListener('webglcontextlost', () => canvas.classList.remove('on'), { signal: stop.signal });
-  const idle = 'requestIdleCallback' in globalThis ? requestIdleCallback(begin, { timeout: 1500 }) : setTimeout(begin, 200);
+  // The text comes first: the scene waits until the page has loaded and has nothing else to do.
+  let idle = 0;
+  const soon = () => {
+    idle = window.setTimeout(() => ('requestIdleCallback' in globalThis ? requestIdleCallback(begin, { timeout: 1000 }) : begin()), 300);
+  };
+  if (document.readyState === 'complete') soon();
+  else addEventListener('load', soon, { once: true, signal: stop.signal });
 
   return () => {
     stop.abort();
     seen.disconnect();
     theme.disconnect();
     cancelAnimationFrame(waiting);
-    if ('cancelIdleCallback' in globalThis) cancelIdleCallback(idle as number);
-    else clearTimeout(idle as ReturnType<typeof setTimeout>);
-    engine?.dispose();
+    clearTimeout(idle);
   };
 }
