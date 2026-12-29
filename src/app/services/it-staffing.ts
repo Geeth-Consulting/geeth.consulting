@@ -284,7 +284,7 @@ export const IT_STAFFING: readonly Service[] = [
     "name": "End User Services",
     "tagline": "Responsive support that raises productivity",
     "icon": "desktop",
-    "title": "End User Services | GEETH",
+    "title": "End User Services: Help Desk & IT Support | GEETH",
     "description": "End user services from GEETH: desktop, help desk and service desk support, IT asset and service management talent.",
     "eyebrow": "IT staffing",
     "heading": "End User Services",

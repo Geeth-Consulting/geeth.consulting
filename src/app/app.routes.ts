@@ -4,7 +4,7 @@ import { AccessibilityPage } from './pages/accessibility/accessibility';
 import { BenefitsPage } from './pages/benefits/benefits';
 import { CareersPage } from './pages/careers/careers';
 import { RolePage } from './pages/careers/role';
-import { ROLES } from './pages/careers/roles';
+import { Role, ROLES } from './pages/careers/roles';
 import { ContactPage } from './pages/contact/contact';
 import { EqualOpportunityPage } from './pages/equal-opportunity/equal-opportunity';
 import { FaqPage } from './pages/faq/faq';
@@ -40,13 +40,19 @@ const MOVED: Record<string, string> = {
   'services/direct-placement': 'staffing/direct-placement',
 };
 
+/** The first sentence about the job; search results cut off what is longer than about 160 letters. */
+function roleDescription(role: Role): string {
+  const text = `Open role at GEETH. ${role.summary.split('. ')[0].replace(/\.$/, '')}.`;
+  return text.length < 140 ? `${text} Apply by email.` : text;
+}
+
 // title and data.description fill the page's <title> and meta tags (see page-meta.ts).
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
     component: HomePage,
-    title: 'GEETH | Business & Technology Consulting',
+    title: 'GEETH Consulting | Business & Technology | Milwaukee, WI',
     data: {
       description: 'GEETH connects businesses with experienced professionals and delivers technology solutions: business and technology consulting, recruitment and software engineering.',
     },
@@ -62,7 +68,7 @@ export const routes: Routes = [
   {
     path: 'products',
     component: ProductsPage,
-    title: 'Products | GEETH',
+    title: 'Software Products | GEETH',
     data: {
       description: 'GEETH products: GEETH World single sign-on, GEETH Design, GEETH AI, GEETH DB, GEETH IO and GEETH Cloud.',
     },
@@ -88,7 +94,7 @@ export const routes: Routes = [
   {
     path: 'about',
     component: AboutPage,
-    title: 'About Us | GEETH',
+    title: 'About GEETH Consulting | Milwaukee, Wisconsin',
     data: {
       description: 'About GEETH and Geeth LLC, founded in 2024 in Milwaukee, Wisconsin: business and technology consulting, software development and quality assurance.',
     },
@@ -104,7 +110,7 @@ export const routes: Routes = [
   {
     path: 'careers',
     component: CareersPage,
-    title: 'Careers | GEETH',
+    title: 'Careers and Open Jobs | GEETH',
     data: {
       description: `GEETH is actively hiring: ${ROLES.length} open roles in application testing, implementation and platform engineering. See the work and apply by email.`,
     },
@@ -113,7 +119,7 @@ export const routes: Routes = [
     path: `careers/${role.slug}`,
     component: RolePage,
     title: `${role.name} | GEETH Careers`,
-    data: { role, description: `Open role at GEETH. ${role.summary.split('. ')[0].replace(/\.$/, '')}.` },
+    data: { role, description: roleDescription(role) },
   })),
   {
     path: 'training',
@@ -126,7 +132,7 @@ export const routes: Routes = [
   {
     path: 'benefits',
     component: BenefitsPage,
-    title: 'Benefits | GEETH',
+    title: 'Employee Benefits | GEETH',
     data: {
       description: 'Benefits at GEETH: medical, dental, vision and life insurance, paid time off, training, CCRP, relocation, financial planning and visa support.',
     },
@@ -134,7 +140,7 @@ export const routes: Routes = [
   {
     path: 'contact',
     component: ContactPage,
-    title: 'Contact GEETH',
+    title: 'Contact GEETH Consulting | Milwaukee, Wisconsin',
     data: {
       description: 'Contact GEETH about consulting, software development or our products. Milwaukee, Wisconsin, +1 (269) 217-7377.',
     },
@@ -176,7 +182,7 @@ export const routes: Routes = [
     component: AccessibilityPage,
     title: 'Accessibility | GEETH',
     data: {
-      description: 'How GEETH makes this website accessible, and how to tell us about a problem.',
+      description: 'How GEETH makes this website accessible on every device and in every theme, and how to tell us about a problem.',
     },
   },
   {

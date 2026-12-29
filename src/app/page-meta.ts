@@ -4,7 +4,7 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@ang
 import { routes } from './app.routes';
 import { EDUCATION, HIRING, Role } from './pages/careers/roles';
 import { QUESTIONS } from './pages/faq/questions';
-import { Service } from './services';
+import { Service, SERVICES } from './services';
 import { PRODUCTS, SITE } from './site';
 
 /** A software product that a page presents, set as data.app on its route. */
@@ -50,7 +50,7 @@ export class PageMeta extends TitleStrategy {
     const graph: object[] = [
       ORGANIZATION,
       WEBSITE,
-      { '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en-US', isPartOf: { '@id': WEBSITE['@id'] }, about: { '@id': ORGANIZATION['@id'] } },
+      { '@type': PAGE_TYPES[path] ?? 'WebPage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en-US', isPartOf: { '@id': WEBSITE['@id'] }, about: { '@id': ORGANIZATION['@id'] } },
       ...breadcrumbs(path, url),
       ...subject(path, url, description, route.data),
     ];
@@ -71,6 +71,11 @@ export class PageMeta extends TitleStrategy {
     return element;
   }
 }
+
+/** Pages that search engines know by a more exact name than WebPage. */
+const PAGE_TYPES: Record<string, string> = { about: 'AboutPage', contact: 'ContactPage', careers: 'CollectionPage', products: 'CollectionPage', industries: 'CollectionPage' };
+
+const COUNTRY = { '@type': 'Country', name: 'United States' };
 
 const pageUrl = (path: string) => (path ? `${SITE.url}/${path}/` : `${SITE.url}/`);
 
@@ -96,6 +101,9 @@ const ORGANIZATION = {
     postalCode: SITE.postalCode,
     addressCountry: 'US',
   },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, areaServed: 'US', availableLanguage: 'English' },
+  areaServed: COUNTRY,
+  knowsAbout: SERVICES.map((service) => service.name),
 };
 
 const WEBSITE = {
@@ -115,7 +123,7 @@ function breadcrumbs(path: string, url: string): object[] {
   const pages = parts
     .map((_, index) => routes.find((route) => route.path === parts.slice(0, index + 1).join('/') && route.component))
     .filter((route) => route !== undefined)
-    .map((route) => ({ name: String(route.title).split(' | ')[0], path: route.path! }));
+    .map((route) => ({ name: (route.data?.['service'] as Service | undefined)?.name ?? String(route.title).split(' | ')[0], path: route.path! }));
   return [
     {
       '@type': 'BreadcrumbList',
@@ -135,7 +143,7 @@ function subject(path: string, url: string, description: string, data: { [key: s
   const provider = { '@id': ORGANIZATION['@id'] };
   const service = data['service'] as Service | undefined;
   if (service) {
-    return [{ '@type': 'Service', '@id': `${url}#service`, name: service.heading, serviceType: service.name, description: service.description, url, provider }];
+    return [{ '@type': 'Service', '@id': `${url}#service`, name: service.heading, serviceType: service.name, description: service.description, url, provider, areaServed: COUNTRY }];
   }
   const app = data['app'] as AppInfo | undefined;
   if (app) {
