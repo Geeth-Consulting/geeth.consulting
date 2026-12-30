@@ -25,4 +25,4 @@ The same canvas makes business cards, presentations, websites with motion, team 
 
 Some things are still on their way, and the studio says so: connectors for flowcharts, greeting cards and children's books that fold the right way, and PDF editing.
 
-[Open the studio](https://studio.geeth.design/), look at [everything it can do](https://geeth-design.github.io/geeth.design/), or read about [GEETH Design](/products/geeth-design) here.
+[Open the studio](https://studio.geeth.design/), look at [everything it can do](https://geeth.design/), or read about [GEETH Design](/products/geeth-design) here.

@@ -28,7 +28,8 @@ Every push to `main` builds and publishes the site (`.github/workflows/deploy.ym
    `geeth-consulting.github.io`. Leave the MX (email) records as they are.
 4. In Settings > Pages, enter geeth.consulting as the custom domain, and turn on Enforce HTTPS.
 5. Run the workflow again (Actions > Deploy to GitHub Pages > Run workflow). The site's address is part
-   of the build, so this step is needed whenever the domain changes.
+   of the build, so this step is needed whenever the domain changes. Without it, the pages load without styles, because
+   they still ask for them in the folder of the github.io address.
 
 ## Where things are
 
@@ -108,8 +109,8 @@ type and the site does not use, such as "vacancy", are in the list `ALSO` in `sr
 
 The build does this for every page: a title, description and canonical address (`app.routes.ts`), structured
 data (`page-meta.ts`), `sitemap.xml`, `robots.txt`, and `llms.txt`, a guide for AI assistants (`llms-full.txt`
-adds the full articles). All of them use the address that the site is published at: the github.io address until
-geeth.consulting is set as the custom domain, and geeth.consulting after the next deploy. After each deploy, `scripts/notify-search-engines.mjs` announces the pages to Bing and the other
+adds the full articles). All of them use the address that GitHub Pages reports at
+the time of the deploy: https://geeth.consulting. After each deploy, `scripts/notify-search-engines.mjs` announces the pages to Bing and the other
 IndexNow search engines. The questions page (`src/app/pages/faq/questions.ts`) gives assistants short facts to quote.
 
 Once the site is live, register it. Both services verify the domain with a DNS record:
