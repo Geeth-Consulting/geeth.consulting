@@ -1,0 +1,79 @@
+@use '../abstracts' as *;
+
+app-stairs, app-hiring-guide { display: block; }
+
+// Steps as piles of blocks on one line, each a block higher than the last.
+.stairs {
+  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto;
+  li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  svg { align-self: end; position: relative; z-index: 1; width: clamp(4.5rem, 8.5vw, 7.5rem); height: auto; margin-bottom: -0.95rem; overflow: visible; }
+  li > div { border-top: 2px solid var(--g-heading); padding: 1.9rem 2rem 0 0; }
+  h3 { margin-bottom: 0.4rem; }
+  p { margin: 0; color: var(--g-muted); }
+
+  // The newest layer stands out, and the last step is finished in gold. Same colors as the 3D scenes.
+  --block: var(--g-link);
+  --newest: color-mix(in srgb, var(--g-link) 48%, var(--g-surface));
+  .newest { --block: var(--newest); }
+  li:last-child { --newest: color-mix(in srgb, var(--g-second) 60%, var(--g-surface)); }
+  .seams { fill: color-mix(in srgb, var(--block) 50%, black); }
+  .tops { fill: color-mix(in srgb, var(--block) 72%, white); }
+  .lefts { fill: var(--block); }
+  .rights { fill: color-mix(in srgb, var(--block) 76%, black); }
+
+  @include below(tablet) {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 2.25rem;
+    li { grid-template-columns: 4rem minmax(0, 1fr); grid-template-rows: none; grid-row: auto; gap: 1.5rem; align-items: end; }
+    svg { width: 100%; margin: 0; }
+    li > div { align-self: end; border: 0; padding: 0; }
+  }
+}
+
+:root[data-theme='geeth']:not([style*='--g-link']) .stairs { --newest: #d98a6a; li:last-child { --newest: #ffc46b; } }
+
+// Questions and answers below a heading of their own.
+.questions h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+.questions p { margin: 0; }
+
+// Four questions on the left, the recommendation on the right.
+.guide {
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start;
+  fieldset { min-width: 0; margin: 0 0 1.9rem; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 0.8rem; font: 700 1.35rem/1.2 var(--g-font-heading); letter-spacing: -0.015em; color: var(--g-heading); }
+  @include below(tablet) { grid-template-columns: minmax(0, 1fr); }
+}
+.choices {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  span { display: flex; align-items: center; min-height: 48px; padding: 0.5rem 1.15rem; font-weight: 600; color: var(--g-text); background: var(--g-surface); border: 1px solid var(--g-field-line); border-radius: var(--g-radius-small); }
+  label:hover span { border-color: var(--g-link); }
+  input:checked + span { background: var(--g-accent); border-color: var(--g-accent); color: var(--g-on-accent); }
+  input:focus-visible + span { outline: 3px solid var(--g-link); outline-offset: 2px; }
+}
+.guide-result {
+  position: sticky; top: 100px;
+  h3 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.8rem; }
+  > p:first-child { margin-bottom: 0.4rem; }
+  strong { color: var(--g-on-banner); }
+}
+// On phones the answer stays in the page, below the questions.
+@include below(tablet) { .guide-result { position: static; } }
+
+// One article, as wide as the page.
+.read-more {
+  display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: 1fr auto auto auto 1fr; gap: 0.7rem clamp(2rem, 5vw, 4.5rem); color: inherit;
+  &:hover { text-decoration: none; h2 { text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 2px; } }
+  img { grid-row: 1 / -1; width: 100%; height: auto; border-radius: var(--g-radius); }
+  .post-topic { align-self: end; }
+  h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.1; }
+  p { margin: 0; color: var(--g-muted); }
+  @include below(tablet) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; img { grid-row: auto; margin-bottom: 0.5rem; } }
+}
+
+// The focus areas on the About page.
+.areas {
+  summary { padding: 1.5rem 0; }
+  h3 { margin: 0; font-size: clamp(1.4rem, 2.6vw, 2.1rem); letter-spacing: -0.02em; color: inherit; }
+  details > div { padding-bottom: 1.2rem; }
+}

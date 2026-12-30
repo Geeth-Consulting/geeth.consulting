@@ -23,6 +23,8 @@ export class ContactPage {
   protected readonly industries = INDUSTRIES;
   /** The prepared email, offered as a link in case the email app did not open. */
   protected readonly mailto = signal<string | null>(null);
+  private message = '';
+  protected readonly copied = signal(false);
 
   /**
    * The site has no server, so the form writes an email in the visitor's own email app.
@@ -38,9 +40,17 @@ export class ContactPage {
     }
     const service = (form.elements.namedItem('Service required') as HTMLSelectElement).value;
     const subject = encodeURIComponent(`Website inquiry: ${service}`);
-    const body = encodeURIComponent(lines.join('\r\n'));
+    this.message = lines.join('\r\n');
+    this.copied.set(false);
+    const body = encodeURIComponent(this.message);
     const mailto = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
     this.mailto.set(mailto);
     window.location.href = mailto;
+  }
+
+  /** For visitors who read their email in the browser, where the link above may open nothing. */
+  protected async copy(): Promise<void> {
+    await navigator.clipboard.writeText(this.message);
+    this.copied.set(true);
   }
 }

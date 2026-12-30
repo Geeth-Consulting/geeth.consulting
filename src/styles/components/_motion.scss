@@ -31,6 +31,8 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   .card .icon { transition: transform 0.35s $ease; }
   .card:hover .icon { transform: scale(1.12) rotate(-4deg); }
   .drop-menu { animation: drop-in 0.22s $ease; }
+  .dialog.search[open] { animation: drop-in 0.22s $ease; }
+  .choices span { transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
   .drop-menu a { transition: background-color 0.2s, color 0.2s; }
   .composer:focus-within { transition: box-shadow 0.3s; }
 
@@ -51,7 +53,8 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     // Content rises and appears as it enters, and is fully there before it reaches the middle of the screen.
-    .posts li, .section-head, .duties > div, .track > div, .card, .tile:not(.stage), .rows li, .ruled > *, .split > *, .slashes, .questions > div, .demo > div {
+    // Nothing that a link can point to (with an id) moves itself: the browser would stop at the wrong place. Forms stand still too, so that nobody clicks beside a button.
+    .posts li, .section-head, .duties > div, .track > div, .card, .tile:not(.stage), .rows li > a, .ruled > *, .split > :not(form, app-request-builder), .slashes, .questions > div, .read-more, .areas summary, .demo > div {
       animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%;
     }
     // The text of a chapter leaves before the next one comes.
@@ -64,6 +67,11 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     :is(.grid, .ruled, .showcase, .demo) > :nth-child(3n + 2) { animation-range: entry 8% entry 90%; }
     :is(.grid, .ruled, .demo) > :nth-child(3n) { animation-range: entry 16% entry 100%; }
     .steps .card::before { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+
+    // The blocks of the steps fall onto one another, the lowest first.
+    .stairs li { view-timeline: --pile; }
+    .stairs g { animation: fall linear both; animation-timeline: --pile; animation-range: entry calc(10% + var(--level) * 14%) entry calc(70% + var(--level) * 16%); }
+    .stairs li > div { animation: rise linear both; animation-timeline: --pile; animation-range: entry 0% entry 80%; }
 
     .share .bar span { transform-origin: 0 50%; animation: grow-x linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
 
@@ -86,6 +94,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 @keyframes chapter { from { opacity: 0; translate: 0 4rem; } 22%, 80% { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -4rem; } }
 @keyframes lift { from { opacity: 0; translate: 0 28px; } }
 @keyframes rise { from { opacity: 0; translate: 0 56px; } 60% { opacity: 1; } }
+@keyframes fall { from { opacity: 0; translate: 0 -140px; } 40% { opacity: 1; } }
 @keyframes rise-far { from { translate: 0 45%; } }
 @keyframes drop-in { from { opacity: 0; translate: 0 -10px; } }
 @keyframes grow-x { from { transform: scaleX(0); } }

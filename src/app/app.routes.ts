@@ -25,6 +25,7 @@ import { TermsPage } from './pages/terms/terms';
 import { TrainingPage } from './pages/training/training';
 import { PRODUCT_SCENES, SERVICE_SCENES } from './scene/scenes';
 import { SERVICES } from './services';
+import type { ServiceDetails } from './services/details';
 import { PRODUCTS } from './site';
 
 /** Addresses from earlier versions of the website, and where they lead now. */
@@ -46,6 +47,13 @@ const MOVED: Record<string, string> = {
 function roleDescription(role: Role): string {
   const text = `Open role at GEETH. ${role.summary.split('. ')[0].replace(/\.$/, '')}.`;
   return text.length < 140 ? `${text} Apply by email.` : text;
+}
+
+/** The steps and questions of a service. They are long, so they load with the page that shows them. */
+async function detailsOf(path: string): Promise<ServiceDetails> {
+  const { DETAILS } = await import('./services/details');
+  if (!DETAILS[path]) throw new Error(`No entry for "${path}" in services/details.ts`);
+  return DETAILS[path];
 }
 
 // title and data.description fill the page's <title> and meta tags (see page-meta.ts).
@@ -114,6 +122,7 @@ export const routes: Routes = [
       scene: 'stairs',
       description: 'How GEETH works: project development, IT consulting and training, including the Client Consultant Relationship Program (CCRP).',
     },
+    resolve: { hiring: () => detailsOf('staffing'), project: () => detailsOf('consulting') },
   },
   {
     path: 'careers',
@@ -218,6 +227,7 @@ export const routes: Routes = [
     component: ServicePage,
     title: service.title,
     data: { scene: SERVICE_SCENES[service.path], description: service.description, service },
+    resolve: { details: () => detailsOf(service.path) },
   })),
   // The articles load only when somebody opens the blog.
   {

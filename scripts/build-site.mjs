@@ -98,10 +98,17 @@ const guide = SECTIONS.map(([name, pattern]) => {
 });
 writeFileSync(join(built, 'llms.txt'), `# GEETH\n\n> ${home.line.split('): ')[1]}\n\n${guide.join('\n')}`);
 
-// The same guide with the full text of the articles, for assistants that take everything at once.
+// The questions on the service pages with their answers, from the pages' structured data.
+const answers = pages.flatMap((path) => {
+  const data = readFileSync(join(built, path, 'index.html'), 'utf8').match(/id="structured-data"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  const list = data && JSON.parse(data)['@graph'].find((item) => item['@type'] === 'FAQPage')?.mainEntity;
+  return list ? [`## ${about.find((page) => page.path === path).line.match(/\[(.*?)\]/)[1]} (${SITE_URL}/${path}/)\n\n${list.map((item) => `**${item.name}** ${item.acceptedAnswer.text}`).join('\n\n')}\n`] : [];
+});
+
+// The same guide with the answers and the full text of the articles, for assistants that take everything at once.
 writeFileSync(
   join(built, 'llms-full.txt'),
-  `${readFileSync(join(built, 'llms.txt'), 'utf8')}\n${articles.map((article) => `---\n\n# ${article.headline}\n\nBy GEETH, ${article.datePublished}. ${article.url}\n\n${article.text}`).join('\n')}`,
+  `${readFileSync(join(built, 'llms.txt'), 'utf8')}\n---\n\n# Questions and answers\n\n${answers.join('\n')}\n${articles.map((article) => `---\n\n# ${article.headline}\n\nBy GEETH, ${article.datePublished}. ${article.url}\n\n${article.text}`).join('\n')}`,
 );
 
 // The feed, for feed readers and search engines.

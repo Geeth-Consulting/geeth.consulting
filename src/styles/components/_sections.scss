@@ -13,6 +13,8 @@
 // The open roles of one field: its name on the left, the roles on the right.
 .track { display: grid; grid-template-columns: 1fr 2.4fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); }
 .track + .track { margin-top: clamp(3rem, 6vw, 5rem); }
+.track .rows strong { font-size: clamp(1.45rem, 2.3vw, 1.85rem); }
+.track .rows a { padding-block: 1.25rem; }
 .track > div p { color: var(--g-muted); }
 @include below(tablet) { .track { grid-template-columns: minmax(0, 1fr); } }
 

@@ -41,7 +41,8 @@
       <p class="note">This opens a finished message in your email app, addressed to {{ site.email }}. Press Send there to reach us. See our <a routerLink="/privacy">Privacy Policy</a>.</p>
       <div role="status">
         @if (mailto(); as link) {
-          <p class="callout">Your message is ready in your email app. If it did not open, <a [href]="link">open the message again</a> or write to <app-email-link />.</p>
+          <p class="callout">Your message is ready in your email app. If it did not open, <a [href]="link">open the message again</a> or copy it and send it to <app-email-link /> from any mailbox.</p>
+          <div class="btns"><button class="btn outline" type="button" (click)="copy()">{{ copied() ? 'Copied' : 'Copy the message' }}</button></div>
         }
       </div>
     </form>

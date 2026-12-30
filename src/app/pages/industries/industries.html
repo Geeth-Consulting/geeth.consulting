@@ -5,14 +5,25 @@
 />
 <section class="section">
   <div class="container">
-    <div class="callout">GEETH recruits and places professionals who work in these industries. We do not ourselves provide medical, engineering, architectural, construction, banking, insurance or other services that require a professional license.</div>
-    <div class="grid three" style="margin-top:2rem">
-      @for (industry of industries; track industry.id) {
-        <div class="card" [id]="industry.id"><h2 class="panel-title">{{ industry.name }}</h2><p>{{ industry.roles }}</p></div>
-      }
+    <div class="section-head">
+      <h2>Find your industry</h2>
+      <p>Each one opens a request with your industry filled in.</p>
     </div>
-    <div class="btns"><a class="btn primary" routerLink="/contact" [queryParams]="{ service: 'Staffing and Recruitment' }">Request Staffing Services</a></div>
+    @for (group of groups; track group.id) {
+      <div class="track">
+        <div>
+          <h3>{{ group.name }}</h3>
+          <p>{{ group.text }}</p>
+        </div>
+        <ul class="rows">
+          @for (industry of group.industries; track industry.id) {
+            <li [id]="industry.id"><a routerLink="/contact" [queryParams]="{ service: 'Staffing and Recruitment', industry: industry.name }"><strong>{{ industry.name }}</strong><span>{{ industry.roles }}</span></a></li>
+          }
+        </ul>
+      </div>
+    }
+    <p class="callout" style="margin-top:4rem">GEETH recruits and places professionals who work in these industries. We do not ourselves provide medical, engineering, architectural, construction, banking, insurance or other services that require a professional license.</p>
   </div>
 </section>
 
-<app-cta-band />
+<app-cta-band heading="Your industry is not here?" text="Tell us about it. The way we search and evaluate works for other fields too." />

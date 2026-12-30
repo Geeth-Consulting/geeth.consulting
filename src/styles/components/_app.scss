@@ -17,3 +17,6 @@
    header) works as if their content sat directly in the page. */
 app-root, app-theme-bar, app-header, app-footer, app-page-hero, app-cta-band, main > * { display: contents; }
 main:focus { outline: none; }
+
+// Long names and addresses break, so that the table fits the smallest phones.
+.facts-table td { overflow-wrap: anywhere; }

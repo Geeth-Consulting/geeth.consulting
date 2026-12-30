@@ -1,4 +1,5 @@
 @let page = service();
+@let more = details();
 <app-page-hero [eyebrow]="page.eyebrow" [heading]="page.heading" [lead]="page.lead" />
 <section class="section">
   <div class="container split" style="align-items:start">
@@ -19,10 +20,29 @@
   </div>
 </section>
 
-@if (page.reasons) {
-  <section class="section soft">
+<section class="section" [class.soft]="soft('steps')">
+  <div class="container">
+    <div class="section-head"><h2>How it goes</h2></div>
+    <app-stairs [steps]="more.steps" />
+  </div>
+</section>
+
+@if (shows('guide')) {
+  <section class="section" [class.soft]="soft('guide')" id="hiring-guide">
     <div class="container">
-      <div class="section-head"><span class="kicker">The value we bring</span><h2>Why clients choose us</h2></div>
+      <div class="section-head">
+        <h2>Which way to hire fits you?</h2>
+        <p>Answer four questions. The recommendation changes as you choose, and nothing is stored.</p>
+      </div>
+      <app-hiring-guide />
+    </div>
+  </section>
+}
+
+@if (page.reasons) {
+  <section class="section" [class.soft]="soft('reasons')">
+    <div class="container">
+      <div class="section-head"><h2>Why clients choose us</h2></div>
       <div class="ruled">
         @for (reason of page.reasons; track reason.title) {
           <div><h3>{{ reason.title }}</h3><p>{{ reason.text }}</p></div>
@@ -32,11 +52,11 @@
   </section>
 }
 
-@if (page.skills || page.technologies) {
-  <section class="section" [class.soft]="!page.reasons">
+@if (shows('skills')) {
+  <section class="section" [class.soft]="soft('skills')">
     <div class="container">
       @if (page.skills) {
-        <div class="section-head"><span class="kicker">Skills</span><h2>Select skills</h2></div>
+        <div class="section-head"><h2>Select skills</h2></div>
         <div class="grid two">
           @for (group of page.skills; track group.title) {
             <div class="chip-group"><h3>{{ group.title }}</h3><ul class="chips">@for (item of group.items; track item) {<li>{{ item }}</li>}</ul></div>
@@ -44,7 +64,7 @@
         </div>
       }
       @if (page.technologies) {
-        <div class="section-head" [style.margin-top]="page.skills ? '2rem' : null"><span class="kicker">Technologies</span><h2>Select technologies</h2></div>
+        <div class="section-head" [style.margin-top]="page.skills ? '2rem' : null"><h2>Select technologies</h2></div>
         <div class="grid two">
           @for (group of page.technologies; track group.title) {
             <div class="chip-group"><h3>{{ group.title }}</h3><ul class="chips">@for (item of group.items; track item) {<li>{{ item }}</li>}</ul></div>
@@ -55,12 +75,40 @@
   </section>
 }
 
-@if (page.related) {
-  <section class="section" [class.soft]="!page.skills && !page.technologies">
+<section class="section" [class.soft]="soft('questions')" id="questions">
+  <div class="container">
+    <div class="section-head">
+      <h2>Questions clients ask</h2>
+      <p>Something else? <a routerLink="/contact" [queryParams]="{ service: page.inquiry }">Ask us</a>, or see <a routerLink="/faq">more answers about GEETH</a>.</p>
+    </div>
+    <div class="questions">
+      @for (item of more.questions; track item.question) {
+        <div><h3>{{ item.question }}</h3><p>{{ item.answer }}</p></div>
+      }
+    </div>
+  </div>
+</section>
+
+@if (article(); as post) {
+  <section class="section" [class.soft]="soft('article')">
     <div class="container">
-      <div class="section-head"><span class="kicker">{{ page.eyebrow }}</span><h2>{{ page.related.heading }}</h2></div>
+      <a class="read-more" [routerLink]="'/blog/' + post.slug">
+        <img [src]="'assets/img/scenes/' + post.scene + '.webp'" alt="" width="1200" height="630" loading="lazy">
+        <span class="post-topic">From the blog</span>
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.description }}</p>
+        <span class="post-date">{{ post.minutes }} minute read</span>
+      </a>
+    </div>
+  </section>
+}
+
+@if (page.related; as related) {
+  <section class="section" [class.soft]="soft('related')">
+    <div class="container">
+      <div class="section-head"><h2>{{ related.heading }}</h2></div>
       <ul class="rows">
-        @for (item of related(); track item.path) {
+        @for (item of others(); track item.path) {
           <li><a [routerLink]="'/' + item.path"><strong>{{ item.name }}</strong><span>{{ item.tagline }}</span></a></li>
         }
       </ul>

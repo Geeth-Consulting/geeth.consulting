@@ -81,6 +81,17 @@ To add an article:
 
 The build does the rest: the page, its search data, the site map, the feed (`blog/feed.xml`) and the guides for AI assistants.
 
+## Service pages
+
+Each page in `src/app/services/` has an entry in `details.ts`: the steps of the work, the questions clients ask, and an article that goes
+further. The build stops when a service has no entry. The questions also reach search engines (as FAQPage data) and `llms-full.txt`.
+The hiring guide on /staffing/ is `src/app/pages/service/hiring-guide.ts`: every answer gives points to the ways of hiring it speaks for.
+
+## Search
+
+The search window (the magnifier in the header, or Ctrl K) finds every page by itself, from its route in `app.routes.ts`. Words that visitors
+type and the site does not use, such as "vacancy", are in the list `ALSO` in `src/app/layout/search-index.ts`. No query leaves the browser.
+
 ## Search engines and AI assistants
 
 The build does this for every page: a title, description and canonical address (`app.routes.ts`), structured

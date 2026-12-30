@@ -6,6 +6,7 @@ import { BLOG, Post, POSTS } from './pages/blog/posts';
 import { EDUCATION, HIRING, Role } from './pages/careers/roles';
 import { QUESTIONS } from './pages/faq/questions';
 import { Service, SERVICES } from './services';
+import type { ServiceDetails } from './services/details';
 import { PRODUCTS, SITE } from './site';
 
 /** A software product that a page presents, set as data.app on its route. */
@@ -157,12 +158,24 @@ function article(post: Post): object {
   };
 }
 
+/** Questions with their answers, word for word as the page shows them. */
+function questions(url: string, list: readonly { question: string; answer: string }[]): object {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#questions`,
+    mainEntity: list.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+  };
+}
+
 /** What the page presents: a service, software, or questions with their answers. */
 function subject(path: string, url: string, description: string, data: { [key: string]: unknown }): object[] {
   const provider = { '@id': ORGANIZATION['@id'] };
   const service = data['service'] as Service | undefined;
   if (service) {
-    return [{ '@type': 'Service', '@id': `${url}#service`, name: service.heading, serviceType: service.name, description: service.description, url, provider, areaServed: COUNTRY }];
+    return [
+      { '@type': 'Service', '@id': `${url}#service`, name: service.heading, serviceType: service.name, description: service.description, url, provider, areaServed: COUNTRY },
+      questions(url, (data['details'] as ServiceDetails).questions),
+    ];
   }
   const post = data['post'] as Post | undefined;
   if (post) return [article(post)];
@@ -206,13 +219,7 @@ function subject(path: string, url: string, description: string, data: { [key: s
     }));
   }
   if (path === 'faq') {
-    return [
-      {
-        '@type': 'FAQPage',
-        '@id': `${url}#questions`,
-        mainEntity: QUESTIONS.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
-      },
-    ];
+    return [questions(url, QUESTIONS)];
   }
   return [];
 }
