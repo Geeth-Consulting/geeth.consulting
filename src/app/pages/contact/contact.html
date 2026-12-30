@@ -47,7 +47,7 @@
       </div>
     </form>
     <div class="grid">
-      <div class="card contact-card"><app-icon name="pin" /><div><h3>Office</h3><p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postalCode }}<br>United States</p><a class="more" href="https://www.google.com/maps/search/?api=1&query=3810+S+Cherokee+Way%2C+Milwaukee%2C+WI+53221%2C+USA" target="_blank" rel="noopener">Open in Maps &rarr;</a></div></div>
+      <div class="card contact-card"><app-icon name="pin" /><div><h3>Office</h3><p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postalCode }}<br>United States</p><a class="more" [href]="map" target="_blank" rel="noopener">Open in Maps &rarr;</a></div></div>
       <div class="card contact-card"><app-icon name="phone" /><div><h3>Phone</h3><p><a [href]="site.phoneLink">{{ site.phone }}</a></p><p>Monday to Friday, Central Time</p></div></div>
       <div class="card contact-card"><app-icon name="mail" /><div><h3>Email</h3><p><app-email-link /></p><p>Consulting, products and support</p></div></div>
       <div class="panel"><h3>Looking for a job?</h3><p>See how to join us, or read about our benefits for consultants.</p><div class="btns"><a class="btn outline" routerLink="/careers">Careers</a><a class="btn outline" routerLink="/benefits">Benefits</a></div></div>

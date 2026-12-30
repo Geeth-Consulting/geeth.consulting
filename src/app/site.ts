@@ -10,10 +10,10 @@ export const SITE = {
   email: 'admin@geeth.consulting',
   phone: '+1 (269) 217-7377',
   phoneLink: 'tel:+12692177377',
-  street: '3810 S Cherokee Way',
-  city: 'Milwaukee',
+  street: '1431 Mohican Trl',
+  city: 'Waukesha',
   region: 'WI',
-  postalCode: '53221',
+  postalCode: '53189',
 } as const;
 
 /** The "Service required" choices of the inquiry form. */

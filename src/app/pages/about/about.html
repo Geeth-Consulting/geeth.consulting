@@ -7,13 +7,13 @@
   <div class="container split">
     <div>
       <span class="kicker">Our mission</span>
-      <h2>A genuine relationship with every client</h2>
-      <p>Along with our mission, we place a core emphasis on a unique, personal relationship with our clients. We achieve it by recognizing, implementing and executing simple but specific principles.</p>
-      <p>Headquartered in Milwaukee, Wisconsin, with onsite and offshore teams, GEETH combines the attention of a boutique firm with the reach of an experienced technology partner.</p>
+      <h2>People and software you can rely on</h2>
+      <p>Companies come to us when they are missing something: a person with the right skills, a plan, or a piece of software that does not exist yet. We find out which of the three it is, and then we provide it.</p>
+      <p>Our office is in Waukesha, Wisconsin. Our teams work at our clients&rsquo; offices, remotely and offshore.</p>
     </div>
     <div class="panel">
-      <h3>Principles we work by</h3>
-      <ul class="checks"><li>Innovative management: an approach built to meet and exceed our clients’ expectations.</li><li>Client satisfaction: a lasting commitment to the people and teams we work with.</li><li>Ethics and expertise: the highest standards of professional ethics and industry knowledge.</li><li>Flexibility: versatility for a dynamic clientele and changing business needs.</li><li>Personal response: immediate, personal attention to both client and employee needs.</li><li>Value: high-quality, cost-effective solutions for all of your IT needs.</li></ul>
+      <h3>How we want to be judged</h3>
+      <ul class="checks"><li>We answer, also when the answer is no.</li><li>We say what something takes before we start it.</li><li>We suggest people we would hire ourselves.</li><li>We explain our work in words you can check.</li><li>We treat candidates as well as clients.</li><li>We leave you with software and documents you can use without us.</li></ul>
     </div>
   </div>
 </section>
@@ -45,7 +45,11 @@
   <div class="container">
     <div class="section-head">
       <h2>One company, a family of websites</h2>
-      <p>Our products have websites of their own. All of them belong to {{ site.legalName }}.</p>
+      <p>Our products have websites of their own. All of them belong to {{ site.legalName }}</p>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <b>GEETH</b>
+      <ul>@for (name of family; track name) {<li><span>{{ name }}</span></li>}</ul>
     </div>
     <ul class="rows">
       <li><a routerLink="/"><strong>GEETH Consulting</strong><span>Business and technology consulting, on geeth.consulting. You are here.</span></a></li>
@@ -70,12 +74,12 @@
       <p>Our focus areas, from strategy and analysis to development and quality.</p>
     </div>
     <div class="accordion areas">
-      <details id="erp"><summary><h3>ERP solutions and support</h3></summary><div><p>Every company has its own processes and needs. Whether it is application integration or back-office functions such as human resource management, ERP has a role, and a well-chosen, well-implemented ERP regenerates a company’s performance by managing operations effectively.</p><p>To get a tangible return on investment, whatever your industry, you need strong support from skilled experts. We help you make the right decisions at the right time, deploy effectively and manage operations with less effort, within your budget.</p></div></details>
-      <details id="web"><summary><h3>Web application development</h3></summary><div><p>We serve industrial, technology, power, real estate and other sectors that depend on IT applications. We look after the entire application framework, tighten loose ends, and remove redundant and taxing elements from the system.</p><p>That includes knowledge management, database analysis, feedback analysis, internal usability surveys, transition management and compliance with service level agreements, turning downtime, redundancy and sluggishness into manageable, solved problems.</p></div></details>
-      <details id="mobile"><summary><h3>Mobile applications</h3></summary><div><p>Mobile applications bring new prospects to a business, and an unexpected failure is just as costly. You need a partner who understands your needs and delivers within your budget.</p><p>We build flexible business applications for mobile and extend our services to system integration, quality assurance and software testing, with experienced professionals in technologies such as Java, .NET, PHP, Drupal and Magento.</p></div></details>
-      <details id="staffing"><summary><h3>Contract consulting</h3></summary><div><p>We handle IT services consulting in all areas, however complex or unique. Our staffing teams select consultants who add value to our clients’ workforce, for the long term or the short term, using innovative sourcing for in-demand skills and emerging technologies.</p><p>With project-based staffing, we take full responsibility for screening, interviewing and recruiting consultants for specific projects, while you keep day-to-day project management.</p></div></details>
-      <details id="analysis"><summary><h3>Business and system analysis</h3></summary><div><p>Business systems analysis looks at an organization as a system: gathering information about business systems and analyzing it objectively, identifying goals, business areas and processes, and defining and decomposing those processes.</p><p>It reveals how the organization works and how tasks, people and structures relate, so resources can be tied more directly to goals and information systems can support day-to-day work more effectively.</p></div></details>
-      <details id="quality"><summary><h3>Quality assurance and testing</h3></summary><div><p>Software quality management is a core part of our business. We provide expert services and custom solutions in software quality assurance, high-performance team models and managed services, delivering first time right.</p><p>Our approach combines the right people, process and technology, proven in banking, financial services, insurance, telecommunications, healthcare and ERP (Oracle, SAP, Microsoft). Our Software Quality Assurance Maturity Management (SQAMM) framework helps organizations benchmark and raise quality governance across implementations and development lifecycles.</p></div></details>
+      <details id="erp"><summary><h3>ERP solutions and support</h3></summary><div><p>An ERP system connects purchasing, stock, finance and people. That is why changing one is hard: every department notices.</p><p>We help you choose, connect and maintain such systems. We begin with the few processes that must never stop, and move the rest step by step.</p></div></details>
+      <details id="web"><summary><h3>Web application development</h3></summary><div><p>We build web applications for work that has outgrown spreadsheets and email: orders, approvals, customer portals and internal tools.</p><p>You see a working version early and try it with real cases, so changes are made while they are still cheap.</p></div></details>
+      <details id="mobile"><summary><h3>Mobile applications</h3></summary><div><p>Some work happens away from a desk. We build apps for phones and tablets, and connect them to the systems you already use.</p><p>We also tell you when a good website is enough. It costs less, and nobody has to install it.</p></div></details>
+      <details id="staffing"><summary><h3>Contract consulting</h3></summary><div><p>Our consultants join your team for a project or a season and work the way your team works. You direct the daily work; we take care of finding, checking and engaging them.</p><p>See <a routerLink="/staffing/contract">contract staffing</a> for how it goes.</p></div></details>
+      <details id="analysis"><summary><h3>Business and system analysis</h3></summary><div><p>Before software can help, someone has to understand how the work is done today, including the parts nobody wrote down.</p><p>We talk to the people who do it, draw the process on a page they recognize, and mark where time gets lost. The requirements come from there.</p></div></details>
+      <details id="quality"><summary><h3>Quality assurance and testing</h3></summary><div><p>We test what your business depends on first: the order that must arrive, the invoice that must be right.</p><p>Checks that are repeated with every release are automated. Everything else is tried by a person who thinks like your customer.</p></div></details>
     </div>
   </div>
 </section>
@@ -88,7 +92,7 @@
       <p>See <a routerLink="/industries">the industries we recruit for</a>.</p>
     </div>
     <ul class="chips"><li>Banking</li><li>Financial services</li><li>Insurance</li><li>Telecommunications</li><li>Healthcare</li><li>Media and entertainment</li><li>Energy</li><li>Airlines and travel</li><li>Retail and payments</li><li>Government and public sector</li></ul>
-    <div class="section-head" style="margin-top:4rem">
+    <div class="section-head" id="clients" style="margin-top:4rem">
       <span class="kicker">Clients</span>
       <h2>Where our people work</h2>
       <p>Some of the organizations our consultants work with.</p>
@@ -104,7 +108,7 @@
         </li>
       }
     </ul>
-    <p class="note" style="margin-top:1rem">Names and logos belong to their owners.</p>
+    <p class="note" style="margin-top:1rem">Names and logos belong to their owners, who do not sponsor or endorse this website.</p>
   </div>
 </section>
 

@@ -18,6 +18,7 @@
       root.dataset.theme = saved('theme') || 'geeth';
       root.dataset.mode = mode === 'auto' ? device : mode;
       root.dataset.icons = saved('icons') || 'line';
+      for (const [name, value] of Object.entries(JSON.parse(saved('sizes') || '{}'))) if (value) root.dataset[name] = value;
       if (saved('faces')) document.head.append(Object.assign(document.createElement('style'), { textContent: saved('faces') }));
       root.style.cssText = JSON.parse(saved('style') || '{}')[root.dataset.mode] || '';
     } catch {}

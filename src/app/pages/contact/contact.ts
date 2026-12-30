@@ -19,6 +19,7 @@ export class ContactPage {
   readonly start = input<string>();
 
   protected readonly site = SITE;
+  protected readonly map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postalCode}, USA`)}`;
   protected readonly inquiries = INQUIRIES;
   protected readonly industries = INDUSTRIES;
   /** The prepared email, offered as a link in case the email app did not open. */

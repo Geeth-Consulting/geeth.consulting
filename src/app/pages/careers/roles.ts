@@ -41,7 +41,7 @@ export const EDUCATION = {
 /**
  * Google shows jobs in its job search only with a true place of work and kind of employment. Fill in
  * both, and every role page carries the data for it. Example:
- *   place: { city: 'Milwaukee', region: 'WI' }, employment: 'FULL_TIME'
+ *   place: { city: 'Waukesha', region: 'WI' }, employment: 'FULL_TIME'
  */
 export const HIRING: { posted: string; place?: { city: string; region: string }; employment?: 'FULL_TIME' | 'PART_TIME' | 'CONTRACTOR' } = {
   posted: '2026-12-28',

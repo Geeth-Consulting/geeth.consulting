@@ -1,6 +1,6 @@
 // The theme library (libs/theme) brings the themes, the page defaults and the shared components.
-// This website uses its classes without the prefix, and adds its own parts in styles/components.
-@use '@geeth.io/theme/scss/config' with ($prefix: '');
+// This website uses its classes without the prefix, leaves out the looks of the Maya components, and adds its own parts in styles/components.
+@use '@geeth.io/theme/scss/config' with ($prefix: '', $looks: false);
 @use '@geeth.io/theme/scss/themes';
 @use '@geeth.io/theme/scss/base';
 @use '@geeth.io/theme/scss/components' as library;

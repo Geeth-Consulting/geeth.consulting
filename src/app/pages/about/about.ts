@@ -14,4 +14,6 @@ export class AboutPage {
   protected readonly site = SITE;
   protected readonly products = PRODUCTS;
   protected readonly clients = CLIENTS;
+  /** The names around the company in the picture, without the GEETH they all share. */
+  protected readonly family = ['Consulting', ...PRODUCTS.map((product) => product.name.replace('GEETH ', '')), 'Maya'];
 }

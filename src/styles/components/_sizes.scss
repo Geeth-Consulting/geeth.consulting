@@ -1,0 +1,24 @@
+// The Size tab of the theme panel: density, text size and effects. The theme sets them for the measures of apps
+// (scss/app); this website measures in rem and has 3D scenes, so it follows them here and in app/scene/player.ts.
+:root[data-density='compact'] { --room: 0.75; }
+:root[data-density='comfortable'] { --room: 1.12; }
+:root[data-density='spacious'] { --room: 1.25; }
+
+// Only once a visitor chose a density, so the standard look stays as it is.
+:root[data-density] {
+  .section { padding-block: calc(clamp(4.5rem, 9vw, 8rem) * var(--room)); }
+  .btn { min-height: calc(52px * var(--room)); }
+}
+
+@each $size, $scale in (small: 0.92, large: 1.1, larger: 1.2) {
+  :root[data-text='#{$size}'] {
+    font-size: 100% * $scale;
+
+    body { font-size: 1.0625rem; }
+  }
+}
+
+:root[data-effects='off'] {
+  &, *, *::before, *::after { animation: none !important; transition: none !important; backdrop-filter: none !important; }
+  body::before, body::after { display: none; }
+}

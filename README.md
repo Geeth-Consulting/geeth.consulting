@@ -62,6 +62,18 @@ would be too faint to read on its background.
 Headings use Red Hat Display and text uses Red Hat Text (both under the SIL Open Font License, served from this site).
 The brackets behind the banners come from the GEETH logo (the `bracket` mixin).
 
+The Size tab of the theme panel (text size, density, effects) is made for apps. `src/styles/components/_sizes.scss` applies it to
+this website, and `src/app/scene/player.ts` stops the 3D scenes when effects are off.
+
+## Texts, names and licenses
+
+- Write every text yourself. Do not take sentences, or names of methods and programs, from the websites of other companies.
+- State only what the company can show, for example no numbers of candidates or clients that nobody counted.
+- The logos in `public/assets/img/clients` are trademarks of their owners. To show only a company's name, remove `logo` from its line in
+  `src/app/pages/about/clients.ts`.
+- The build writes `licenses.txt` with the licenses of the packages and typefaces. The Terms link to it.
+- The company's address is in `src/app/site.ts`, and as text in the Privacy Policy and the Terms.
+
 ## 3D scenes
 
 The home page and the page banners show objects made of 5,000 blocks, drawn by our own small WebGL engine in

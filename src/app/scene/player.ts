@@ -34,7 +34,7 @@ export interface Moment {
   /** Where the pointer is, from -1 to 1; it moves softly. */
   pointerX: number;
   pointerY: number;
-  /** The visitor's device asks for less motion: show finished shapes only. */
+  /** The visitor or the device asks for less motion: show finished shapes only. */
   still: boolean;
 }
 
@@ -45,7 +45,9 @@ export interface Moment {
  */
 export function play(canvas: HTMLCanvasElement, shapes: readonly ShapeName[], frame: (moment: Moment) => Frame): () => void {
   const stop = new AbortController();
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // The visitor can also switch effects off in the theme panel, under Size.
+  const isStill = () => lessMotion.matches || document.documentElement.dataset['effects'] === 'off';
   let engine: Engine | undefined;
   let visible = false;
   let waiting = 0;
@@ -65,10 +67,11 @@ export function play(canvas: HTMLCanvasElement, shapes: readonly ShapeName[], fr
     if (slow > 40) engine.fine = false;
     pointerX += (towardX - pointerX) * 0.06;
     pointerY += (towardY - pointerY) * 0.06;
-    const time = still.matches ? 0 : (now - start) / 1000;
-    engine.draw(frame({ time, pointerX, pointerY, still: still.matches }), time);
+    const still = isStill();
+    const time = still ? 0 : (now - start) / 1000;
+    engine.draw(frame({ time, pointerX, pointerY, still }), time);
     canvas.classList.add('on');
-    if (!still.matches) next();
+    if (!still) next();
   };
   const next = () => {
     if (!waiting && visible && engine) waiting = requestAnimationFrame(draw);
@@ -111,10 +114,10 @@ export function play(canvas: HTMLCanvasElement, shapes: readonly ShapeName[], fr
   };
 
   seen.observe(canvas);
-  theme.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-mode', 'style'] });
+  theme.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-mode', 'data-effects', 'style'] });
   addEventListener('scroll', next, { passive: true, signal: stop.signal });
   addEventListener('resize', next, { signal: stop.signal });
-  still.addEventListener('change', next, { signal: stop.signal });
+  lessMotion.addEventListener('change', next, { signal: stop.signal });
   addEventListener(
     'pointermove',
     (event) => {

@@ -62,7 +62,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     component: HomePage,
-    title: 'GEETH Consulting | Business & Technology | Milwaukee, WI',
+    title: 'GEETH Consulting | Business & Technology | Waukesha, WI',
     data: {
       description: 'GEETH connects businesses with experienced professionals and delivers technology solutions: business and technology consulting, recruitment and software engineering.',
     },
@@ -108,10 +108,10 @@ export const routes: Routes = [
   {
     path: 'about',
     component: AboutPage,
-    title: 'About GEETH Consulting | Milwaukee, Wisconsin',
+    title: 'About GEETH Consulting | Waukesha, Wisconsin',
     data: {
       scene: 'logo',
-      description: 'About GEETH and Geeth LLC, founded in 2024 in Milwaukee, Wisconsin: business and technology consulting, software development and quality assurance.',
+      description: 'About GEETH and Geeth LLC, founded in 2024 and based in Waukesha, Wisconsin: business and technology consulting, software development and quality assurance.',
     },
   },
   {
@@ -160,10 +160,10 @@ export const routes: Routes = [
   {
     path: 'contact',
     component: ContactPage,
-    title: 'Contact GEETH Consulting | Milwaukee, Wisconsin',
+    title: 'Contact GEETH Consulting | Waukesha, Wisconsin',
     data: {
       scene: 'logo',
-      description: 'Contact GEETH about consulting, software development or our products. Milwaukee, Wisconsin, +1 (269) 217-7377.',
+      description: 'Contact GEETH about consulting, software development or our products. Waukesha, Wisconsin, +1 (269) 217-7377.',
     },
   },
   {

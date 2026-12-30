@@ -105,3 +105,13 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 @keyframes breathe { from { box-shadow: 0 0 0 0 currentColor; } 70%, to { box-shadow: 0 0 0 0.6rem transparent; } }
 @keyframes float { 50% { translate: 0 -10px; } }
 @keyframes run { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+// The theme's orbit turns by itself. Here it turns with the page, so nothing moves unless the visitor does.
+.orbit { view-timeline: --orbit; margin-block: 3rem 5rem; }
+.orbit > ul, .orbit > ul > li > span { animation: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit > ul { animation: geeth-turn linear both; animation-timeline: --orbit; }
+    .orbit > ul > li > span { animation: geeth-turn linear reverse both; animation-timeline: --orbit; }
+  }
+}

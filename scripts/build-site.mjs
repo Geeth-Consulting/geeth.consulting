@@ -24,7 +24,17 @@ execSync(`npx ng build --base-href ${baseHref} --define "SITE_URL='${SITE_URL}'"
 rmSync(join(built, 'index.csr.html'), { force: true });
 
 // The open-source packages in the scripts ask that their licenses come with them.
-copyFileSync(join(dist, '3rdpartylicenses.txt'), join(built, 'licenses.txt'));
+// So do the typefaces: their makers and the text of the license they share, after the packages.
+const typefaces = join(built, 'assets/fonts');
+const makers = readdirSync(typefaces)
+  .filter((name) => existsSync(join(typefaces, name, 'LICENSE')))
+  .map((name) => ({ name, license: readFileSync(join(typefaces, name, 'LICENSE'), 'utf8').replace(/\r/g, '') }));
+const openFontLicense = makers[0].license.slice(makers[0].license.indexOf('This Font Software is licensed'));
+if (openFontLicense.length < 3000) throw new Error('The text of the Open Font License was not found.');
+writeFileSync(
+  join(built, 'licenses.txt'),
+  `${readFileSync(join(dist, '3rdpartylicenses.txt'), 'utf8')}\n${'-'.repeat(80)}\nTypefaces, under the SIL Open Font License 1.1\n\n${makers.map(({ name, license }) => `${name}: ${license.split('\n')[0].trim()}`).join('\n')}\n\n${openFontLicense}`,
+);
 
 // GitHub Pages shows 404.html for an address that does not exist.
 copyFileSync(join(built, '404/index.html'), join(built, '404.html'));

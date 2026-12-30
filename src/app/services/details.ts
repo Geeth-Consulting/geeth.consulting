@@ -175,7 +175,7 @@ export const DETAILS: Readonly<Record<string, ServiceDetails>> = {
       { question: 'When does it make sense to hire a consultant?', answer: 'When a decision is expensive to correct, when your team lacks a skill it needs only for a time, or when you want an opinion from somebody who is not part of the organization.' },
       { question: 'Do you only advise, or do you also carry out the work?', answer: 'Both. You can engage us for a single question, a defined project or ongoing support, and our consultants can join your team to carry out what we recommend.' },
       { question: 'What does consulting cost?', answer: 'It depends on the scope and on the skills it needs. A single question costs far less than a project, and a small first step is often the best way to find out whether a larger one is worth it. Describe what you have in mind, and we send you a proposal.' },
-      { question: 'Do you work with companies outside of Milwaukee?', answer: 'Yes. GEETH is based in Milwaukee, Wisconsin, and works with clients across the United States, onsite and remotely.' },
+      { question: 'Do you work with companies outside of Wisconsin?', answer: 'Yes. GEETH is based in Waukesha, Wisconsin, and works with clients across the United States, onsite and remotely.' },
     ],
   },
   'consulting/technology': {
